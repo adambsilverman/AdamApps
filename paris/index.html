@@ -256,6 +256,9 @@ details summary{cursor:pointer}
 .chip.must{--tape:#f2d98a;font-weight:bold}
 .musttry{margin-top:4px;padding:4px 8px;background:rgba(242,217,138,.35);border-left:3px solid var(--gold);font-size:.95rem}
 .musttry .ic{width:15px;height:15px;color:var(--gold);fill:var(--gold)}
+.switcher{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:.9rem;color:var(--muted)}
+.switcher button{font:inherit;font-family:var(--hand);font-size:1.25rem;padding:0 12px;background:#fffdf7;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--wob);cursor:pointer}
+.switcher button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 </style>
 <script src="qrcode.js"></script>
 <script src="../private/paris-trip.js" onerror="void 0"></script>
@@ -971,13 +974,14 @@ function renderBingo() {
   const winners = cards.filter(b => b.bingoAt).sort((a, b) => a.bingoAt - b.bingoAt);
   const cells = cellsOf(mine);
   const win = hasBingo(mine) ? new Set(LINES.filter(l => l.every(i => marked(mine, i))).flat()) : new Set();
-  let h = `<div class="bingohead"><h3 class="hand big">${esc(me)}'s card</h3><span class="muted">Round ${r.n || 1}</span></div>
+  let h = `<div class="switcher"><span>Playing on this phone:</span>${T.meta.people.map(p => `<button data-iam="${esc(p)}" aria-selected="${p === me}">${esc(p)}</button>`).join('')}</div>
+    <div class="bingohead"><h3 class="hand big">${esc(me)}'s card</h3><span class="muted">Round ${r.n || 1}</span></div>
     ${winners.length ? `<div class="winner">${icon('star')} <b>${esc(winners[0].player)}</b> got BINGO first this round!</div>` : ''}
     <div class="bingo" role="grid">${cells.map((c, i) => `<button class="cell${marked(mine, i) ? ' on' : ''}${c.free ? ' free' : ''}${win.has(i) ? ' win' : ''}" data-cell="${i}" ${c.free ? 'disabled' : ''} aria-pressed="${marked(mine, i)}"><span>${c.free ? 'Bonjour!<br><small>free</small>' : esc(BINGO_ITEMS[c.item] || '?')}</span></button>`).join('')}</div>
     <div class="sec">Everyone</div><div class="players">${T.meta.people.map(p => { const b = cards.find(x => x.player === p); const n = b ? Object.keys(b.marks || {}).length : 0; return `<div class="pl${b && b.bingoAt ? ' won' : ''}"><b>${esc(p)}</b><span>${b ? (b.bingoAt ? 'BINGO!' : `${n} spotted · best line ${bestLine(b)}/5`) : 'hasn’t opened the card yet'}</span></div>`; }).join('')}</div>
     <div class="sec">Wins so far</div><div class="score">${scoreboard()}</div>
     <div class="acts"><button class="btn" data-new-round>New round (new cards for everyone)</button></div>
-    <p class="muted" style="font-size:.85rem">Honor system: tap a square only when someone in the family actually sees it. Works offline; marks sync when you're back online.</p>`;
+    <p class="muted" style="font-size:.85rem">Sharing a phone? Tap a name above to switch cards: everyone keeps their own card and marks. Honor system: tap a square only when someone in the family actually sees it. Works offline; marks sync when you're back online.</p>`;
   body.innerHTML = h;
 }
 function scoreboard() {
@@ -1223,7 +1227,7 @@ document.addEventListener('click', async e => {
   if ((b = q('[data-buyby]'))) { LS.set('buyBy', b.dataset.buyby); return renderBuy(); }
   if (q('[data-near]')) { try { await getPos(true); renderBuy(); } catch (err) { toast(err.message); } return; }
   if ((b = q('[data-playtab]'))) { playTab = b.dataset.playtab; LS.set('playTab', playTab); return renderPlay(); }
-  if ((b = q('[data-iam]'))) { LS.set('who', b.dataset.iam); return renderPlay(); }
+  if ((b = q('[data-iam]'))) { LS.set('who', b.dataset.iam); if (b.closest('.switcher')) toast(`Now playing as ${b.dataset.iam}`); return renderPlay(); }
   if (q('[data-new-round]')) { if (!curRound() || confirm('Start a new round? Everyone gets a new card.')) newRound(); return; }
   if ((b = q('[data-cell]'))) return tapCell(+b.dataset.cell);
   if (q('[data-cache-new]')) return editCache({});
