@@ -388,7 +388,7 @@ function openStream() {
   es.onerror = () => { online = false; setStatus('off'); };
 }
 async function connect(c, quiet) {
-  conn = c; LS.set('conn', c);
+  conn = c; LS.set('conn', c); if (typeof keepJoinHash === 'function') keepJoinHash();
   pending = (await IDB.get('pending.' + c.key)) || [];
   if (!T) { const cached = await IDB.get(cacheKey()); if (cached) { T = norm(cached); refresh(); } }
   setStatus('busy');
@@ -1124,7 +1124,7 @@ async function createShared() {
   if (!/^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(db) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(db)) return $('#shareMsg').textContent = 'That should look like https://something.firebaseio.com';
   LS.set('lastDb', db); $('#shareMsg').textContent = 'Uploading…';
   const c = { db, key: rid('', 22) };
-  try { const r = await fetch(`${db}/trees/${c.key}.json`, { method: 'PUT', body: JSON.stringify(T) }); if (!r.ok) throw new Error('HTTP ' + r.status); conn = c; LS.set('conn', c); pending = []; saveCache(); openStream(); setStatus('live'); openShare(); toast('Your trip is live'); }
+  try { const r = await fetch(`${db}/trees/${c.key}.json`, { method: 'PUT', body: JSON.stringify(T) }); if (!r.ok) throw new Error('HTTP ' + r.status); conn = c; LS.set('conn', c); keepJoinHash(); pending = []; saveCache(); openStream(); setStatus('live'); openShare(); toast('Your trip is live'); }
   catch (e) { $('#shareMsg').textContent = 'Couldn’t reach the database (' + e.message + '). Check the address and the rules.'; }
 }
 const download = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
@@ -1177,7 +1177,7 @@ document.addEventListener('click', async e => {
   if (q('[data-create]')) return createShared();
   if (q('[data-copy]')) { try { await navigator.clipboard.writeText(shareLink()); toast('Link copied'); } catch (err) { toast('Select the link and copy it'); } return; }
   if (q('[data-join]')) { const m = String($('#joinUrl').value).match(/#join=([^/\s]+)\/([\w-]+)/); if (!m) return toast('That doesn’t look like the trip link'); closeDlg(); return connect({ db: dbFromLink(m[1]), key: m[2] }); }
-  if (q('[data-leave]')) { if (es) es.close(); conn = null; LS.del('conn'); pending = []; setStatus('local'); saveCache(); closeDlg(); return toast('This phone is no longer connected (a private copy stays here)'); }
+  if (q('[data-leave]')) { if (es) es.close(); conn = null; history.replaceState(null, '', location.pathname + location.search); LS.del('conn'); pending = []; setStatus('local'); saveCache(); closeDlg(); return toast('This phone is no longer connected (a private copy stays here)'); }
   if (q('[data-backup]')) return download(`paris-trip-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(T, null, 1));
   if (q('[data-restore]')) return $('#fileIn').click();
   if (q('[data-edit-meta]')) return editMeta();
@@ -1193,6 +1193,10 @@ $('#fileIn').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try { const d = norm(JSON.parse(await f.text())); if (!confirm(`Replace the trip${conn ? ' for everyone' : ''} with this backup?`)) return; T = d; if (conn) await fetch(url(''), { method: 'PUT', body: JSON.stringify(T) }); saveCache(); refresh(); toast('Backup loaded'); } catch (err) { toast('That isn’t a trip backup'); }
 });
+
+// Keep #join=… in the address: iPhone Home Screen apps don't share Safari's storage,
+// so the saved icon must carry the trip key itself.
+function keepJoinHash() { if (!conn || location.protocol === 'file:') return; const h = '#join=' + shareLink().split('#join=')[1]; if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h); }
 
 /* ---------- view switching ---------- */
 const VIEWS = ['plan', 'map', 'log', 'buy', 'play', 'more'];
@@ -1218,16 +1222,16 @@ function refresh(remote) {
 }
 function welcome(msg) {
   $('#v-plan').hidden = false;
-  $('#v-plan').innerHTML = `<div class="pad"><div class="card" style="margin-top:8vh"><h2 class="hand huge">Bonjour!</h2>${msg ? `<p class="warn">${esc(msg)}</p>` : ''}<p>This is a private trip planner. Open the trip link (or scan the QR code) a family member sent you.</p><div class="acts"><button class="btn primary" data-share>I have a link</button><button class="btn" data-restore>Open a backup</button></div></div></div>`;
+  $('#v-plan').innerHTML = `<div class="pad"><div class="card" style="margin-top:8vh"><h2 class="hand huge">Bonjour!</h2>${msg ? `<p class="warn">${esc(msg)}</p>` : ''}<p>This is a private trip planner. Open the trip link (or scan the QR code) a family member sent you. On an iPhone Home Screen icon: tap “I have a link” and paste the trip link.</p><div class="acts"><button class="btn primary" data-share>I have a link</button><button class="btn" data-restore>Open a backup</button></div></div></div>`;
 }
 (async function boot() {
   const m = location.hash.match(/#join=([^/]+)\/([\w-]+)/);
-  if (m) { history.replaceState(null, '', location.pathname + location.search); const c = { db: dbFromLink(m[1]), key: m[2] }; if (!conn || conn.key !== c.key) conn = c; LS.set('conn', conn); }
+  if (m) { const c = { db: dbFromLink(m[1]), key: m[2] }; if (!conn || conn.key !== c.key) conn = c; LS.set('conn', conn); }
   if (conn) { const cached = await IDB.get(cacheKey()); if (cached) T = norm(cached); pending = (await IDB.get('pending.' + conn.key)) || []; }
   else { const cached = await IDB.get('trip.local'); if (cached) T = norm(cached); else if (window.TRIP_SEED) { T = norm(clone(window.TRIP_SEED)); saveCache(); } }
   setStatus(conn ? 'busy' : 'local');
   if (T) { for (const b of list('bingo')) if (b.bingoAt) seenBingos.add(b.id); show(state.view); } else welcome();
-  if (conn) connect(conn, true);
+  if (conn) { keepJoinHash(); connect(conn, true); }
   loadWeather();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   window.addEventListener('online', flush);
