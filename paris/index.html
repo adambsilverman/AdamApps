@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#fbf6ea">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Paris">
+<title>Paris</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23fbf6ea'/%3E%3Cpath d='M12 2v3M10.5 5h3l.6 4h-4.2zM9.9 9h4.2l1.2 5H8.7zM8.7 14h6.6M7.2 22c1.2-3.2 2.1-5.4 2.7-8M16.8 22c-1.2-3.2-2.1-5.4-2.7-8' fill='none' stroke='%231f3a5f' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>@font-face{font-family:'Caveat';font-weight:500;font-display:swap;src:url(fonts/caveat-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Caveat';font-weight:700;font-display:swap;src:url(fonts/caveat-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Patrick Hand';font-weight:400;font-display:swap;src:url(fonts/patrick-hand-latin-400-normal.woff2) format('woff2')}
+/* ===== Sketchbook: cream paper, navy ink, red & gold ===== */
+:root{
+  --paper:#fbf6ea; --paper2:#f4ecd8; --ink:#1f3a5f; --ink2:#4a5d78; --muted:#7a8496; --line:#1f3a5f;
+  --red:#c8372d; --gold:#b98a2e; --green:#2f7d4f; --blue:#4f8cff;
+  --sight:#1f3a5f; --meal:#c8372d; --snack:#b98a2e; --travel:#6b7a90; --hotel:#6a4c93;
+  --wob:255px 12px 225px 14px/14px 225px 12px 255px; --wob2:12px 225px 14px 255px/225px 14px 255px 12px;
+  --hand:'Caveat',cursive; --body:'Patrick Hand','Kalam','Comic Sans MS',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--body);font-size:18px;line-height:1.35;color:var(--ink);background:var(--paper);
+  background-image:
+    radial-gradient(circle at 12% 18%,rgba(185,138,46,.07),transparent 40%),
+    radial-gradient(circle at 88% 70%,rgba(200,55,45,.05),transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-attachment:fixed;-webkit-tap-highlight-color:transparent}
+a{color:var(--ink)}
+h1,h2,h3{font-family:var(--hand);font-weight:700;margin:0;line-height:1.05}
+h2{font-size:2rem} h3{font-size:1.5rem}
+.hand{font-family:var(--hand);font-size:1.4rem} .hand.big{font-size:1.9rem} .hand.huge{font-size:3rem;margin:.2em 0}
+.muted{color:var(--muted)} .warn{color:var(--red)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}
+.ic.big{width:46px;height:46px;stroke-width:1.3;color:var(--red)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;background:rgba(251,246,234,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--ink);border-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='6'%3E%3Cpath d='M0 3 Q25 0 50 3 T100 3 T150 3 T200 3' fill='none' stroke='%231f3a5f' stroke-width='2'/%3E%3C/svg%3E") 0 0 6 0 repeat}
+.brand{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+.brand svg{width:34px;height:34px;flex:none;color:var(--ink)}
+.brand h1{font-size:1.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--body)}
+.hbtn{font:inherit;font-size:.9rem;background:none;border:1.5px solid var(--ink);border-radius:var(--wob);padding:4px 10px;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#b9b2a2}
+.dot.live{background:var(--green)} .dot.busy{background:var(--gold)} .dot.off{background:var(--red)}
+
+main{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+main>section{max-width:760px;margin:0 auto}
+.pad{padding:12px 14px 20px}
+
+/* bottom nav */
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;background:var(--paper);border-top:2px solid var(--ink);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+nav.bottom button{flex:1;font:inherit;font-size:.82rem;background:none;border:0;color:var(--ink2);display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;cursor:pointer}
+nav.bottom button .ic{width:24px;height:24px}
+nav.bottom button[aria-selected=true]{color:var(--red);font-weight:bold}
+nav.bottom button[aria-selected=true] .ic{stroke-width:2.2}
+
+/* buttons */
+.btn{font:inherit;font-size:1rem;display:inline-flex;align-items:center;gap:6px;justify-content:center;padding:7px 14px;background:#fffdf7;color:var(--ink);border:2px solid var(--ink);border-radius:var(--wob);cursor:pointer;text-decoration:none;box-shadow:2px 2px 0 rgba(31,58,95,.25);transition:transform .08s}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 rgba(31,58,95,.25)}
+.btn:nth-child(even){border-radius:var(--wob2)}
+.btn.primary{background:var(--ink);color:#fffdf7}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.btn.sm{font-size:.9rem;padding:4px 10px;box-shadow:1px 1px 0 rgba(31,58,95,.25)}
+.btn.big{font-size:1.25rem;padding:12px 18px;width:100%}
+.btn input{margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.addbar{margin:16px 0;text-align:center}
+
+/* days */
+.days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.days::-webkit-scrollbar{display:none}
+.days button{font:inherit;flex:none;min-width:72px;background:#fffdf7;border:2px solid var(--ink);border-radius:var(--wob);padding:5px 10px;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.days button:nth-child(even){border-radius:var(--wob2);transform:rotate(1deg)}
+.days button:nth-child(odd){transform:rotate(-1deg)}
+.days b{font-family:var(--hand);font-size:1.5rem;line-height:1}
+.days small{font-size:.75rem;color:var(--muted)}
+.days button[aria-selected=true]{background:var(--ink);color:#fffdf7}
+.days button[aria-selected=true] small{color:#dfe6f0}
+.days button.today{border-color:var(--red)}
+
+.wash{position:relative}
+.wash:before{content:"";position:absolute;inset:-4px -8px;z-index:-1;background:radial-gradient(ellipse at 30% 40%,rgba(79,140,255,.16),transparent 60%),radial-gradient(ellipse at 80% 70%,rgba(185,138,46,.15),transparent 55%);border-radius:40% 60% 50% 45%/55% 40% 60% 45%;filter:blur(2px)}
+.dayhead{padding:10px 6px 8px;margin:4px 0 10px;isolation:isolate}
+.dayhead .fr{font-family:var(--hand);color:var(--red);font-size:1.3rem}
+.dayhead h2{font-size:2.3rem}
+.dayhead p{margin:4px 0}
+.wx{font-size:.95rem;color:var(--ink2);margin-top:4px}
+
+/* stop cards */
+.stop{display:flex;gap:10px;padding:10px 12px;margin:0 0 12px;background:#fffdf7;border:2px solid var(--ink);border-radius:var(--wob);box-shadow:3px 3px 0 rgba(31,58,95,.13);position:relative}
+.stop:nth-child(even){border-radius:var(--wob2)}
+.stop:before{content:"";position:absolute;left:-2px;top:12px;bottom:12px;width:5px;background:var(--c);border-radius:3px;opacity:.85}
+.stop.done{opacity:.55}
+.stop.done .st{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.stop.next{border-color:var(--red);box-shadow:3px 3px 0 rgba(200,55,45,.25)}
+.stop.next:after{content:"next up";position:absolute;right:10px;top:-12px;font-family:var(--hand);font-size:1.2rem;background:var(--paper);color:var(--red);padding:0 6px}
+.time{flex:none;width:54px;text-align:center;font-family:var(--hand);font-size:1.35rem;line-height:1;color:var(--ink)}
+.time .cat{margin-top:6px;color:var(--c)}
+.time .cat .ic{width:26px;height:26px}
+.sbody{flex:1;min-width:0}
+.st{font-family:var(--hand);font-size:1.55rem;line-height:1.05;cursor:pointer;font-weight:700}
+.sp{font-size:.95rem;color:var(--ink2)}
+.more{white-space:pre-wrap;font-size:.97rem;margin-top:6px;color:var(--ink)}
+.conf{font-size:.9rem;color:var(--green)}
+.chip{display:inline-block;font-family:var(--body);font-size:.72rem;font-weight:normal;padding:1px 9px;margin-left:8px;vertical-align:4px;transform:rotate(-2deg);color:var(--ink);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.25) 0 4px,transparent 4px 8px),var(--tape,#f2d98a);clip-path:polygon(3% 0,97% 4%,100% 50%,96% 100%,2% 96%,0 50%)}
+.chip.book{--tape:#f7b9b0} .chip.booked{--tape:#bfe0c6} .chip.walkin{--tape:#f2d98a}
+
+/* generic */
+.pagehead{display:flex;gap:12px;align-items:center;margin:6px 0 14px}
+.pagehead h2{font-size:2.2rem}
+.pagehead p{margin:2px 0 0}
+.sec{font-family:var(--hand);font-size:1.5rem;color:var(--red);margin:18px 0 6px;border-bottom:1.5px dashed rgba(31,58,95,.35)}
+.card{background:#fffdf7;border:2px solid var(--ink);border-radius:var(--wob);padding:12px 14px;margin:0 0 12px;box-shadow:3px 3px 0 rgba(31,58,95,.13);position:relative}
+.card:nth-of-type(even){border-radius:var(--wob2)}
+.card h3{font-size:1.45rem}
+.todo{display:flex;gap:10px;align-items:flex-start}
+.todo input[type=checkbox]{appearance:none;flex:none;width:26px;height:26px;margin:2px 0 0;border:2px solid var(--ink);border-radius:5px 8px 4px 9px;background:#fff;cursor:pointer;display:grid;place-items:center}
+.todo input[type=checkbox]:checked:after{content:"✓";font-family:var(--hand);font-size:1.7rem;line-height:1;color:var(--red);margin-top:-6px}
+.card.todo.done .tt,.buyitem.bought .tt{text-decoration:line-through;color:var(--muted)}
+.tt{font-size:1.08rem}
+.due{font-family:var(--hand);color:var(--red);font-size:1.2rem;line-height:1}
+.empty{text-align:center;color:var(--muted);font-family:var(--hand);font-size:1.4rem;margin:26px 10px}
+.logitem img{display:block;max-width:100%;margin-top:8px;border:6px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);transform:rotate(-1deg);cursor:zoom-in}
+.logitem:before{content:"";position:absolute;top:-9px;left:42%;width:70px;height:20px;background:rgba(242,217,138,.8);transform:rotate(-4deg)}
+.meta{font-size:.85rem;color:var(--muted)}
+.dist{font-family:var(--hand);color:var(--green);font-size:1.25rem}
+.buyitem.bought{opacity:.6}
+
+/* map */
+.mapwrap{position:relative;height:calc(100vh - 140px);height:calc(100dvh - 140px - env(safe-area-inset-bottom))}
+#map{position:absolute;inset:0;background:var(--paper2)}
+#map .leaflet-tile-pane{filter:sepia(.45) saturate(.75) brightness(1.03)}
+.mapbar{position:absolute;z-index:500;left:8px;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.mapbar select{font:inherit;padding:4px 8px;border:2px solid var(--ink);border-radius:var(--wob);background:#fffdf7;color:var(--ink)}
+.pin{width:26px;height:26px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);display:grid;place-items:center;color:#fff;font:bold 11px/1 system-ui;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin span{transform:rotate(45deg)}
+.leaflet-popup-content{font-family:var(--body);font-size:15px}
+.pickmap{position:fixed;inset:0;z-index:1000;background:var(--paper);display:flex;flex-direction:column}
+.pickmap #pm{flex:1}
+.pmbar{display:flex;gap:8px;align-items:center;padding:10px calc(10px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom));border-top:2px solid var(--ink)}
+.pmbar span{flex:1;font-family:var(--hand);font-size:1.3rem}
+
+/* dialogs */
+dialog{border:2px solid var(--ink);border-radius:var(--wob);padding:0;background:var(--paper);color:var(--ink);width:min(560px,94vw);max-height:90vh;box-shadow:6px 6px 0 rgba(31,58,95,.2)}
+dialog::backdrop{background:rgba(31,58,95,.35)}
+#dlg{display:none;flex-direction:column}
+#dlg[open]{display:flex}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 4px}
+.dh h3{font-size:1.8rem}
+.x{font:inherit;background:none;border:0;font-size:1.3rem;color:var(--ink);cursor:pointer}
+.db{padding:6px 16px 12px;overflow:auto}
+.df{display:flex;gap:8px;justify-content:flex-end;padding:10px 16px 14px;border-top:1.5px dashed rgba(31,58,95,.35)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label,.form-l{display:flex;flex-direction:column;gap:3px;font-family:var(--hand);font-size:1.2rem}
+.form .full{grid-column:1/-1}
+.form input,.form textarea,.form select{font:inherit;font-family:var(--body);font-size:16px;padding:7px 9px;border:2px solid var(--ink);border-radius:6px 10px 5px 9px;background:#fffdf7;color:var(--ink);width:100%}
+.hint{font-family:var(--body);font-size:.8rem;color:var(--muted)}
+.locline{font-size:.9rem;color:var(--green)}
+@media (max-width:480px){.form{grid-template-columns:1fr}}
+
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;transition:.25s;background:var(--ink);color:#fffdf7;padding:9px 16px;border-radius:var(--wob);z-index:2000;display:flex;gap:12px;align-items:center;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{font:inherit;background:none;border:0;color:#f2d98a;text-decoration:underline;cursor:pointer}
+.qr{display:flex;justify-content:center;margin:10px 0}
+.qr svg{width:220px;height:220px;background:#fff;padding:6px;border:2px solid var(--ink)}
+#lightbox{background:rgba(0,0,0,.85);border:0;max-width:100vw;max-height:100vh;width:100vw;height:100vh;display:none;place-items:center}
+#lightbox[open]{display:grid}
+#lightbox img{max-width:96vw;max-height:94vh}
+.secret{margin-top:8px;padding:10px;background:repeating-linear-gradient(0deg,#fff8e1 0 26px,#e9dfc4 26px 27px);border-left:4px solid var(--gold);font-family:var(--hand);font-size:1.35rem}
+details summary{cursor:pointer}
+
+/* play: segmented */
+.seg{display:flex;gap:0;margin:2px 0 14px;border:2px solid var(--ink);border-radius:var(--wob);overflow:hidden}
+.seg button{flex:1;font-family:var(--hand);font-size:1.45rem;padding:4px;background:#fffdf7;border:0;color:var(--ink);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--ink);color:#fffdf7}
+
+/* bingo */
+.bingohead{display:flex;justify-content:space-between;align-items:baseline}
+.bingo{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0 6px;padding:6px;background:#fffdf7;border:2.5px solid var(--ink);border-radius:var(--wob)}
+.cell{font:inherit;font-size:clamp(.64rem,2.6vw,.92rem);line-height:1.12;aspect-ratio:1;padding:3px;border:1.5px solid var(--ink);border-radius:6px 9px 5px 8px;background:#fff;color:var(--ink);cursor:pointer;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;hyphens:auto}
+.cell:nth-child(odd){border-radius:9px 5px 8px 6px}
+.cell span{position:relative;z-index:1}
+.cell.on:before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 40% 40%,rgba(200,55,45,.55),rgba(200,55,45,.35) 60%,rgba(200,55,45,.05) 72%);transform:rotate(-12deg) scale(1.05,.95)}
+.cell.on{color:#5a1712}
+.cell.free{background:var(--ink);color:#fffdf7;font-family:var(--hand);font-size:1.05rem;cursor:default}
+.cell.free small{font-family:var(--body);font-size:.65rem;opacity:.8}
+.cell.win{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold);animation:pop .5s}
+@keyframes pop{50%{transform:scale(1.08)}}
+.winner{font-family:var(--hand);font-size:1.5rem;color:var(--red);text-align:center;margin:4px 0}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pl{border:1.5px solid var(--ink);border-radius:var(--wob);padding:6px 10px;background:#fffdf7}
+.pl b{font-family:var(--hand);font-size:1.4rem;display:block;line-height:1}
+.pl span{font-size:.85rem;color:var(--muted)}
+.pl.won{border-color:var(--red);background:#fff1ee}
+.pl.won span{color:var(--red);font-weight:bold}
+.score{display:flex;gap:8px;flex-wrap:wrap}
+.sc{border:1.5px dashed var(--ink);padding:3px 12px;border-radius:var(--wob2)}
+.sc b{font-family:var(--hand);font-size:1.3rem}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:3000;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;animation:fall 2.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+/* hunt */
+.hunt.close{border-color:var(--green);box-shadow:3px 3px 0 rgba(47,125,79,.3)}
+.compass{width:190px;height:190px;margin:8px auto}
+.compass svg{width:100%;height:100%}
+.compass .ring{fill:#fffdf7;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:6 3}
+.compass .n{font-family:var(--hand);font-size:13px;text-anchor:middle;fill:var(--red)}
+.compass .arr{fill:var(--red);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
+#arrow{transition:transform .4s}
+.big-dist{text-align:center;font-family:var(--hand);font-size:2.4rem;line-height:1}
+
+@media (min-width:900px){body{font-size:17px}}
+@media print{header.top,nav.bottom,.acts,.addbar,.days{display:none!important}main>section[hidden]{display:none}body{background:#fff}.stop,.card{box-shadow:none;break-inside:avoid}}
+
+/* back to hotel */
+.hbtn.red{background:var(--red);border-color:var(--red);color:#fff}
+@media (max-width:420px){#hotelBtn{font-size:.8rem;padding:4px 7px}#stat{display:none}}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
+.modes button{font:inherit;position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;background:#fffdf7;border:2px solid var(--ink);border-radius:var(--wob);color:var(--ink);cursor:pointer}
+.modes button:nth-child(2){border-radius:var(--wob2)}
+.modes button[aria-selected=true]{background:var(--ink);color:#fffdf7}
+.modes b{font-family:var(--hand);font-size:1.4rem;line-height:1}
+.modes .big-t{font-family:var(--hand);font-size:1.7rem;line-height:1.1}
+.modes small{font-size:.72rem;opacity:.85;text-align:center}
+.modes i{position:absolute;top:-11px;right:-4px;font-style:normal;font-family:var(--hand);font-size:1rem;background:var(--gold);color:#fff;padding:0 6px;transform:rotate(4deg)}
+.steps{list-style:none;padding:0;margin:6px 0;border-left:2px dashed rgba(31,58,95,.4);margin-left:28px}
+.steps li{display:flex;gap:10px;align-items:baseline;padding:5px 0 5px 0;position:relative}
+.steps li:before{content:"";position:absolute;left:-7px;top:12px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--red)}
+.steps .clk{flex:none;width:62px;margin-left:10px;font-family:var(--hand);font-size:1.2rem;color:var(--red)}
+.mline{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:50%;font:bold 13px/1 system-ui;vertical-align:1px}
+.taxicard{margin:6px 0 6px 28px;padding:14px;background:#fff;border:2.5px solid var(--ink);border-radius:var(--wob);text-align:center;font-size:1.15rem}
+.taxicard b{display:block;font-family:var(--hand);font-size:2rem;line-height:1.1;margin:4px 0}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 10px}
+.filters button{font:inherit;font-size:.95rem;padding:3px 11px;background:#fffdf7;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--wob);cursor:pointer}
+.filters button:nth-child(even){border-radius:var(--wob2)}
+.filters button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.filters small{opacity:.75}
+.addedby{font-size:.85rem;color:var(--muted)}.addedby b{font-family:var(--hand);font-size:1.15rem;color:var(--ink);font-weight:700}
+</style>
+<script src="qrcode.js"></script>
+<script src="../private/paris-trip.js" onerror="void 0"></script>
+</head><body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 2v3M10.5 5h3l.6 4h-4.2zM9.9 9h4.2l1.2 5H8.7zM8.7 14h6.6M7.2 22c1.2-3.2 2.1-5.4 2.7-8M16.8 22c-1.2-3.2-2.1-5.4-2.7-8M9.6 19.2c1.3-1.4 3.5-1.4 4.8 0"/></svg>
+    <div style="min-width:0"><h1 id="tTitle">Paris</h1><small id="tSub"></small></div></div>
+  <button class="hbtn red" id="hotelBtn" title="Step-by-step back to the hotel"><svg viewBox="0 0 24 24" class="ic"><path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M6.5 12.5a1.8 1.8 0 1 0 0-.1"/></svg>Back to hotel</button>
+  <button class="hbtn" id="syncBtn" title="Sync & share"><span class="dot" id="dot"></span><span id="stat">This phone</span></button>
+</header>
+<main>
+  <section id="v-plan"></section>
+  <section id="v-map" hidden></section>
+  <section id="v-log" hidden></section>
+  <section id="v-buy" hidden></section>
+  <section id="v-play" hidden></section>
+  <section id="v-more" hidden></section>
+</main>
+<nav class="bottom" role="tablist">
+  <button data-view="plan" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/></svg>Plan</button>
+  <button data-view="map"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Map</button>
+  <button data-view="log"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Log</button>
+  <button data-view="buy"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy</button>
+  <button data-view="play"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Play</button>
+  <button data-view="more"><svg class="ic" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>More</button>
+</nav>
+<dialog id="dlg"></dialog>
+<dialog id="lightbox"></dialog>
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="photoIn" accept="image/*" hidden>
+<input type="file" id="fileIn" accept=".json,application/json" hidden>
+
+<script>
+/* Paris métro stations & links, from Île-de-France Mobilités open data (Licence Ouverte / ODbL) */
+const METRO={"s":[["Abbesses",48.88461,2.33823],["Aimé Césaire",48.90826,2.37775],["Alexandre Dumas",48.85631,2.39423],["Alma - Marceau",48.86457,2.30169],["Alésia",48.82818,2.32685],["Anatole France",48.8917,2.28487],["Anvers",48.88287,2.34413],["Argentine",48.87577,2.28905],["Arts et Métiers",48.86553,2.35713],["Asnières - Gennevilliers Les Courtilles",48.93054,2.28383],["Assemblée Nationale",48.86151,2.32084],["Aubervilliers-Pantin Quatre Chemins",48.9037,2.39228],["Avenue Émile Zola",48.84698,2.29398],["Avron",48.85132,2.39849],["Aéroport d’Orly (Terminaux 1-2-3)",48.7286,2.36069],["Bagneux - Lucie Aubrac",48.80355,2.31744],["Balard",48.83648,2.2781],["Barbara",48.80975,2.31764],["Barbès - Rochechouart",48.88411,2.34975],["Basilique de Saint-Denis",48.93743,2.36007],["Bastille",48.85297,2.36872],["Bel-Air",48.84161,2.40099],["Belleville",48.87214,2.37713],["Bercy",48.83902,2.38128],["Bibliothèque François Mitterrand",48.82979,2.37673],["Billancourt",48.83204,2.23819],["Bir-Hakeim",48.85415,2.28976],["Blanche",48.88352,2.33261],["Bobigny - Pantin - Raymond Queneau",48.89534,2.42626],["Bobigny Pablo Picasso",48.90699,2.44946],["Boissière",48.86711,2.29016],["Bolivar",48.88079,2.37393],["Bonne Nouvelle",48.87057,2.34836],["Botzaris",48.87949,2.38936],["Boucicaut",48.84098,2.28815],["Boulogne Jean Jaurès",48.84305,2.23839],["Boulogne Pont de Saint-Cloud",48.8407,2.22839],["Bourse",48.86874,2.34075],["Brochant",48.89117,2.31941],["Bréguet-Sabin",48.85623,2.37026],["Buttes Chaumont",48.87837,2.38181],["Buzenval",48.85211,2.40148],["Bérault",48.84551,2.42834],["Cadet",48.87607,2.34342],["Cambronne",48.84781,2.3017],["Campo-Formio",48.83587,2.3588],["Cardinal Lemoine",48.84648,2.35147],["Carrefour Pleyel",48.91972,2.34359],["Censier - Daubenton",48.84046,2.35174],["Champs-Élysées - Clemenceau",48.86785,2.31373],["Chardon Lagache",48.84492,2.26664],["Charenton - Écoles",48.82157,2.4142],["Charles Michels",48.84629,2.28644],["Charles de Gaulle - Etoile",48.87363,2.29462],["Charonne",48.85466,2.38553],["Chaussée d'Antin - La Fayette",48.87364,2.33328],["Chemin Vert",48.85738,2.36799],["Chevaleret",48.83486,2.36769],["Chevilly-Larue (Marché International)",48.75905,2.36648],["Château Landon",48.87965,2.36258],["Château Rouge",48.88748,2.34952],["Château d'Eau",48.8722,2.35657],["Château de Vincennes",48.84429,2.44077],["Châtelet",48.85826,2.34829],["Châtillon-Montrouge",48.81062,2.30268],["Cité",48.85538,2.34688],["Cluny - La Sorbonne",48.85063,2.34472],["Colonel Fabien",48.87796,2.37042],["Commerce",48.84461,2.29377],["Concorde",48.86556,2.32134],["Convention",48.83732,2.29729],["Corentin Cariou",48.89491,2.38211],["Corentin Celton",48.82703,2.27911],["Corvisart",48.82984,2.34912],["Coteaux Beauclair",48.88198,2.46835],["Cour Saint-Emilion",48.83334,2.38654],["Courcelles",48.87916,2.3032],["Couronnes",48.86896,2.38059],["Crimée",48.89084,2.37704],["Croix de Chavaux",48.85856,2.43626],["Créteil - L'Échat",48.79646,2.44914],["Créteil - Préfecture",48.77967,2.46012],["Créteil - Université",48.78996,2.45227],["Danube",48.8819,2.39337],["Daumesnil",48.83947,2.39541],["Denfert-Rochereau",48.83389,2.33277],["Dugommier",48.83875,2.38859],["Dupleix",48.85117,2.29261],["Duroc",48.84716,2.31606],["Edgar Quinet",48.84094,2.32533],["Esplanade de la Défense",48.88756,2.24942],["Etienne Marcel",48.86379,2.3499],["Europe",48.8788,2.3229],["Exelmans",48.84301,2.26015],["Faidherbe - Chaligny",48.84986,2.38506],["Falguière",48.84507,2.31839],["Filles du Calvaire",48.86247,2.36606],["Fort d'Aubervilliers",48.91468,2.4041],["Franklin D. Roosevelt",48.86919,2.30997],["Front Populaire",48.90654,2.36564],["Félix Faure",48.84299,2.29257],["Gabriel Péri",48.91659,2.29407],["Gallieni",48.86499,2.41668],["Gambetta",48.86506,2.39868],["Gare Montparnasse",48.84067,2.31934],["Gare Saint-Lazare",48.87594,2.32527],["Gare d'Austerlitz",48.84235,2.36683],["Gare de Lyon",48.8444,2.37515],["Gare de l'Est",48.87703,2.35865],["Gare du Nord",48.88096,2.35614],["Garibaldi",48.9063,2.33181],["Gaîté",48.83803,2.32233],["George V",48.87182,2.3012],["Glacière",48.83089,2.34387],["Goncourt",48.87006,2.37089],["Grands Boulevards",48.87114,2.34346],["Guy Môquet",48.89285,2.32749],["Havre - Caumartin",48.87357,2.32715],["Hoche",48.89133,2.40195],["Hôpital Bicêtre",48.81041,2.35012],["Hôtel de Ville",48.85662,2.35141],["Invalides",48.86171,2.31377],["Iéna",48.86466,2.29412],["Jacques Bonsergent",48.87087,2.3608],["Jasmin",48.85227,2.26808],["Jaurès",48.88246,2.37079],["Javel",48.84638,2.27767],["Jourdain",48.87438,2.38935],["Jules Joffrin",48.8926,2.34467],["Jussieu",48.84617,2.35466],["Kléber",48.8714,2.29324],["L'Haÿ-les-Roses",48.77554,2.35403],["La Chapelle",48.88444,2.36044],["La Courneuve - 8 Mai 1945",48.92089,2.41069],["La Dhuys",48.87805,2.46514],["La Défense",48.89161,2.23976],["La Fourche",48.88773,2.3254],["La Motte-Picquet - Grenelle",48.84918,2.29841],["La Muette",48.85824,2.27387],["La Tour-Maubourg",48.85745,2.3099],["Lamarck - Caulaincourt",48.88957,2.33968],["Laumière",48.88483,2.37969],["Le Kremlin-Bicêtre",48.81037,2.36218],["Le Peletier",48.87467,2.33964],["Ledru-Rollin",48.85135,2.37591],["Les Agnettes",48.92324,2.28658],["Les Gobelins",48.83657,2.35158],["Les Halles",48.86252,2.34607],["Les Sablons",48.88006,2.27114],["Liberté",48.82611,2.40713],["Liège",48.87978,2.3281],["Louis Blanc",48.88161,2.36525],["Louise Michel",48.88852,2.28822],["Lourmel",48.83846,2.28234],["Louvre - Rivoli",48.8609,2.34064],["Mabillon",48.85283,2.33623],["Madeleine",48.87003,2.32472],["Mairie d'Aubervilliers",48.91403,2.38138],["Mairie d'Issy",48.82457,2.27364],["Mairie d'Ivry",48.81105,2.3841],["Mairie de Clichy",48.90306,2.30513],["Mairie de Montreuil",48.86235,2.4424],["Mairie de Montrouge",48.81862,2.32079],["Mairie de Saint-Ouen",48.91252,2.33428],["Mairie des Lilas",48.87976,2.41615],["Maison Blanche",48.82185,2.35863],["Maisons-Alfort - Les Juilliottes",48.80365,2.4448],["Maisons-Alfort - Stade",48.80887,2.43511],["Malakoff - Plateau de Vanves",48.82255,2.29886],["Malakoff - Rue Etienne Dolet",48.81477,2.29665],["Malesherbes",48.88244,2.31023],["Maraîchers",48.85267,2.40609],["Marcadet - Poissonniers",48.89132,2.35027],["Marcel Sembat",48.83374,2.2435],["Marx Dormoy",48.89023,2.35964],["Maubert - Mutualité",48.8498,2.34863],["Michel Bizot",48.83689,2.40268],["Michel-Ange - Auteuil",48.84823,2.26467],["Michel-Ange - Molitor",48.8452,2.26185],["Mirabeau",48.84734,2.2736],["Miromesnil",48.87356,2.31459],["Monceau",48.88046,2.30894],["Montgallet",48.8443,2.39016],["Montreuil - Hôpital",48.87761,2.45493],["Mouton-Duvernet",48.83108,2.32967],["Ménilmontant",48.86687,2.3833],["Nation",48.84893,2.39633],["Nationale",48.83306,2.36258],["Neuilly Porte Maillot",48.87806,2.28205],["Notre-Dame des Champs",48.84492,2.32875],["Notre-Dame-de-Lorette",48.87587,2.33792],["Oberkampf",48.86449,2.36836],["Odéon",48.85214,2.33965],["Olympiades",48.82707,2.3672],["Opéra",48.87124,2.33189],["Ourcq",48.88715,2.38715],["Palais Royal - Musée du Louvre",48.86253,2.33601],["Parmentier",48.86563,2.3745],["Passy",48.85787,2.28537],["Pasteur",48.84244,2.31253],["Pelleport",48.86835,2.40144],["Pernety",48.83326,2.31924],["Philippe Auguste",48.85801,2.39022],["Picpus",48.84509,2.40212],["Pierre et Marie Curie",48.81557,2.37661],["Pigalle",48.88227,2.33772],["Place Monge",48.84315,2.35214],["Place d'Italie",48.83108,2.35582],["Place de Clichy",48.88403,2.32848],["Place des Fêtes",48.87715,2.39335],["Plaisance",48.83173,2.3143],["Pointe du Lac",48.76903,2.46435],["Poissonnière",48.87753,2.34893],["Pont Cardinet",48.88783,2.31506],["Pont Marie (Cité des Arts)",48.85373,2.35645],["Pont Neuf",48.859,2.34301],["Pont de Levallois - Bécon",48.89725,2.28022],["Pont de Neuilly",48.88423,2.25972],["Pont de Sèvres",48.82981,2.23073],["Porte Dauphine",48.87158,2.27545],["Porte Dorée",48.8355,2.40677],["Porte d'Auteuil",48.84756,2.25891],["Porte d'Italie",48.81877,2.35992],["Porte d'Ivry",48.82138,2.3695],["Porte d'Orléans",48.82242,2.32557],["Porte de Bagnolet",48.86399,2.40879],["Porte de Champerret",48.88567,2.29286],["Porte de Charenton",48.83244,2.40019],["Porte de Choisy",48.8198,2.36501],["Porte de Clichy",48.89441,2.31381],["Porte de Clignancourt",48.89818,2.34511],["Porte de Montreuil",48.8536,2.41097],["Porte de Pantin",48.88886,2.3941],["Porte de Saint-Cloud",48.83801,2.25716],["Porte de Saint-Ouen",48.89768,2.32925],["Porte de Vanves",48.827,2.30544],["Porte de Versailles",48.83252,2.28784],["Porte de Vincennes",48.84716,2.41017],["Porte de la Chapelle",48.89765,2.35942],["Porte de la Villette",48.89783,2.38621],["Porte des Lilas",48.87707,2.40823],["Pré-Saint-Gervais",48.87965,2.39846],["Pyramides",48.86636,2.33427],["Pyrénées",48.87396,2.38503],["Père Lachaise",48.86273,2.387],["Péreire Levallois",48.88513,2.29742],["Quai de la Gare",48.83701,2.37324],["Quai de la Rapée",48.84589,2.36772],["Quatre Septembre",48.86964,2.33766],["Rambuteau",48.86052,2.35327],["Ranelagh",48.85561,2.27042],["Raspail",48.83878,2.33062],["Rennes",48.84865,2.32832],["Reuilly - Diderot",48.84727,2.3866],["Richard-Lenoir",48.85893,2.37163],["Richelieu - Drouot",48.87203,2.33901],["Riquet",48.88833,2.37397],["Robespierre",48.85564,2.42222],["Romainville - Carnot",48.8834,2.4408],["Rome",48.88209,2.3207],["Rosny Bois Perrier",48.88249,2.48139],["Rue Saint-Maur",48.86409,2.38047],["Rue de la Pompe",48.86472,2.27829],["Rue des Boulets",48.85214,2.38956],["Rue du Bac",48.85614,2.32579],["Réaumur - Sébastopol",48.86609,2.35186],["République",48.86769,2.36415],["Saint-Ambroise",48.86173,2.37539],["Saint-Augustin",48.87459,2.31965],["Saint-Denis - Pleyel",48.91783,2.34502],["Saint-Denis - Porte de Paris",48.92964,2.35764],["Saint-Denis - Université",48.9462,2.36465],["Saint-Fargeau",48.87185,2.40441],["Saint-François-Xavier",48.85122,2.31435],["Saint-Georges",48.8787,2.33753],["Saint-Germain-des-Prés",48.85348,2.33342],["Saint-Jacques",48.83289,2.33713],["Saint-Mandé",48.84604,2.41883],["Saint-Marcel",48.83908,2.36095],["Saint-Michel Notre-Dame",48.8528,2.34439],["Saint-Ouen",48.90412,2.32076],["Saint-Paul (Le Marais)",48.85503,2.36151],["Saint-Philippe du Roule",48.87279,2.31089],["Saint-Placide",48.84671,2.32662],["Saint-Sulpice",48.85149,2.33198],["Saint-Sébastien - Froissart",48.86097,2.36725],["Sentier",48.86734,2.34708],["Serge Gainsbourg",48.88115,2.42664],["Simplon",48.895,2.34677],["Solférino",48.85823,2.32334],["Stalingrad",48.88406,2.36693],["Strasbourg - Saint-Denis",48.86924,2.35304],["Sully - Morland",48.85099,2.36221],["Sèvres - Babylone",48.85156,2.32696],["Sèvres-Lecourbe",48.84515,2.31031],["Ségur",48.8472,2.30719],["Temple",48.86645,2.3613],["Ternes",48.87825,2.29814],["Thiais - Orly (Pont de Rungis)",48.74723,2.37123],["Tolbiac",48.82585,2.35697],["Trinité - d'Estienne d'Orves",48.8765,2.3319],["Trocadéro",48.86345,2.28722],["Tuileries",48.86428,2.33115],["Télégraphe",48.87522,2.39847],["Vaneau",48.84854,2.32063],["Varenne",48.85662,2.31505],["Vaugirard",48.83934,2.30107],["Vavin",48.84189,2.32926],["Victor Hugo",48.86975,2.28527],["Villejuif - Louis Aragon",48.78764,2.36652],["Villejuif Léo Lagrange",48.80506,2.36387],["Villejuif Paul Vaillant-Couturier",48.79627,2.3673],["Villiers",48.88152,2.31558],["Volontaires",48.84152,2.30824],["Voltaire",48.85829,2.37987],["Wagram",48.88349,2.30398],["École Militaire",48.85445,2.30566],["École Vétérinaire de Maisons-Alfort",48.814,2.42157],["Église d'Auteuil",48.84772,2.26976],["Église de Pantin",48.89347,2.41348]],"n":[[211,"8"],[81,"8"],[266,"3"],[197,"3"],[296,"3"],[266,"5"],[191,"5"],[123,"5"],[178,"10"],[50,"10"],[35,"10"],[221,"10"],[254,"5"],[117,"3"],[194,"3"],[105,"3"],[177,"10"],[318,"10"],[262,"9"],[301,"9"],[138,"9"],[115,"9"],[255,"9"],[32,"9"],[267,"9"],[191,"9"],[314,"9"],[268,"9"],[117,"9"],[180,"9"],[282,"9"],[98,"9"],[231,"9"],[171,"9"],[257,"9"],[161,"9"],[233,"9"],[93,"9"],[173,"9"],[250,"9"],[124,"9"],[54,"9"],[122,"9"],[266,"9"],[291,"9"],[186,"9"],[263,"9"],[41,"9"],[55,"9"],[177,"9"],[178,"9"],[3,"9"],[266,"11"],[114,"11"],[8,"11"],[218,"9"],[25,"9"],[79,"9"],[103,"3B"],[200,"3B"],[272,"3B"],[240,"3B"],[240,"11"],[164,"11"],[303,"11"],[103,"3"],[244,"3"],[225,"3"],[209,"11"],[127,"11"],[125,"5"],[290,"5"],[141,"5"],[193,"14"],[24,"14"],[165,"14"],[75,"14"],[23,"14"],[107,"14"],[63,"14"],[242,"14"],[156,"14"],[105,"14"],[213,"14"],[92,"3"],[105,"12"],[156,"12"],[300,"12"],[69,"12"],[63,"11"],[120,"11"],[106,"10"],[129,"10"],[46,"10"],[137,"10"],[295,"10"],[12,"10"],[88,"10"],[304,"10"],[126,"10"],[52,"10"],[155,"10"],[293,"10"],[192,"10"],[175,"10"],[66,"10"],[293,"12"],[252,"12"],[264,"12"],[106,"5"],[247,"5"],[278,"5"],[179,"10"],[36,"10"],[249,"11"],[243,"11"],[22,"11"],[8,"3"],[265,"3"],[287,"11"],[45,"5"],[109,"5"],[39,"5"],[232,"5"],[195,"5"],[118,"5"],[20,"5"],[207,"5"],[108,"5"],[28,"5"],[319,"5"],[29,"5"],[286,"3"],[261,"3"],[245,"3"],[315,"3"],[226,"3"],[102,"3"],[152,"3"],[248,"3"],[37,"3"],[312,"3"],[170,"3"],[5,"3"],[216,"3"],[104,"12"],[189,"12"],[95,"12"],[199,"12"],[313,"12"],[205,"12"],[274,"12"],[0,"12"],[238,"12"],[174,"12"],[99,"12"],[236,"12"],[70,"12"],[72,"12"],[289,"12"],[190,"12"],[10,"12"],[306,"12"],[172,"12"],[128,"12"],[140,"12"],[158,"12"],[186,"2"],[13,"2"],[186,"6"],[203,"6"],[281,"1"],[20,"1"],[120,"1"],[302,"1"],[69,"1"],[196,"1"],[253,"1"],[186,"1"],[107,"1"],[237,"1"],[277,"1"],[188,"1"],[7,"1"],[148,"1"],[154,"1"],[63,"1"],[98,"1"],[112,"1"],[49,"1"],[53,"1"],[63,"4"],[147,"4"],[65,"4"],[49,"13"],[180,"13"],[121,"13"],[53,"2"],[297,"2"],[308,"2"],[53,"6"],[130,"6"],[69,"8"],[156,"8"],[121,"8"],[20,"8"],[56,"8"],[144,"8"],[253,"8"],[94,"8"],[182,"8"],[217,"1"],[90,"1"],[135,"1"],[42,"1"],[62,"1"],[312,"2"],[181,"2"],[259,"2"],[290,"2"],[132,"2"],[125,"2"],[76,"2"],[219,"2"],[208,"2"],[244,"2"],[202,"2"],[185,"2"],[2,"2"],[205,"2"],[6,"2"],[27,"2"],[77,"2"],[67,"2"],[18,"2"],[22,"2"],[208,"13"],[150,"13"],[136,"13"],[18,"4"],[109,"4"],[60,"4"],[251,"4"],[307,"4"],[85,"4"],[172,"4"],[288,"4"],[230,"4"],[291,"4"],[265,"4"],[61,"4"],[104,"4"],[275,"4"],[192,"4"],[284,"4"],[279,"4"],[283,"4"],[224,"4"],[4,"4"],[162,"4"],[91,"4"],[184,"4"],[108,"4"],[251,"6"],[85,"6"],[89,"6"],[104,"6"],[199,"6"],[104,"13"],[88,"13"],[111,"13"],[276,"6"],[291,"8"],[266,"8"],[32,"8"],[113,"6"],[246,"6"],[23,"6"],[57,"6"],[137,"6"],[87,"6"],[44,"6"],[294,"6"],[301,"6"],[198,"6"],[30,"6"],[26,"6"],[21,"6"],[207,"6"],[187,"6"],[73,"6"],[84,"6"],[86,"6"],[137,"8"],[68,"8"],[316,"8"],[84,"8"],[176,"8"],[305,"13"],[16,"8"],[153,"8"],[34,"8"],[100,"8"],[139,"8"],[194,"8"],[255,"8"],[115,"8"],[96,"8"],[285,"8"],[220,"8"],[227,"8"],[149,"8"],[51,"8"],[317,"8"],[80,"8"],[82,"8"],[166,"8"],[167,"8"],[273,"13"],[105,"13"],[229,"13"],[38,"13"],[160,"13"],[234,"13"],[110,"13"],[116,"13"],[235,"13"],[210,"13"],[168,"13"],[201,"13"],[145,"13"],[9,"13"],[101,"13"],[169,"13"],[64,"13"],[47,"13"],[271,"13"],[163,"13"],[270,"13"],[19,"13"],[63,"7"],[214,"7"],[215,"7"],[207,"7"],[146,"7"],[299,"7"],[206,"7"],[129,"7"],[48,"7"],[59,"7"],[108,"7"],[151,"7"],[290,"7"],[256,"7"],[292,"7"],[165,"7"],[78,"7"],[223,"7"],[228,"7"],[204,"7"],[222,"7"],[239,"7"],[71,"7"],[11,"7"],[242,"7"],[194,"7"],[196,"7"],[212,"7"],[43,"7"],[55,"7"],[143,"7"],[142,"7"],[97,"7"],[133,"7"],[159,"7"],[310,"7"],[311,"7"],[309,"7"],[1,"12"],[125,"7B"],[151,"7B"],[31,"7B"],[209,"7B"],[241,"7B"],[33,"7B"],[40,"7B"],[83,"7B"],[17,"4"],[229,"14"],[280,"14"],[163,"14"],[269,"14"],[15,"4"],[157,"12"],[258,"11"],[183,"11"],[134,"11"],[74,"11"],[260,"11"],[298,"14"],[58,"14"],[14,"14"],[131,"14"],[119,"14"]],"e":[[0,1],[1,315],[2,3],[2,4],[3,133],[4,117],[5,6],[5,7],[6,12],[7,128],[8,9],[8,10],[8,11],[9,112],[10,11],[10,113],[11,16],[12,122],[13,14],[13,15],[14,139],[15,84],[16,17],[17,99],[18,19],[18,20],[19,42],[20,39],[21,22],[21,23],[22,48],[23,44],[24,25],[24,26],[25,43],[26,41],[27,28],[27,29],[28,48],[29,30],[30,31],[31,51],[32,33],[32,34],[32,35],[33,47],[34,57],[35,57],[36,37],[36,38],[37,50],[38,56],[39,40],[40,49],[41,46],[42,51],[43,44],[45,46],[45,47],[49,50],[52,53],[52,54],[53,116],[54,114],[55,56],[58,59],[59,60],[60,61],[62,63],[62,64],[63,119],[64,68],[65,66],[65,67],[66,133],[67,137],[68,69],[69,115],[70,71],[70,72],[71,121],[72,124],[73,74],[73,75],[74,76],[75,403],[76,77],[77,78],[78,79],[79,80],[80,81],[81,82],[82,83],[83,388],[84,141],[85,86],[85,87],[86,88],[87,160],[88,161],[89,90],[90,114],[91,92],[92,93],[93,104],[94,95],[94,96],[95,97],[96,100],[97,98],[98,102],[99,100],[99,112],[101,102],[101,103],[103,105],[104,105],[106,107],[106,108],[107,146],[108,159],[109,110],[109,111],[110,126],[111,120],[115,116],[117,118],[118,132],[119,394],[120,127],[121,128],[122,126],[123,124],[123,125],[125,130],[129,130],[129,131],[132,140],[134,135],[134,136],[135,142],[136,138],[138,143],[139,140],[141,142],[143,144],[145,146],[145,147],[147,148],[148,149],[149,162],[150,151],[150,152],[151,160],[152,165],[153,154],[153,155],[154,163],[155,378],[156,157],[156,158],[157,162],[158,166],[159,161],[163,164],[164,165],[167,168],[168,228],[169,170],[170,287],[171,172],[171,173],[172,179],[173,186],[174,175],[174,176],[175,189],[176,185],[177,178],[177,179],[178,180],[180,181],[181,214],[182,183],[182,184],[183,190],[184,211],[185,186],[187,188],[187,189],[188,190],[191,192],[191,193],[192,260],[193,255],[194,195],[194,196],[195,319],[196,298],[197,198],[197,199],[198,222],[199,223],[200,201],[201,285],[202,203],[202,204],[203,304],[204,303],[205,206],[205,207],[206,308],[207,209],[208,209],[208,210],[210,296],[211,212],[212,213],[214,215],[216,217],[216,218],[217,222],[218,224],[219,220],[219,221],[220,234],[221,233],[224,231],[225,226],[225,227],[226,228],[227,232],[229,230],[229,231],[230,234],[232,235],[233,235],[236,237],[236,238],[237,319],[238,321],[238,325],[239,240],[239,241],[240,262],[241,245],[242,243],[242,244],[243,251],[244,261],[245,246],[246,247],[248,249],[248,250],[249,260],[250,262],[251,256],[252,253],[252,254],[253,255],[254,256],[257,258],[257,259],[258,261],[259,387],[263,264],[263,265],[264,271],[265,266],[266,267],[267,282],[268,269],[268,270],[269,318],[270,329],[271,275],[272,273],[272,274],[273,307],[274,306],[275,290],[276,277],[276,278],[277,292],[278,289],[279,280],[279,281],[280,286],[281,282],[283,284],[283,285],[284,286],[287,291],[288,289],[288,290],[291,292],[293,294],[293,295],[294,302],[295,303],[296,297],[297,309],[298,318],[299,300],[300,301],[301,302],[304,305],[305,306],[307,308],[309,310],[310,311],[311,312],[312,313],[313,317],[314,315],[314,316],[316,317],[320,321],[320,322],[322,332],[323,324],[323,325],[324,337],[326,327],[326,328],[327,329],[328,333],[330,331],[330,332],[333,334],[335,336],[335,337],[335,338],[336,339],[338,339],[340,341],[340,342],[341,354],[342,366],[343,344],[343,345],[344,348],[345,355],[346,347],[346,348],[347,354],[349,350],[349,351],[350,367],[351,352],[352,353],[353,356],[355,360],[355,371],[356,362],[357,358],[357,359],[358,360],[359,374],[361,362],[361,363],[363,372],[364,365],[364,366],[365,369],[367,368],[368,370],[369,370],[371,375],[372,373],[375,376],[376,377],[378,393],[379,380],[379,381],[381,385],[382,383],[382,384],[383,386],[384,385],[384,386],[387,392],[388,389],[389,390],[390,391],[394,395],[395,396],[396,397],[397,398],[399,400],[399,401],[400,402],[402,403]],"c":{"10":"#C9910D","1":"#FFBE00","3B":"#6EC4E8","4":"#A0006E","6":"#6ECA97","8":"#D282BE","9":"#B6BD00","12":"#007852","7":"#F49FB3","5":"#FF7E2E","2":"#0055C8","14":"#62259D","7B":"#6ECA97","13":"#6EC4E8","3":"#6E6E00","11":"#704B1C"}};
+
+'use strict';
+/* ================================================================
+   Paris 2027 trip app (AdamApps). One page, no build step.
+   Trip data lives in the browser (IndexedDB) and, once shared, in a
+   Firebase Realtime Database at <db>/trees/<secret key>, kept live
+   between phones. The code is public; the data never is.
+   Data: { meta, days, stops, todo, places, info, log, buy, caches }
+   ================================================================ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const clone = o => o == null ? o : JSON.parse(JSON.stringify(o));
+const rid = (p, n = 8) => { const a = 'abcdefghijkmnopqrstuvwxyz23456789'; let s = p; for (const x of crypto.getRandomValues(new Uint8Array(n))) s += a[x % a.length]; return s; };
+const LS = {
+  get(k, d = null) { try { const v = localStorage.getItem('pt.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('pt.' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem('pt.' + k); } catch (e) {} }
+};
+const IDB = (() => {
+  let p; const open = () => p || (p = new Promise((res, rej) => { const r = indexedDB.open('paris-trip', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }));
+  const run = async (m, f) => { const db = await open(); return new Promise((res, rej) => { const t = db.transaction('kv', m); const q = f(t.objectStore('kv')); t.oncomplete = () => res(q.result); t.onerror = () => rej(t.error); }); };
+  return { get: k => run('readonly', s => s.get(k)).catch(() => null), put: (k, v) => run('readwrite', s => s.put(v, k)).catch(() => null), del: k => run('readwrite', s => s.delete(k)).catch(() => null) };
+})();
+
+const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo'];
+const PUBLIC_URL = 'https://adambsilverman.github.io/AdamApps/paris/';
+let T = null;
+let conn = LS.get('conn');
+let pending = [];
+let es = null, flushing = false, retryT = null, online = false;
+const state = { view: LS.get('view', 'plan'), day: null, open: new Set(), pos: null, heading: null, hunt: LS.get('hunt') };
+
+function norm(t) {
+  t = t || {}; t.meta = t.meta || {};
+  for (const c of COLLS) { if (!t[c] || typeof t[c] !== 'object') t[c] = {}; for (const id in t[c]) if (t[c][id] && typeof t[c][id] === 'object') t[c][id].id = id; else delete t[c][id]; }
+  t.meta.people = Array.isArray(t.meta.people) ? t.meta.people : (t.meta.people ? Object.values(t.meta.people) : ['Adam', 'Amy', 'Zoey', 'Marka']);
+  return t;
+}
+const list = (c, sort) => Object.values(T[c]).sort(sort || ((a, b) => (a.order ?? 0) - (b.order ?? 0) || String(a.id).localeCompare(b.id)));
+const daysList = () => list('days', (a, b) => a.date.localeCompare(b.date));
+const stopsOf = d => list('stops', (a, b) => (a.time || '99').localeCompare(b.time || '99')).filter(s => s.day === d);
+const who = () => LS.get('who') || '';
+
+/* ---------- dates, distance, maps ---------- */
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const FR_DOW = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const FR_MON = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const dParse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const dShort = s => { const d = dParse(s); return `${DOW[d.getUTCDay()]} ${d.getUTCDate()}`; };
+const dFrench = s => { const d = dParse(s); return `${FR_DOW[d.getUTCDay()]} ${d.getUTCDate()} ${FR_MON[d.getUTCMonth()]}`; };
+const parisToday = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+const parisNow = () => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+const t12 = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return `${((h + 11) % 12) + 1}:${String(m).padStart(2, '0')}${h < 12 ? 'a' : 'p'}`; };
+function distM(a, b) { const R = 6371000, r = x => x * Math.PI / 180; const dLa = r(b.lat - a.lat), dLo = r(b.lng - a.lng); const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }
+function bearing(a, b) { const r = x => x * Math.PI / 180; const y = Math.sin(r(b.lng - a.lng)) * Math.cos(r(b.lat)); const x = Math.cos(r(a.lat)) * Math.sin(r(b.lat)) - Math.sin(r(a.lat)) * Math.cos(r(b.lat)) * Math.cos(r(b.lng - a.lng)); return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360; }
+const fmtDist = m => m < 1000 ? `${Math.round(m)} m` : `${(m / 1000).toFixed(m < 10000 ? 1 : 0)} km`;
+const hasLoc = o => o && typeof o.lat === 'number' && typeof o.lng === 'number';
+const destOf = o => o.address ? `${o.place || o.name || o.title || ''}${o.place || o.name || o.title ? ', ' : ''}${o.address}` : hasLoc(o) ? `${o.lat},${o.lng}` : (o.place || o.name || '');
+const G = 'https://www.google.com/maps';
+const dirUrl = (dest, origin, mode = 'transit') => `${G}/dir/?api=1&destination=${encodeURIComponent(dest)}${origin ? '&origin=' + encodeURIComponent(origin) : ''}&travelmode=${mode}`;
+const searchUrl = q => `${G}/search/?api=1&query=${encodeURIComponent(q)}`;
+const placeUrl = o => hasLoc(o) && !o.address ? `${G}/search/?api=1&query=${o.lat},${o.lng}` : searchUrl(destOf(o));
+
+/* ---------- storage & live sync (Firebase REST) ---------- */
+const base = () => `${conn.db}/trees/${conn.key}`;
+const url = p => p ? `${base()}/${p}.json` : `${base()}.json`;
+const shareLink = () => `${location.protocol === 'file:' ? PUBLIC_URL : location.origin + location.pathname}#join=${encodeURIComponent(conn.db.replace(/^https:\/\//, ''))}/${conn.key}`;
+const dbFromLink = s => { s = decodeURIComponent(s); return /^https?:\/\//.test(s) ? s : 'https://' + s; };
+const cacheKey = () => conn ? 'trip.' + conn.key : 'trip.local';
+let saveT = null;
+const saveCache = () => { clearTimeout(saveT); saveT = setTimeout(() => IDB.put(cacheKey(), T), 300); };
+const savePending = () => IDB.put('pending.' + (conn ? conn.key : 'local'), pending);
+
+function persist(changes) {
+  saveCache();
+  if (!conn) return;
+  for (const c of changes) pending.push({ path: `${c.c}/${c.id}`, v: c.v ?? null });
+  savePending(); flush();
+}
+async function flush() {
+  if (!conn || flushing) return; flushing = true; clearTimeout(retryT);
+  while (pending.length) {
+    setStatus('busy');
+    let n = 1; while (n < pending.length && n < 100) n++;
+    try {
+      let r;
+      if (n > 1) { const body = {}; for (let i = 0; i < n; i++) body[pending[i].path] = pending[i].v; r = await fetch(url(''), { method: 'PATCH', body: JSON.stringify(body) }); }
+      else r = await fetch(url(pending[0].path), pending[0].v == null ? { method: 'DELETE' } : { method: 'PUT', body: JSON.stringify(pending[0].v) });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      pending.splice(0, n); savePending();
+    } catch (e) { flushing = false; setStatus('off'); retryT = setTimeout(flush, 8000); return; }
+  }
+  flushing = false; setStatus(online ? 'live' : 'busy');
+}
+function setAt(seg, v) { let o = T; for (let i = 0; i < seg.length - 1; i++) { if (o[seg[i]] == null || typeof o[seg[i]] !== 'object') o[seg[i]] = {}; o = o[seg[i]]; } const k = seg[seg.length - 1]; if (v == null) delete o[k]; else o[k] = v; }
+function applyRemote(path, data, merge) {
+  const seg = path.split('/').filter(Boolean);
+  if (!seg.length && !merge) { if (data == null) return; T = norm(data); for (const p of pending) setAt(p.path.split('/'), p.v); }
+  else if (merge) for (const k in data) setAt([...seg, ...k.split('/').filter(Boolean)], data[k]);
+  else setAt(seg, data);
+  T = norm(T); saveCache(); refresh(true);
+}
+function openStream() {
+  if (es) es.close();
+  es = new EventSource(url(''));
+  const on = m => e => { online = true; let d; try { d = JSON.parse(e.data); } catch (_) { return; } if (d) applyRemote(d.path, d.data, m); };
+  es.addEventListener('put', on(false)); es.addEventListener('patch', on(true));
+  es.addEventListener('keep-alive', () => { online = true; if (!pending.length) setStatus('live'); });
+  es.onopen = () => { online = true; setStatus(pending.length ? 'busy' : 'live'); flush(); };
+  es.onerror = () => { online = false; setStatus('off'); };
+}
+async function connect(c, quiet) {
+  conn = c; LS.set('conn', c);
+  pending = (await IDB.get('pending.' + c.key)) || [];
+  if (!T) { const cached = await IDB.get(cacheKey()); if (cached) { T = norm(cached); refresh(); } }
+  setStatus('busy');
+  try {
+    const r = await fetch(url('')); if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    if (data) { T = norm(data); for (const p of pending) setAt(p.path.split('/'), p.v); saveCache(); }
+    else if (T) await fetch(url(''), { method: 'PUT', body: JSON.stringify(T) });
+    refresh(); openStream(); flush();
+    if (!quiet) toast('Connected: everyone sees changes live');
+  } catch (e) { setStatus('off'); if (!T) welcome('Couldn’t reach the trip. Check the internet connection.'); setTimeout(() => connect(c, true), 10000); }
+}
+let statusNow = 'local';
+function setStatus(s) {
+  statusNow = conn ? s : 'local';
+  $('#dot').className = 'dot ' + ({ live: 'live', busy: 'busy', off: 'off' }[statusNow] || '');
+  $('#stat').textContent = { local: 'This phone', live: 'Live', busy: 'Saving…', off: pending.length ? `Offline · ${pending.length}` : 'Offline' }[statusNow];
+}
+
+/* ---------- changes & undo ---------- */
+const undoStack = [];
+function commit(changes, label, opts = {}) {
+  const before = changes.map(c => ({ c: c.c, id: c.id, v: clone(T[c.c][c.id]) ?? null }));
+  for (const c of changes) { if (c.v == null) delete T[c.c][c.id]; else T[c.c][c.id] = { ...clone(c.v), id: c.id }; }
+  if (opts.undo !== false) { undoStack.push({ label, changes: before }); if (undoStack.length > 40) undoStack.shift(); }
+  persist(changes.map(c => ({ c: c.c, id: c.id, v: T[c.c][c.id] ?? null })));
+  refresh();
+  if (label && opts.toast !== false) toast(label, opts.undo === false ? null : 'Undo', undo);
+}
+function undo() { const u = undoStack.pop(); if (u) commit(u.changes, 'Undone', { undo: false }); }
+const put = (c, rec, label, opts) => commit([{ c, id: rec.id, v: rec }], label, opts);
+const del = (c, id, label) => commit([{ c, id, v: null }], label);
+
+/* ---------- location & compass ---------- */
+let watchId = null;
+function getPos(fresh) {
+  return new Promise((res, rej) => {
+    if (!navigator.geolocation) return rej(new Error('No location on this device'));
+    if (!fresh && state.pos && Date.now() - state.pos.t < 60000) return res(state.pos);
+    navigator.geolocation.getCurrentPosition(p => { state.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; res(state.pos); },
+      e => rej(new Error(e.code === 1 ? 'Location permission is off for this site' : 'Couldn’t get your location')), { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
+  });
+}
+function watchPos(on) {
+  if (on && watchId == null && navigator.geolocation) watchId = navigator.geolocation.watchPosition(p => { state.pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; onPos(); }, () => {}, { enableHighAccuracy: true, maximumAge: 5000 });
+  if (!on && watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+}
+let compassOn = false;
+async function enableCompass() {
+  try { if (typeof DeviceOrientationEvent !== 'undefined' && DeviceOrientationEvent.requestPermission) { const r = await DeviceOrientationEvent.requestPermission(); if (r !== 'granted') throw 0; } } catch (e) { toast('Compass permission wasn’t given'); return; }
+  if (compassOn) return; compassOn = true;
+  const h = e => { let hd = e.webkitCompassHeading != null ? e.webkitCompassHeading : (e.absolute && e.alpha != null ? 360 - e.alpha : null); if (hd != null) { state.heading = hd; onPos(); } };
+  window.addEventListener('deviceorientationabsolute', h); window.addEventListener('deviceorientation', h);
+  toast('Compass on: hold the phone flat');
+}
+function onPos() { if (state.view === 'play' && playTab === 'hunt') updateHunt(); if (state.view === 'buy') renderBuy(true); }
+
+/* ---------- weather (Open-Meteo, free, no key) ---------- */
+let WX = LS.get('wx');
+async function loadWeather() {
+  if (WX && Date.now() - WX.t < 3 * 3600000) return;
+  try {
+    const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=48.8566&longitude=2.3522&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FParis&forecast_days=16');
+    const j = await r.json(); WX = { t: Date.now(), d: {} };
+    j.daily.time.forEach((d, i) => WX.d[d] = { c: j.daily.weathercode[i], hi: j.daily.temperature_2m_max[i], lo: j.daily.temperature_2m_min[i], p: j.daily.precipitation_probability_max[i] });
+    LS.set('wx', WX); if (state.view === 'plan') renderPlan();
+  } catch (e) {}
+}
+const WXW = c => c === 0 ? 'Sunny' : c <= 2 ? 'Partly cloudy' : c === 3 ? 'Cloudy' : c <= 48 ? 'Foggy' : c <= 57 ? 'Drizzle' : c <= 67 ? 'Rain' : c <= 77 ? 'Snow' : c <= 82 ? 'Showers' : 'Storms';
+const F = c => Math.round(c * 9 / 5 + 32);
+function wxLine(date) {
+  const w = WX && WX.d[date];
+  if (!w) { const days = Math.round((dParse(date) - dParse(parisToday())) / 864e5); return days > 15 ? `<div class="wx muted">Forecast appears about two weeks before.</div>` : ''; }
+  return `<div class="wx">${WXW(w.c)} · ${F(w.hi)}° / ${F(w.lo)}°F (${Math.round(w.hi)}° / ${Math.round(w.lo)}°C)${w.p != null ? ` · ${w.p}% chance of rain` : ''}</div>`;
+}
+
+/* ================================================================
+   Doodles (original, hand-drawn style line art)
+   ================================================================ */
+const D = {
+  eiffel: '<path d="M12 2v3M10.5 5h3l.6 4h-4.2zM9.9 9h4.2l1.2 5H8.7zM8.7 14h6.6M7.2 22c1.2-3.2 2.1-5.4 2.7-8M16.8 22c-1.2-3.2-2.1-5.4-2.7-8M9.6 19.2c1.3-1.4 3.5-1.4 4.8 0"/>',
+  arc: '<path d="M4 21V7h16v14M4 7l1-2h14l1 2M8 21v-6a4 4 0 0 1 8 0v6M6 10h12"/>',
+  croissant: '<path d="M3 15c2-6 6-9 9-9s7 3 9 9c-2 1-3 0-4-1-1 2-3 3-5 3s-4-1-5-3c-1 1-2 2-4 1z"/><path d="M9 8.5c.5 2 .5 4.5 0 7.5M15 8.5c-.5 2-.5 4.5 0 7.5M12 6v11"/>',
+  fork: '<path d="M7 3v7a2 2 0 0 0 4 0V3M9 3v18M17 3c-2 2-2.5 5-2.5 8h2.5v10"/>',
+  plane: '<path d="M2 13l8-2 4-7c.6-1 2.2-.8 2 .5L15 11l5 1c1 .2 1 1.6 0 1.8l-5 1 1 6.5c.2 1.3-1.4 1.5-2 .5l-4-7-8-2z"/>',
+  bed: '<path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M6.5 12.5a1.8 1.8 0 1 0 0-.1"/>',
+  metro: '<rect x="3" y="3" width="18" height="18" rx="9"/><path d="M8 16V8l4 5 4-5v8"/>',
+  heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+  bag: '<path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  pin: '<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+  map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/>',
+  list: '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  dots: '<path d="M5 12h.01M12 12h.01M19 12h.01"/>',
+  book: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/>',
+  star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+};
+const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${D[n] || ''}</svg>`;
+const CAT = { sight: ['Sight', 'arc', 'var(--sight)'], meal: ['Meal', 'fork', 'var(--meal)'], snack: ['Snack', 'croissant', 'var(--snack)'], travel: ['Travel', 'plane', 'var(--travel)'], hotel: ['Hotel', 'bed', 'var(--hotel)'], other: ['Other', 'star', 'var(--travel)'] };
+const STATUS = { book: ['Book ahead', 'book'], booked: ['Booked', 'booked'], walkin: ['No reservations', 'walkin'] };
+const linkBtn = (href, label, cls = '') => href ? `<a class="btn sm ${cls}" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)}</a>` : '';
+
+/* ================================================================
+   PLAN
+   ================================================================ */
+function pickDefaultDay() {
+  const ds = daysList(); if (!ds.length) return null;
+  const today = parisToday(); const t = ds.find(d => d.date === today);
+  return (t || ds.find(d => d.id === LS.get('day')) || ds[0]).id;
+}
+function renderPlan() {
+  const ds = daysList();
+  if (!state.day || !T.days[state.day]) state.day = pickDefaultDay();
+  const day = T.days[state.day];
+  const today = parisToday();
+  let h = `<div class="days" role="tablist">${ds.map(d => `<button role="tab" data-day="${d.id}" aria-selected="${d.id === state.day}" class="${d.date === today ? 'today' : ''}"><b>${dShort(d.date)}</b><small>${esc(MON[dParse(d.date).getUTCMonth()])}${d.date === today ? ' · today' : ''}</small></button>`).join('')}</div>`;
+  if (!day) { $('#v-plan').innerHTML = `<div class="pad">${h}<p class="empty">No days yet.</p></div>`; return; }
+  h += `<div class="dayhead wash"><div class="fr">${esc(dFrench(day.date))}</div><h2>${esc(day.title)}</h2>${day.summary ? `<p>${esc(day.summary)}</p>` : ''}${wxLine(day.date)}
+    <div class="acts"><button class="btn sm red" data-hotel>Back to hotel</button><button class="btn sm" data-edit-day="${day.id}">Edit day</button>${routeLink(day.id)}</div></div>`;
+  const ss = stopsOf(day.id);
+  const now = parisNow(); const nextId = day.date === today ? (ss.find(s => !s.done && (s.time || '') >= now) || {}).id : null;
+  let prev = null;
+  for (const s of ss) {
+    const [cl, ic, col] = CAT[s.cat] || CAT.other;
+    const st = STATUS[s.status];
+    const open = state.open.has(s.id) || s.id === nextId;
+    const origin = prev && (prev.address || hasLoc(prev)) ? destOf(prev) : '';
+    const where = s.place || s.address || (s.search ? 'Find nearby: ' + s.search : '');
+    h += `<div class="stop${s.done ? ' done' : ''}${s.id === nextId ? ' next' : ''}" style="--c:${col}" data-stop="${s.id}">
+      <div class="time">${esc(t12(s.time))}<div class="cat">${icon(ic)}</div></div>
+      <div class="sbody"><div class="st" data-toggle="${s.id}">${esc(s.title)}${st ? `<span class="chip ${st[1]}">${esc(s.status === 'booked' ? 'Booked' : st[0])}</span>` : ''}</div>
+      ${where ? `<div class="sp">${esc(where)}</div>` : ''}${s.conf ? `<div class="conf">Confirmation: ${esc(s.conf)}</div>` : ''}
+      ${open ? `${s.notes ? `<div class="more">${esc(s.notes)}</div>` : ''}
+      <div class="acts">${s.address || hasLoc(s) ? `<a class="btn sm primary" href="${esc(dirUrl(destOf(s)))}" target="_blank" rel="noopener">Directions</a>${origin ? `<a class="btn sm" href="${esc(dirUrl(destOf(s), origin))}" target="_blank" rel="noopener">From previous stop</a>` : ''}<a class="btn sm" href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Map</a>`
+        : s.search ? `<a class="btn sm primary" href="${esc(searchUrl(s.search))}" target="_blank" rel="noopener">Find nearby</a>` : ''}
+        ${linkBtn(s.link, s.linkLabel || 'Website')}
+        <button class="btn sm" data-done="${s.id}">${s.done ? 'Not done' : 'Done ✓'}</button><button class="btn sm" data-edit-stop="${s.id}">Edit</button></div>` : ''}
+      </div></div>`;
+    if (s.address || hasLoc(s)) prev = s;
+  }
+  if (!ss.length) h += `<p class="empty">Nothing planned yet.</p>`;
+  h += `<div class="addbar"><button class="btn primary" data-add-stop="${day.id}">+ Add to this day</button></div>`;
+  $('#v-plan').innerHTML = `<div class="pad">${h}</div>`;
+  const cur = $(`.days [aria-selected=true]`); if (cur) cur.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+function routeLink(dayId) {
+  const pts = stopsOf(dayId).filter(s => s.address || hasLoc(s)).map(destOf).filter((v, i, a) => v !== a[i - 1]);
+  if (pts.length < 2) return '';
+  const o = pts[0], d = pts[pts.length - 1], w = pts.slice(1, -1).slice(0, 8);
+  return `<a class="btn sm" target="_blank" rel="noopener" href="${esc(`${G}/dir/?api=1&origin=${encodeURIComponent(o)}&destination=${encodeURIComponent(d)}${w.length ? '&waypoints=' + encodeURIComponent(w.join('|')) : ''}`)}">Whole day in Maps</a>`;
+}
+
+/* ================================================================
+   MAP (Leaflet + OpenStreetMap, loaded on first use)
+   ================================================================ */
+let L_ready = null, MAP = null, mapLayer = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  return L_ready || (L_ready = new Promise((res, rej) => {
+    const c = document.createElement('link'); c.rel = 'stylesheet'; c.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'; document.head.appendChild(c);
+    const s = document.createElement('script'); s.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; s.onload = res; s.onerror = () => { L_ready = null; rej(); }; document.head.appendChild(s);
+  }));
+}
+function pinIcon(color, text, cls = '') { return L.divIcon({ className: '', html: `<div class="pin ${cls}" style="background:${color}"><span>${esc(text)}</span></div>`, iconSize: [26, 26], iconAnchor: [13, 13] }); }
+async function renderMap() {
+  const v = $('#v-map');
+  if (!$('#map')) v.innerHTML = `<div class="mapwrap"><div id="map"></div><div class="mapbar">
+    <select id="mapShow" aria-label="What to show"><option value="all">Whole trip</option>${daysList().map(d => `<option value="${d.id}">${esc(dShort(d.date))}</option>`).join('')}<option value="none">Plan hidden</option></select>
+    <label class="btn sm"><input type="checkbox" id="mLog" checked> Log</label><label class="btn sm"><input type="checkbox" id="mBuy" checked> Buy</label><label class="btn sm"><input type="checkbox" id="mHunt"> Hunt</label>
+    <button class="btn sm" id="mMe">Where am I?</button></div></div>`;
+  try { await loadLeaflet(); } catch (e) { $('#map').innerHTML = '<p class="empty">The map needs an internet connection.</p>'; return; }
+  if (!MAP) {
+    MAP = L.map('map', { zoomControl: true }).setView([48.8606, 2.3376], 13);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(MAP);
+    mapLayer = L.layerGroup().addTo(MAP);
+    const sel = LS.get('mapShow', 'all'); $('#mapShow').value = sel;
+    $('.mapbar').addEventListener('change', () => { LS.set('mapShow', $('#mapShow').value); drawMap(); });
+    $('#mMe').onclick = async () => { try { const p = await getPos(true); L.circleMarker([p.lat, p.lng], { radius: 8, color: '#1f3a5f', fillColor: '#4f8cff', fillOpacity: 1 }).addTo(mapLayer).bindPopup('You are here'); MAP.setView([p.lat, p.lng], 16); } catch (e) { toast(e.message); } };
+  }
+  setTimeout(() => { MAP.invalidateSize(); drawMap(true); }, 30);
+}
+function drawMap(fit) {
+  if (!MAP) return; mapLayer.clearLayers(); const pts = [];
+  const show = $('#mapShow').value; const ds = daysList();
+  const pop = (title, sub, o, extra = '') => `<b>${esc(title)}</b>${sub ? `<div>${esc(sub)}</div>` : ''}<div style="margin-top:6px"><a href="${esc(dirUrl(destOf(o)))}" target="_blank" rel="noopener">Directions</a>${extra}</div>`;
+  if (show !== 'none') ds.forEach((d, di) => {
+    if (show !== 'all' && show !== d.id) return;
+    let n = 0;
+    for (const s of stopsOf(d.id)) { if (!hasLoc(s)) continue; n++; const m = L.marker([s.lat, s.lng], { icon: pinIcon(['#1f3a5f', '#c8372d', '#2f7d4f', '#b98a2e', '#6a4c93'][di % 5], show === 'all' ? dShort(d.date)[0] + (di + 1) : n) }).addTo(mapLayer); m.bindPopup(pop(s.title, `${dShort(d.date)} ${t12(s.time)}`, s)); pts.push([s.lat, s.lng]); }
+  });
+  if ($('#mLog').checked) for (const l of list('log')) if (hasLoc(l)) { L.marker([l.lat, l.lng], { icon: pinIcon('#2f7d4f', '♥', 'log') }).addTo(mapLayer).bindPopup(pop(l.title || 'We were here', new Date(l.t).toLocaleString(), l)); pts.push([l.lat, l.lng]); }
+  if ($('#mBuy').checked) for (const b of list('buy')) if (hasLoc(b)) { L.marker([b.lat, b.lng], { icon: pinIcon(b.bought ? '#9aa4b2' : '#b98a2e', '€') }).addTo(mapLayer).bindPopup(pop(b.item, [b.place, b.by && 'added by ' + b.by].filter(Boolean).join(' · '), b)); pts.push([b.lat, b.lng]); }
+  if ($('#mHunt').checked) for (const c of list('caches')) if (hasLoc(c)) { L.marker([c.lat, c.lng], { icon: pinIcon(c.found ? '#2f7d4f' : '#c8372d', c.found ? '✓' : '?') }).addTo(mapLayer).bindPopup(`<b>${esc(c.name)}</b>${c.found ? `<div>Found by ${esc(c.found.by || 'someone')}</div>` : '<div>Not found yet</div>'}`); pts.push([c.lat, c.lng]); }
+  if (fit && pts.length) MAP.fitBounds(pts, { padding: [40, 40], maxZoom: 15 });
+}
+
+/* ================================================================
+   LOG (places we've been)
+   ================================================================ */
+function renderLog() {
+  const items = list('log', (a, b) => b.t - a.t);
+  let h = `<div class="pagehead">${icon('book', 'big')}<div><h2>Our travel log</h2><p class="muted">Places we've been, with where and when.</p></div></div>
+    <button class="btn big red" data-log-here>${icon('pin')} Log where we are now</button>
+    <div class="row" style="margin-top:8px"><button class="btn sm" data-log-new>+ Add a place by name</button></div>`;
+  if (!items.length) h += `<p class="empty">Nothing logged yet. Tap the button wherever you are: a café, a view, a street you loved.</p>`;
+  let lastDay = '';
+  for (const l of items) {
+    const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date(l.t));
+    if (day !== lastDay) { h += `<div class="sec">${esc(dFrench(day))}</div>`; lastDay = day; }
+    h += `<div class="card logitem"><div class="row" style="justify-content:space-between"><h3>${esc(l.title || 'We were here')}</h3><span class="meta">${new Date(l.t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}${l.by ? ' · ' + esc(l.by) : ''}</span></div>
+      ${l.place ? `<div class="meta">${esc(l.place)}</div>` : ''}${l.note ? `<div class="more">${esc(l.note)}</div>` : ''}
+      ${l.photo ? `<img src="${l.photo}" alt="" data-zoomimg>` : ''}
+      <div class="acts">${hasLoc(l) || l.place ? `<a class="btn sm" href="${esc(placeUrl(l))}" target="_blank" rel="noopener">Map</a><a class="btn sm" href="${esc(dirUrl(destOf(l)))}" target="_blank" rel="noopener">Directions back</a>` : ''}<button class="btn sm" data-edit-log="${l.id}">Edit</button></div></div>`;
+  }
+  $('#v-log').innerHTML = `<div class="pad">${h}</div>`;
+}
+
+/* ================================================================
+   BUY (things to get, and where)
+   ================================================================ */
+function renderBuy(quiet) {
+  if (quiet && document.activeElement && document.activeElement.closest('#v-buy input')) return;
+  const all = list('buy', (a, b) => (a.bought - b.bought) || (state.pos && hasLoc(a) && hasLoc(b) ? distM(state.pos, a) - distM(state.pos, b) : (b.t || 0) - (a.t || 0)));
+  const f = LS.get('buyBy', ''); const items = f ? all.filter(b => b.by === f) : all;
+  const cnt = p => all.filter(b => !b.bought && (!p || b.by === p)).length;
+  let h = `<div class="pagehead">${icon('bag', 'big')}<div><h2>Shopping list</h2><p class="muted">Shared by the whole family${conn ? '' : ' once the trip is synced (More → Sync)'}. ${state.pos ? 'Nearest first.' : ''}</p></div></div>
+    <div class="row"><button class="btn primary" data-buy-new>+ Add something</button><button class="btn" data-near>${state.pos ? 'Update distances' : 'Sort by nearest'}</button></div>
+    <div class="filters"><button data-buyby="" aria-selected="${!f}">Everyone <small>${cnt('')}</small></button>${T.meta.people.map(p => `<button data-buyby="${esc(p)}" aria-selected="${f === p}">${esc(p)} <small>${cnt(p)}</small></button>`).join('')}</div>`;
+  const open = items.filter(b => !b.bought), done = items.filter(b => b.bought);
+  if (!items.length) h += `<p class="empty">${f ? `Nothing added by ${esc(f)} yet.` : 'Nothing on the list yet.'}</p>`;
+  const row = b => `<div class="card buyitem${b.bought ? ' bought' : ''}"><div class="todo"><input type="checkbox" data-bought="${b.id}" ${b.bought ? 'checked' : ''} aria-label="Bought"><div style="flex:1;min-width:0">
+      <div class="tt">${esc(b.item)}${b.forWho ? ` <span class="muted">for ${esc(b.forWho)}</span>` : ''}</div>
+      <div class="addedby">${b.by ? `added by <b>${esc(b.by)}</b>` : ''}${b.bought && b.boughtBy ? ` · bought by <b>${esc(b.boughtBy)}</b>` : ''}</div>
+      ${b.place ? `<div class="sp">${esc(b.place)}</div>` : ''}${b.price ? `<div class="sp">${esc(b.price)}</div>` : ''}${b.notes ? `<div class="more">${esc(b.notes)}</div>` : ''}
+      ${state.pos && hasLoc(b) ? `<div class="dist">${fmtDist(distM(state.pos, b))} away</div>` : ''}
+      <div class="acts">${hasLoc(b) || b.place ? `<a class="btn sm primary" href="${esc(dirUrl(destOf(b)))}" target="_blank" rel="noopener">Directions</a>` : ''}<button class="btn sm" data-edit-buy="${b.id}">Edit</button></div></div></div></div>`;
+  h += open.map(row).join('') + (done.length ? `<div class="sec">Bought (${done.length})</div>` + done.map(row).join('') : '');
+  $('#v-buy').innerHTML = `<div class="pad">${h}</div>`;
+}
+
+/* ================================================================
+   HUNT (family geocaching)
+   ================================================================ */
+function renderHunt() {
+  const cs = list('caches', (a, b) => (!!a.found - !!b.found) || (a.t || 0) - (b.t || 0));
+  const active = state.hunt && T.caches[state.hunt] ? T.caches[state.hunt] : null;
+  let h = `<div class="pagehead">${icon('compass', 'big')}<div><h2>Treasure hunt</h2><p class="muted">Hide a cache with a clue; the others follow the arrow until they're close enough to unlock it.</p></div></div>`;
+  if (active) {
+    h += `<div class="card hunt" id="huntCard"><div class="row" style="justify-content:space-between"><h3>${esc(active.name)}</h3><button class="btn sm" data-stop-hunt>Stop</button></div>
+      ${active.clue ? `<p class="hand">“${esc(active.clue)}”</p>` : ''}
+      <div class="compass"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" class="ring"/><text x="50" y="13" class="n">N</text><g id="arrow"><path d="M50 16 L61 58 L50 51 L39 58 Z" class="arr"/></g></svg></div>
+      <div class="big-dist" id="hDist">Finding you…</div><div class="muted" id="hAcc" style="text-align:center"></div>
+      <div class="acts" style="justify-content:center">${!compassOn ? '<button class="btn sm" data-compass>Turn on compass</button>' : ''}${active.hint ? `<button class="btn sm" data-hint>Hint</button>` : ''}<button class="btn sm primary" data-check>I think I'm here!</button></div>
+      <div id="hintBox" hidden class="more hand">${esc(active.hint || '')}</div></div>`;
+  }
+  h += `<div class="row" style="margin:12px 0"><button class="btn red" data-cache-new>+ Hide a cache</button>
+    <a class="btn" id="realGeo" target="_blank" rel="noopener" href="https://www.geocaching.com/play/map">Real geocaches near me</a></div>`;
+  if (!cs.length) h += `<p class="empty">No caches yet. Hide one: stand somewhere (or pick a spot on the map), write a clue and a secret message.</p>`;
+  for (const c of cs) {
+    const d = state.pos && hasLoc(c) ? distM(state.pos, c) : null;
+    h += `<div class="card"><div class="row" style="justify-content:space-between"><h3>${c.found ? '✓ ' : ''}${esc(c.name)}</h3>${d != null ? `<span class="dist">${fmtDist(d)}</span>` : ''}</div>
+      <div class="muted" style="font-size:.85rem">Hidden by ${esc(c.by || 'someone')}${c.found ? ` · found by ${esc(c.found.by || 'someone')} ${new Date(c.found.t).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' })}` : ''}</div>
+      ${c.found ? `<div class="secret"><b>Secret message:</b> ${esc(c.reward || '(none)')}</div>` : ''}
+      <div class="acts">${!c.found ? `<button class="btn sm primary" data-hunt="${c.id}">Hunt this</button>` : ''}<button class="btn sm" data-edit-cache="${c.id}">Edit</button></div></div>`;
+  }
+  $('#v-hunt').innerHTML = `<div class="pad">${h}</div>`;
+  watchPos(true); updateHunt();
+}
+function updateHunt() {
+  const real = $('#realGeo'); if (real && state.pos) real.href = `https://www.geocaching.com/play/map?lat=${state.pos.lat.toFixed(5)}&lng=${state.pos.lng.toFixed(5)}&zoom=15`;
+  const c = state.hunt && T.caches[state.hunt]; if (!c || !$('#huntCard')) return;
+  if (!state.pos) return;
+  const d = distM(state.pos, c), b = bearing(state.pos, c);
+  $('#hDist').textContent = d < (c.radius || 30) ? 'You’re here! Tap “I think I’m here!”' : fmtDist(d);
+  $('#hAcc').textContent = `GPS accuracy ±${Math.round(state.pos.acc || 0)} m${state.heading == null ? ' · arrow points with north at the top' : ''}`;
+  const rot = state.heading == null ? b : (b - state.heading + 360) % 360;
+  $('#arrow').setAttribute('transform', `rotate(${rot} 50 50)`);
+  $('#huntCard').classList.toggle('close', d < (c.radius || 30) * 2);
+}
+async function checkCache() {
+  const c = T.caches[state.hunt]; if (!c) return;
+  try { await getPos(true); } catch (e) { return toast(e.message); }
+  const d = distM(state.pos, c), allow = (c.radius || 30) + Math.min(state.pos.acc || 0, 30);
+  if (d <= allow) {
+    put('caches', { ...c, found: { by: who() || 'someone', t: Date.now() } }, null);
+    state.hunt = null; LS.del('hunt');
+    openDlg(`<div class="dh"><h3>Found it! ★</h3><button class="x" data-close>✕</button></div><div class="db"><p class="hand big">${esc(c.name)}</p><div class="secret"><b>Secret message:</b><br>${esc(c.reward || 'Well done!')}</div></div><div class="df"><button class="btn primary" data-close>Yay!</button></div>`);
+  } else toast(`Not yet: about ${fmtDist(d)} to go`);
+}
+
+/* ================================================================
+   MORE: book ahead, food, info, sharing
+   ================================================================ */
+function renderMore() {
+  const todo = list('todo'); const left = todo.filter(t => !t.done).length;
+  let h = `<div class="pagehead">${icon('star', 'big')}<div><h2>Book ahead</h2><p class="muted">${left ? `${left} still to do` : 'All done!'}</p></div></div>`;
+  for (const t of todo) h += `<div class="card todo${t.done ? ' done' : ''}"><input type="checkbox" data-todo="${t.id}" ${t.done ? 'checked' : ''} aria-label="Done"><div style="flex:1;min-width:0">
+      ${t.due ? `<div class="due">${esc(t.due)}</div>` : ''}<div class="tt">${esc(t.title)}</div>${t.notes ? `<div class="sp">${esc(t.notes)}</div>` : ''}
+      <div class="acts">${linkBtn(t.link, t.link && t.link.startsWith('tel:') ? 'Call' : 'Open')}<button class="btn sm" data-edit-todo="${t.id}">Edit</button></div></div></div>`;
+  h += `<button class="btn" data-todo-new>+ Add a to-do</button>`;
+  h += `<div class="pagehead" style="margin-top:26px">${icon('fork', 'big')}<div><h2>Food & backups</h2><p class="muted">Hours and reservation rules, checked Dec 2026.</p></div></div>`;
+  for (const p of list('places')) h += `<div class="card"><h3>${esc(p.name)} <span class="muted" style="font-size:.85rem;font-family:inherit">· ${esc(p.kind || '')}</span></h3>
+      <div class="sp">${esc(p.address || '')}</div>${p.hours ? `<div class="sp"><b>Hours:</b> ${esc(p.hours)}</div>` : ''}${p.res ? `<div class="sp"><b>Booking:</b> ${esc(p.res)}</div>` : ''}${p.notes ? `<div class="more">${esc(p.notes)}</div>` : ''}
+      <div class="acts"><a class="btn sm primary" href="${esc(dirUrl(destOf(p)))}" target="_blank" rel="noopener">Directions</a><a class="btn sm" href="${esc(placeUrl(p))}" target="_blank" rel="noopener">Map</a><button class="btn sm" data-place-add="${p.id}">Add to a day</button><button class="btn sm" data-edit-place="${p.id}">Edit</button></div></div>`;
+  h += `<button class="btn" data-place-new>+ Add a place</button>`;
+  h += `<div class="pagehead" style="margin-top:26px">${icon('metro', 'big')}<div><h2>Trains, metro & info</h2></div></div>
+    <div class="card"><h3>Live train times</h3><p class="sp">The Directions buttons open Google Maps with live metro and RER departures. Other options:</p>
+    <div class="acts"><button class="btn sm red" data-hotel>Back to the hotel</button>
+    <a class="btn sm" href="https://www.bonjour-ratp.fr/en/" target="_blank" rel="noopener">Bonjour RATP (metro)</a><a class="btn sm" href="https://citymapper.com/paris" target="_blank" rel="noopener">Citymapper</a>
+    <a class="btn sm" href="https://www.sncf-connect.com/en-en/" target="_blank" rel="noopener">SNCF trains</a><a class="btn sm" href="https://www.g7.fr/en" target="_blank" rel="noopener">G7 taxi</a></div></div>`;
+  for (const i of list('info')) h += `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(i.title)}</h3><button class="btn sm" data-edit-info="${i.id}">Edit</button></div><div class="more">${esc(i.body)}</div></div>`;
+  h += `<button class="btn" data-info-new>+ Add a note</button>
+    <div class="pagehead" style="margin-top:26px">${icon('heart', 'big')}<div><h2>This phone</h2></div></div>
+    <div class="card"><div class="row"><span>Who's using this phone?</span><select id="whoSel" class="btn sm"><option value="">Choose…</option>${T.meta.people.map(p => `<option${who() === p ? ' selected' : ''}>${esc(p)}</option>`).join('')}</select></div>
+    <div class="acts"><button class="btn sm" data-share>${conn ? 'Share with family (QR)' : 'Sync between phones'}</button><button class="btn sm" data-backup>Download a backup</button><button class="btn sm" data-restore>Open a backup…</button><button class="btn sm" data-edit-meta>Trip name & hotel</button></div></div>`;
+  $('#v-more').innerHTML = `<div class="pad">${h}</div>`;
+}
+
+/* ================================================================
+   BACK TO HOTEL: walk / métro / taxi, step by step with clock times
+   Walking & driving routes: OSRM (routing.openstreetmap.de), free, no key.
+   Métro: own router over IDFM station data (METRO), schedule-free estimates.
+   ================================================================ */
+const WALK_MS = 1.3;               // m/s, relaxed family pace (~4.7 km/h)
+const DETOUR = 1.3;                // streets vs straight line
+const MWAIT = 180, MXFER = 300;    // avg platform wait, transfer (s)
+const hopSec = m => 45 + m / 11;   // ~40 km/h between stops + dwell
+const clock = t => new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+const mins = s => Math.max(1, Math.round(s / 60));
+const hotelPt = () => { const h = T.meta.hotel || {}; return hasLoc(h) ? h : { lat: 48.87499, lng: 2.301121, ...h }; };
+
+let MG = null;
+function metroGraph() {
+  if (MG) return MG;
+  const adj = METRO.n.map(() => []);
+  for (const [a, b] of METRO.e) {
+    const sa = METRO.s[METRO.n[a][0]], sb = METRO.s[METRO.n[b][0]];
+    const t = hopSec(distM({ lat: sa[1], lng: sa[2] }, { lat: sb[1], lng: sb[2] }));
+    adj[a].push([b, t]); adj[b].push([a, t]);
+  }
+  const byStation = {}; METRO.n.forEach(([s], i) => (byStation[s] = byStation[s] || []).push(i));
+  return MG = { adj, byStation };
+}
+const stOf = i => { const s = METRO.s[METRO.n[i][0]]; return { name: s[0], lat: s[1], lng: s[2], line: METRO.n[i][1] }; };
+// termini of a line in the direction a -> b
+function toward(a, b) {
+  const { adj } = metroGraph(), L = METRO.n[a][1], seen = new Set([a, b]), q = [b], ends = [];
+  while (q.length) { const x = q.shift(); const nx = adj[x].filter(([y]) => METRO.n[y][1] === L && !seen.has(y)); if (!nx.length && x !== b) ends.push(x); for (const [y] of nx) { seen.add(y); q.push(y); } }
+  return [...new Set(ends.map(i => stOf(i).name))].join(' / ');
+}
+function metroRoute(from, to) {
+  const { adj, byStation } = metroGraph();
+  const near = (p, max) => METRO.n.map((n, i) => [i, distM(p, stOf(i))]).filter(x => x[1] <= max);
+  const starts = near(from, 1500), ends = new Map(near(to, 1500).map(([i, d]) => [i, d * DETOUR / WALK_MS]));
+  if (!starts.length || !ends.size) return null;
+  const dist = new Map(), prev = new Map(), done = new Set();
+  for (const [i, d] of starts) { const t = d * DETOUR / WALK_MS + MWAIT; if (t < (dist.get(i) ?? 1e9)) { dist.set(i, t); prev.set(i, null); } }
+  let best = null, bestT = 1e9;
+  while (true) {
+    let u = null, ut = 1e9; for (const [k, v] of dist) if (!done.has(k) && v < ut) { u = k; ut = v; }
+    if (u == null || ut >= bestT) break; done.add(u);
+    if (ends.has(u) && ut + ends.get(u) < bestT) { bestT = ut + ends.get(u); best = u; }
+    const relax = (v, t, kind) => { if (t < (dist.get(v) ?? 1e9)) { dist.set(v, t); prev.set(v, [u, kind]); } };
+    for (const [v, t] of adj[u]) relax(v, ut + t, 'ride');
+    for (const v of byStation[METRO.n[u][0]]) if (v !== u) relax(v, ut + MXFER, 'xfer');
+  }
+  if (best == null) return null;
+  const path = []; for (let x = best; x != null; x = prev.get(x) && prev.get(x)[0]) path.unshift(x);
+  // compress into legs
+  const legs = []; let i = 0;
+  while (i < path.length - 1) {
+    if (METRO.n[path[i]][1] !== METRO.n[path[i + 1]][1] || METRO.n[path[i]][0] === METRO.n[path[i + 1]][0]) { i++; continue; }
+    let j = i; while (j < path.length - 1 && METRO.n[path[j + 1]][1] === METRO.n[path[i]][1] && METRO.n[path[j + 1]][0] !== METRO.n[path[j]][0]) j++;
+    legs.push({ from: path[i], to: path[j], stops: j - i, t: dist.get(path[j]) - dist.get(path[i]), dir: toward(path[i], path[i + 1]) }); i = j;
+  }
+  if (!legs.length) return null;
+  const first = stOf(path[0]), walk1 = distM(from, first) * DETOUR / WALK_MS, walk2 = ends.get(best);
+  return { total: bestT, walk1, walk2, legs, first, last: stOf(best) };
+}
+const LINE_BADGE = l => { const c = (METRO.c[l] || '#555555').replace('#', ''); const [r, g, b] = [0, 2, 4].map(i => parseInt(c.substr(i, 2), 16)); return `<span class="mline" style="background:#${c};color:${r * .299 + g * .587 + b * .114 > 150 ? '#1a1a1a' : '#fff'}">${esc(l)}</span>`; };
+
+async function osrm(profile, a, b) {
+  const host = profile === 'foot' ? 'routed-foot' : 'routed-car';
+  const r = await fetch(`https://routing.openstreetmap.de/${host}/route/v1/${profile === 'foot' ? 'foot' : 'driving'}/${a.lng},${a.lat};${b.lng},${b.lat}?steps=true&overview=false`);
+  const j = await r.json(); if (j.code !== 'Ok') throw new Error(j.code); return j.routes[0];
+}
+const TURN = { left: 'Turn left', right: 'Turn right', 'slight left': 'Bear left', 'slight right': 'Bear right', 'sharp left': 'Sharp left', 'sharp right': 'Sharp right', straight: 'Continue straight', uturn: 'Turn around' };
+function stepText(s, i, n) {
+  const m = s.maneuver, road = s.name ? ` onto <b>${esc(s.name)}</b>` : '';
+  if (m.type === 'depart') return `Head ${esc(({ north: 'north', south: 'south', east: 'east', west: 'west' })[compassWord(m.bearing_after)] || 'off')}${s.name ? ` on <b>${esc(s.name)}</b>` : ''}`;
+  if (m.type === 'arrive') return 'Arrive at the hotel';
+  if (m.type === 'roundabout' || m.type === 'rotary') return `At the roundabout, take exit ${m.exit || ''}${road}`;
+  return `${TURN[m.modifier] || 'Continue'}${road}`;
+}
+const compassWord = b => ['north', 'east', 'south', 'west'][Math.round(((b || 0) % 360) / 90) % 4];
+
+let hotelFrom = null;
+async function openHotel() {
+  const H = hotelPt();
+  openDlg(`<div class="dh"><h3>Back to the hotel</h3><button class="x" data-close aria-label="Close">✕</button></div>
+    <div class="db" id="hotelBody"><p class="hand big" style="text-align:center">Finding you…</p></div>`);
+  let from;
+  try { from = await getPos(true); hotelFrom = 'here'; }
+  catch (e) {
+    const opts = list('stops').filter(hasLoc).filter(s => s.day === state.day);
+    $('#hotelBody').innerHTML = `<p class="warn">${esc(e.message)}. Where are you starting from?</p>${opts.map(s => `<button class="btn sm" style="margin:3px" data-hfrom="${s.id}">${esc(s.title)}</button>`).join('') || '<p>No stops with locations today.</p>'}
+      <div class="acts"><a class="btn primary" target="_blank" rel="noopener" href="${esc(dirUrl(destOf({ place: H.name, address: H.address })))}">Open Google Maps instead</a></div>`;
+    return;
+  }
+  hotelPlan(from);
+}
+async function hotelPlan(from) {
+  const H = hotelPt(), now = Date.now(), straight = distM(from, H);
+  const hDest = destOf({ place: H.name, address: H.address });
+  const gm = mode => `${G}/dir/?api=1&origin=${from.lat},${from.lng}&destination=${encodeURIComponent(hDest)}&travelmode=${mode}`;
+  if (straight < 60) { $('#hotelBody').innerHTML = `<p class="hand huge" style="text-align:center">You're here!</p>`; return; }
+  // métro (instant, offline)
+  const mr = metroRoute(from, H);
+  // walking + taxi from OSRM (fallback: estimates)
+  let walk = null, car = null;
+  $('#hotelBody').innerHTML = `<p class="hand big" style="text-align:center">Working out the routes…</p>`;
+  await Promise.all([osrm('foot', from, H).then(r => walk = r).catch(() => {}), osrm('car', from, H).then(r => car = r).catch(() => {})]);
+  const walkT = walk ? walk.duration * 1.1 : straight * DETOUR / WALK_MS, walkD = walk ? walk.distance : straight * DETOUR;
+  const carKm = (car ? car.distance : straight * 1.4) / 1000, carT = (car ? car.duration * 1.6 : carKm * 1000 / 5) + 240;
+  const fare = Math.max(8, 3 + 1.30 * carKm), fareHi = Math.max(10, fare * 1.35 + 2);
+  const opt = [];
+  // ---- WALK
+  let ws = `<ol class="steps">`, t = now;
+  if (walk) for (const s of walk.legs[0].steps) { const txt = stepText(s); ws += `<li><span class="clk">${clock(t)}</span><span>${txt}${s.distance > 0 ? ` <span class="muted">· ${fmtDist(s.distance)}</span>` : ''}</span></li>`; t += s.duration * 1.1 * 1000; }
+  else ws += `<li><span class="clk">${clock(now)}</span><span>About ${fmtDist(walkD)} on foot. Step-by-step needs an internet connection: use Google Maps below.</span></li><li><span class="clk">${clock(now + walkT * 1000)}</span><span>Arrive at the hotel</span></li>`;
+  ws += `</ol><div class="acts"><a class="btn sm primary" target="_blank" rel="noopener" href="${esc(gm('walking'))}">Walk with Google Maps</a></div>`;
+  opt.push({ k: 'walk', icon: 'heart', name: 'Walk', t: walkT, sub: fmtDist(walkD), body: ws });
+  // ---- METRO
+  if (mr && mr.total < walkT * 0.9) {
+    let ms = `<ol class="steps">`; let c = now;
+    ms += `<li><span class="clk">${clock(c)}</span><span>Walk to <b>${esc(mr.first.name)}</b> station <span class="muted">· ${mins(mr.walk1)} min</span></span></li>`; c += (mr.walk1 + MWAIT) * 1000;
+    mr.legs.forEach((l, i) => {
+      if (i) { ms += `<li><span class="clk">${clock(c)}</span><span>Change at <b>${esc(stOf(l.from).name)}</b>: follow signs for ${LINE_BADGE(METRO.n[l.from][1])} <span class="muted">· ~5 min</span></span></li>`; c += MXFER * 1000; }
+      ms += `<li><span class="clk">${clock(c)}</span><span>Take ${LINE_BADGE(METRO.n[l.from][1])} toward <b>${esc(l.dir)}</b>, ${l.stops} stop${l.stops > 1 ? 's' : ''} <span class="muted">· ~${mins(l.t - (i ? MXFER : 0))} min</span></span></li>`;
+      c += (l.t - (i ? MXFER : 0)) * 1000;
+      ms += `<li><span class="clk">${clock(c)}</span><span>Get off at <b>${esc(stOf(l.to).name)}</b></span></li>`;
+    });
+    ms += `<li><span class="clk">${clock(c)}</span><span>Walk to the hotel <span class="muted">· ${mins(mr.walk2)} min</span></span></li><li><span class="clk">${clock(now + mr.total * 1000)}</span><span><b>Arrive</b></span></li></ol>
+      <p class="muted" style="font-size:.85rem">Times include ~3 min waiting for a train; trains run every 2–6 min (later at night). One ticket each (€2.50, or tap a contactless card).</p>
+      <div class="acts"><a class="btn sm primary" target="_blank" rel="noopener" href="${esc(gm('transit'))}">Live times in Google Maps</a><a class="btn sm" target="_blank" rel="noopener" href="https://www.bonjour-ratp.fr/en/">Bonjour RATP</a></div>`;
+    opt.push({ k: 'metro', icon: 'metro', name: 'Métro', t: mr.total, sub: mr.legs.map(l => 'Line ' + METRO.n[l.from][1]).join(' → '), body: ms });
+  } else opt.push({ k: 'metro', icon: 'metro', name: 'Métro', t: null, sub: mr ? 'Walking is quicker from here' : 'No station nearby', body: `<p>${mr ? 'From here the métro wouldn’t save time: walk instead.' : 'No métro station within walking distance.'}</p><div class="acts"><a class="btn sm" target="_blank" rel="noopener" href="${esc(gm('transit'))}">Check Google Maps anyway</a></div>` });
+  // ---- TAXI
+  const tb = `<ol class="steps"><li><span class="clk">${clock(now)}</span><span>Find a taxi rank (blue “Taxi” sign) or hail one with a <b>green</b> roof light, or book a G7. Allow ~4 min.</span></li>
+    <li><span class="clk">${clock(now + 240000)}</span><span>Show the driver this:</span></li></ol>
+    <div class="taxicard"><div>Bonjour ! À l’hôtel, s’il vous plaît :</div><b>${esc(H.name || 'Hotel')}</b><div>${esc(H.address || '')}</div></div>
+    <ol class="steps"><li><span class="clk">${clock(now + carT * 1000)}</span><span>Arrive · about ${mins(carT - 240)} min ride, ${carKm.toFixed(1)} km</span></li></ol>
+    <p class="muted" style="font-size:.85rem">Meter estimate: €${Math.round(fare)}–${Math.round(fareHi)} (€3 pickup + €1.30/km, min €8; +€4 if booked by app or phone; slow traffic costs more). Cards are accepted in Paris taxis.</p>
+    <div class="acts"><a class="btn sm primary" target="_blank" rel="noopener" href="https://www.g7.fr/en">Book a G7</a><a class="btn sm" target="_blank" rel="noopener" href="${esc(gm('driving'))}">Driving route</a>${H.phone ? `<a class="btn sm" href="tel:${esc(H.phone.replace(/\s/g, ''))}">Call the hotel</a>` : ''}</div>`;
+  opt.push({ k: 'taxi', icon: 'star', name: 'Taxi', t: carT, sub: `€${Math.round(fare)}–${Math.round(fareHi)}`, body: tb });
+  const fastest = opt.filter(o => o.t != null).sort((a, b) => a.t - b.t)[0].k;
+  const pick = LS.get('hotelMode') && opt.find(o => o.k === LS.get('hotelMode') && o.t != null) ? LS.get('hotelMode') : (walkT < 900 ? 'walk' : fastest);
+  $('#hotelBody').innerHTML = `<p class="muted" style="margin:0 0 8px">From ${hotelFrom === 'here' ? 'where you are' : 'the stop you chose'} · ${fmtDist(straight)} as the crow flies · now ${clock(now)}</p>
+    <div class="modes">${opt.map(o => `<button data-hmode="${o.k}" aria-selected="${o.k === pick}"><b>${esc(o.name)}</b><span class="big-t">${o.t != null ? mins(o.t) + ' min' : '—'}</span><small>${o.t != null ? 'arrive ' + clock(now + o.t * 1000) : ''}</small><small>${esc(o.sub)}</small>${o.k === fastest ? '<i>fastest</i>' : ''}</button>`).join('')}</div>
+    ${opt.map(o => `<div class="mode-body" data-hbody="${o.k}" ${o.k === pick ? '' : 'hidden'}>${o.body}</div>`).join('')}
+    <p class="muted" style="font-size:.75rem;margin-top:14px">Walking & taxi routes © OpenStreetMap contributors (OSRM). Métro network: Île-de-France Mobilités open data. Times are estimates.</p>`;
+}
+document.addEventListener('click', e => {
+  const m = e.target.closest('[data-hmode]');
+  if (m) { LS.set('hotelMode', m.dataset.hmode); $$('[data-hmode]').forEach(b => b.setAttribute('aria-selected', b === m)); $$('[data-hbody]').forEach(b => b.hidden = b.dataset.hbody !== m.dataset.hmode); }
+  const f = e.target.closest('[data-hfrom]');
+  if (f) { const s = T.stops[f.dataset.hfrom]; hotelFrom = 'stop'; hotelPlan({ lat: s.lat, lng: s.lng }); }
+});
+
+/* ================================================================
+   PLAY: Paris Bingo (family, live across phones) + Treasure hunt
+   rounds/<id> = {n, t, by}
+   bingo/<round>_<player> = {round, player, card:[24 item indexes], marks:{square:1}, bingoAt}
+   Each player writes only their own card, so marks never collide.
+   ================================================================ */
+const BINGO_ITEMS = [
+  'Someone carrying a baguette', 'A dog inside a café', 'Accordion music', 'An Art Nouveau Métro entrance', 'A pigeon on a statue’s head',
+  'Macarons in a shop window', 'Someone wearing a beret', 'Love locks', 'An artist painting outdoors', 'A striped Breton shirt',
+  'A crêpe stand', 'The Eiffel Tower sparkling', 'A row of Vélib’ bikes', 'A fountain', 'A golden statue',
+  'A gargoyle', 'A green bouquiniste book stall', 'Someone says “Oh là là”', 'A cheese shop', 'A waiter in a long white apron',
+  'A flower stall', 'A tour boat on the Seine', 'Someone eating a pain au chocolat', 'A French flag', 'A siren going “pin-pon”',
+  'A tiny elevator', 'A street musician', 'A wedding or photo shoot', 'A scooter zipping by', 'Someone reading on a bench',
+  'A carousel', 'A mime or living statue', 'A Haussmann balcony with flowers', 'A poodle', 'Someone kissing hello on both cheeks',
+  'A street sign with “Rue”', 'Snail (escargot) on a menu', 'A boulangerie line', 'A lock-shaped or Eiffel keychain', 'A bridge with lamps',
+  'A rooftop view of Paris', 'Someone in a trench coat', 'A café with wicker chairs', 'A green Wallace fountain', 'Hot chocolate',
+  'A street named after a person', 'A painting of a woman with a hat', 'A merry-go-round horse', 'A mosaic or stained glass', 'Someone drawing in a sketchbook',
+  'A Paris pharmacy green cross', 'A newspaper kiosk', 'Someone carrying flowers', 'A double-decker tour bus', 'A puppy in a bag',
+  'A French bulldog', 'An éclair', 'Someone jogging by the Seine', 'A sign in English “Sorry for…”', 'A statue on horseback',
+];
+const curRound = () => list('rounds', (a, b) => (b.t || 0) - (a.t || 0))[0] || null;
+function newCard() {
+  const idx = [...BINGO_ITEMS.keys()]; for (let i = idx.length - 1; i > 0; i--) { const j = crypto.getRandomValues(new Uint32Array(1))[0] % (i + 1); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx.slice(0, 24);
+}
+const cardId = (r, p) => `${r}_${p.replace(/[^A-Za-z0-9]/g, '')}`;
+function cellsOf(rec) { const c = []; let k = 0; for (let i = 0; i < 25; i++) c.push(i === 12 ? { free: true } : { item: rec.card[k++] }); return c; }
+const LINES = (() => { const L = []; for (let r = 0; r < 5; r++) L.push([0, 1, 2, 3, 4].map(c => r * 5 + c)); for (let c = 0; c < 5; c++) L.push([0, 1, 2, 3, 4].map(r => r * 5 + c)); L.push([0, 6, 12, 18, 24], [4, 8, 12, 16, 20]); return L; })();
+const marked = (rec, i) => i === 12 || !!(rec.marks && rec.marks['c' + i]);
+const bestLine = rec => Math.max(...LINES.map(l => l.filter(i => marked(rec, i)).length));
+const hasBingo = rec => LINES.some(l => l.every(i => marked(rec, i)));
+let playTab = LS.get('playTab', 'bingo');
+const seenBingos = new Set(LS.get('seenBingos', []));
+
+function renderPlay() {
+  $('#v-play').innerHTML = `<div class="pad"><div class="seg" role="tablist"><button data-playtab="bingo" aria-selected="${playTab === 'bingo'}">Paris Bingo</button><button data-playtab="hunt" aria-selected="${playTab === 'hunt'}">Treasure hunt</button></div><div id="playBody"></div></div>`;
+  if (playTab === 'bingo') { watchPos(false); renderBingo(); } else renderHuntInto();
+}
+function renderHuntInto() { const holder = document.createElement('div'); holder.id = 'v-hunt'; $('#playBody').appendChild(holder); renderHunt(); $('#v-hunt').firstElementChild.classList.remove('pad'); }
+
+function renderBingo() {
+  const body = $('#playBody'); const me = who(); const r = curRound();
+  if (!me) { body.innerHTML = `<div class="card"><h3 class="hand big">Who's playing on this phone?</h3><div class="row" style="margin-top:8px">${T.meta.people.map(p => `<button class="btn" data-iam="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`; return; }
+  if (!r) { body.innerHTML = `<div class="card"><h3 class="hand big">Paris Bingo</h3><p>Everyone gets their own card of things to spot around Paris. Tap a square when you see it. First to finish a row, column or diagonal wins the round, and everyone's phone finds out!</p><button class="btn red big" data-new-round>Start a game</button></div>`; return; }
+  let mine = T.bingo[cardId(r.id, me)];
+  if (!mine) { mine = { id: cardId(r.id, me), round: r.id, player: me, card: newCard(), marks: {}, t: Date.now() }; put('bingo', mine, null, { undo: false, toast: false }); }
+  const cards = list('bingo').filter(b => b.round === r.id);
+  const winners = cards.filter(b => b.bingoAt).sort((a, b) => a.bingoAt - b.bingoAt);
+  const cells = cellsOf(mine);
+  const win = hasBingo(mine) ? new Set(LINES.filter(l => l.every(i => marked(mine, i))).flat()) : new Set();
+  let h = `<div class="bingohead"><h3 class="hand big">${esc(me)}'s card</h3><span class="muted">Round ${r.n || 1}</span></div>
+    ${winners.length ? `<div class="winner">${icon('star')} <b>${esc(winners[0].player)}</b> got BINGO first this round!</div>` : ''}
+    <div class="bingo" role="grid">${cells.map((c, i) => `<button class="cell${marked(mine, i) ? ' on' : ''}${c.free ? ' free' : ''}${win.has(i) ? ' win' : ''}" data-cell="${i}" ${c.free ? 'disabled' : ''} aria-pressed="${marked(mine, i)}"><span>${c.free ? 'Bonjour!<br><small>free</small>' : esc(BINGO_ITEMS[c.item] || '?')}</span></button>`).join('')}</div>
+    <div class="sec">Everyone</div><div class="players">${T.meta.people.map(p => { const b = cards.find(x => x.player === p); const n = b ? Object.keys(b.marks || {}).length : 0; return `<div class="pl${b && b.bingoAt ? ' won' : ''}"><b>${esc(p)}</b><span>${b ? (b.bingoAt ? 'BINGO!' : `${n} spotted · best line ${bestLine(b)}/5`) : 'hasn’t opened the card yet'}</span></div>`; }).join('')}</div>
+    <div class="sec">Wins so far</div><div class="score">${scoreboard()}</div>
+    <div class="acts"><button class="btn" data-new-round>New round (new cards for everyone)</button></div>
+    <p class="muted" style="font-size:.85rem">Honor system: tap a square only when someone in the family actually sees it. Works offline; marks sync when you're back online.</p>`;
+  body.innerHTML = h;
+}
+function scoreboard() {
+  const wins = {}; for (const r of list('rounds')) { const w = list('bingo').filter(b => b.round === r.id && b.bingoAt).sort((a, b) => a.bingoAt - b.bingoAt)[0]; if (w) wins[w.player] = (wins[w.player] || 0) + 1; }
+  const ps = T.meta.people.slice().sort((a, b) => (wins[b] || 0) - (wins[a] || 0));
+  return ps.map(p => `<span class="sc"><b>${esc(p)}</b> ${wins[p] || 0}</span>`).join('');
+}
+function tapCell(i) {
+  const r = curRound(), me = who(); if (!r || !me) return;
+  const rec = clone(T.bingo[cardId(r.id, me)]); if (!rec) return;
+  rec.marks = rec.marks || {}; const k = 'c' + i; if (rec.marks[k]) delete rec.marks[k]; else rec.marks[k] = 1;
+  const was = !!rec.bingoAt;
+  if (!was && hasBingo(rec)) rec.bingoAt = Date.now();
+  if (was && !hasBingo(rec)) delete rec.bingoAt;
+  put('bingo', rec, null, { undo: false, toast: false });
+  if (!was && rec.bingoAt) celebrate(me, true);
+}
+function celebrate(name, mine) {
+  const k = cardId(curRound().id, name); seenBingos.add(k); LS.set('seenBingos', [...seenBingos]);
+  const c = document.createElement('div'); c.className = 'confetti'; c.innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${Math.random() * 100}%;animation-delay:${Math.random() * .6}s;background:${['#c8372d', '#1f3a5f', '#b98a2e', '#2f7d4f'][i % 4]}"></i>`).join('');
+  document.body.appendChild(c); setTimeout(() => c.remove(), 3500);
+  openDlg(`<div class="dh"><h3>BINGO!</h3><button class="x" data-close>✕</button></div><div class="db" style="text-align:center"><p class="hand huge">${mine ? 'You got it!' : esc(name) + ' got BINGO!'}</p><p>${mine ? 'Everyone else’s phone is finding out right now.' : 'Better luck next round.'}</p></div><div class="df"><button class="btn primary" data-close>Bravo!</button></div>`);
+}
+// someone else's bingo arriving from another phone
+function checkRemoteBingos() {
+  const r = curRound(); if (!r) return;
+  for (const b of list('bingo')) if (b.round === r.id && b.bingoAt && !seenBingos.has(b.id)) { if (b.player !== who()) celebrate(b.player, false); else { seenBingos.add(b.id); LS.set('seenBingos', [...seenBingos]); } }
+}
+function newRound() {
+  const n = (list('rounds').length || 0) + 1, id = rid('r');
+  put('rounds', { id, n, t: Date.now(), by: who() }, `Round ${n} started: new cards for everyone`, { undo: false });
+}
+
+/* ================================================================
+   Dialogs, forms, events, sharing, start-up
+   ================================================================ */
+const dlg = $('#dlg');
+function openDlg(html) { dlg.innerHTML = html; if (!dlg.open) dlg.showModal(); const f = dlg.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 50); }
+const closeDlg = () => dlg.open && dlg.close();
+let toastT;
+function toast(msg, btn, fn) { const t = $('#toast'); t.innerHTML = esc(msg) + (btn ? `<button>${esc(btn)}</button>` : ''); if (btn) t.querySelector('button').onclick = () => { t.classList.remove('on'); fn(); }; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), btn ? 5000 : 2800); }
+
+/* ---------- generic form ---------- */
+// fields: [{k,label,type:'text'|'textarea'|'time'|'select'|'loc'|'photo'|'number', options:[[v,l]], full, hint, ph}]
+let formLoc = null, formPhoto;
+function formDialog(title, fields, val, { onSave, onDelete, saveLabel = 'Save', note = '' }) {
+  formLoc = hasLoc(val) ? { lat: val.lat, lng: val.lng } : null; formPhoto = undefined;
+  const f = x => {
+    const v = val[x.k] ?? '';
+    if (x.type === 'textarea') return `<label class="${x.full !== false ? 'full' : ''}">${esc(x.label)}<textarea name="${x.k}" rows="${x.rows || 3}" placeholder="${esc(x.ph || '')}">${esc(v)}</textarea>${x.hint ? `<span class="hint">${esc(x.hint)}</span>` : ''}</label>`;
+    if (x.type === 'select') return `<label class="${x.full ? 'full' : ''}">${esc(x.label)}<select name="${x.k}">${x.options.map(([o, l]) => `<option value="${esc(o)}"${String(v) === String(o) ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select></label>`;
+    if (x.type === 'loc') return `<div class="full locbox"><div class="form-l">${esc(x.label)}</div><div class="locline" id="locLine">${formLoc ? `Pinned: ${formLoc.lat.toFixed(5)}, ${formLoc.lng.toFixed(5)}` : 'No location pinned yet'}</div>
+      <div class="acts"><button type="button" class="btn sm primary" data-loc="here">Use my location</button><button type="button" class="btn sm" data-loc="map">Pick on map</button><button type="button" class="btn sm" data-loc="find">Find the address</button><button type="button" class="btn sm" data-loc="clear">Clear</button></div></div>`;
+    if (x.type === 'photo') return `<div class="full"><div class="form-l">${esc(x.label)}</div><div id="phPrev">${v ? `<img src="${v}" alt="" style="max-width:100%;max-height:200px;margin-top:6px">` : ''}</div><div class="acts"><button type="button" class="btn sm" data-photo>${v ? 'Change photo' : 'Add a photo'}</button>${v ? '<button type="button" class="btn sm" data-nophoto>Remove</button>' : ''}</div></div>`;
+    return `<label class="${x.full ? 'full' : ''}">${esc(x.label)}<input name="${x.k}" type="${x.type === 'time' ? 'time' : x.type === 'number' ? 'number' : 'text'}" value="${esc(v)}" placeholder="${esc(x.ph || '')}" ${x.af ? 'autofocus' : ''}>${x.hint ? `<span class="hint">${esc(x.hint)}</span>` : ''}</label>`;
+  };
+  openDlg(`<div class="dh"><h3>${esc(title)}</h3><button class="x" data-close aria-label="Close">✕</button></div>
+    <div class="db">${note ? `<p class="muted" style="margin-top:0">${note}</p>` : ''}<form class="form" id="fm" onsubmit="return false">${fields.map(f).join('')}</form></div>
+    <div class="df">${onDelete ? '<button class="btn danger" data-fdel style="margin-right:auto">Delete</button>' : ''}<button class="btn" data-close>Cancel</button><button class="btn primary" data-fsave>${esc(saveLabel)}</button></div>`);
+  dlg._save = () => {
+    const out = { ...val }; const fm = $('#fm');
+    for (const x of fields) { if (x.type === 'loc' || x.type === 'photo') continue; const el = fm.querySelector(`[name="${x.k}"]`); out[x.k] = x.type === 'number' ? (el.value === '' ? '' : +el.value) : el.value.trim(); }
+    if (fields.some(x => x.type === 'loc')) { if (formLoc) { out.lat = formLoc.lat; out.lng = formLoc.lng; } else { delete out.lat; delete out.lng; } }
+    if (formPhoto !== undefined) { const pf = fields.find(x => x.type === 'photo'); if (formPhoto) out[pf.k] = formPhoto; else delete out[pf.k]; }
+    if (onSave(out) !== false) closeDlg();
+  };
+  dlg._del = onDelete || null;
+}
+const setLocLine = () => { const l = $('#locLine'); if (l) l.textContent = formLoc ? `Pinned: ${formLoc.lat.toFixed(5)}, ${formLoc.lng.toFixed(5)}` : 'No location pinned yet'; };
+async function locAction(a) {
+  if (a === 'clear') { formLoc = null; return setLocLine(); }
+  if (a === 'here') { $('#locLine').textContent = 'Finding you…'; try { const p = await getPos(true); formLoc = { lat: +p.lat.toFixed(6), lng: +p.lng.toFixed(6) }; setLocLine(); } catch (e) { toast(e.message); setLocLine(); } return; }
+  if (a === 'find') {
+    const fv = k => { const el = $('#fm').querySelector(`[name="${k}"]`); return el ? el.value.trim() : ''; };
+    const addr = fv('address') || fv('place') || fv('title') || fv('name') || fv('item');
+    if (!addr) return toast('Type a place or address first');
+    $('#locLine').textContent = 'Looking it up…';
+    try { const r = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(addr + (/paris/i.test(addr) ? '' : ', Paris'))}`); const j = await r.json(); if (!j[0]) throw 0; formLoc = { lat: +(+j[0].lat).toFixed(6), lng: +(+j[0].lon).toFixed(6) }; setLocLine(); }
+    catch (e) { toast('Couldn’t find that address: try "Pick on map"'); setLocLine(); }
+    return;
+  }
+  if (a === 'map') {
+    try { await loadLeaflet(); } catch (e) { return toast('The map needs an internet connection'); }
+    const box = document.createElement('div'); box.className = 'pickmap'; box.innerHTML = `<div id="pm"></div><div class="pmbar"><span>Tap the spot</span><button type="button" class="btn sm" data-pm="cancel">Cancel</button><button type="button" class="btn sm primary" data-pm="ok">Use this spot</button></div>`;
+    dlg.appendChild(box);
+    const start = formLoc || state.pos || { lat: 48.8584, lng: 2.3200 };
+    const m = L.map('pm').setView([start.lat, start.lng], formLoc ? 17 : 13); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(m);
+    let mk = formLoc ? L.marker([formLoc.lat, formLoc.lng]).addTo(m) : null, pick = formLoc;
+    m.on('click', e => { pick = { lat: +e.latlng.lat.toFixed(6), lng: +e.latlng.lng.toFixed(6) }; if (mk) mk.setLatLng(e.latlng); else mk = L.marker(e.latlng).addTo(m); });
+    box.addEventListener('click', e => { const b = e.target.closest('[data-pm]'); if (!b) return; if (b.dataset.pm === 'ok' && pick) { formLoc = pick; setLocLine(); } m.remove(); box.remove(); });
+  }
+}
+$('#photoIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const u = URL.createObjectURL(f); const img = new Image(); await new Promise((r, j) => { img.onload = r; img.onerror = j; img.src = u; });
+    const k = Math.min(1, 900 / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); formPhoto = c.toDataURL('image/jpeg', 0.72);
+    $('#phPrev').innerHTML = `<img src="${formPhoto}" alt="" style="max-width:100%;max-height:200px;margin-top:6px">`;
+  } catch (err) { toast('Couldn’t read that photo'); }
+});
+
+/* ---------- editors for each kind of thing ---------- */
+const dayOpts = () => daysList().map(d => [d.id, dShort(d.date) + ' · ' + d.title]);
+function editStop(s) {
+  const isNew = !s.id;
+  formDialog(isNew ? 'Add to the plan' : 'Edit stop', [
+    { k: 'title', label: 'What', full: true, af: isNew, ph: 'e.g. Ice cream at Berthillon' }, { k: 'time', label: 'Time', type: 'time' },
+    { k: 'day', label: 'Day', type: 'select', options: dayOpts() },
+    { k: 'cat', label: 'Kind', type: 'select', options: Object.entries(CAT).map(([k, v]) => [k, v[0]]) },
+    { k: 'status', label: 'Booking', type: 'select', options: [['', '—'], ['book', 'Need to book'], ['booked', 'Booked'], ['walkin', 'No reservations']] },
+    { k: 'place', label: 'Place name', ph: 'e.g. Musée d’Orsay' }, { k: 'address', label: 'Address', ph: 'street, Paris' },
+    { k: 'loc', label: 'Location (for the map)', type: 'loc' },
+    { k: 'search', label: 'Or: “find nearby” search', full: true, ph: 'e.g. crêperie near Odéon Paris', hint: 'Used when there’s no specific place yet' },
+    { k: 'conf', label: 'Confirmation #' }, { k: 'link', label: 'Link or phone', ph: 'https://… or tel:+33…' },
+    { k: 'linkLabel', label: 'Link label', ph: 'Tickets' }, { k: 'notes', label: 'Notes', type: 'textarea', full: true },
+  ], { cat: 'sight', status: '', day: state.day, ...s }, {
+    onSave: o => { if (!o.title) return toast('Give it a name'), false; o.id = o.id || rid('s'); o.done = !!o.done; put('stops', o, isNew ? `Added ${o.title}` : `Saved ${o.title}`); if (o.day !== state.day) { state.day = o.day; renderPlan(); } },
+    onDelete: isNew ? null : () => { closeDlg(); del('stops', s.id, `Removed ${s.title}`); },
+  });
+}
+function editDay(d) {
+  formDialog('Edit day', [{ k: 'title', label: 'Title', full: true }, { k: 'summary', label: 'Summary', type: 'textarea', full: true }],
+    d, { onSave: o => put('days', o, 'Day saved') });
+}
+function editTodo(t) {
+  const isNew = !t.id;
+  formDialog(isNew ? 'Add a to-do' : 'Edit to-do', [{ k: 'title', label: 'To do', full: true, af: isNew }, { k: 'due', label: 'When', ph: 'e.g. Book by Jan 22' }, { k: 'link', label: 'Link or phone' }, { k: 'notes', label: 'Notes', type: 'textarea' }],
+    t, { onSave: o => { if (!o.title) return false; o.id = o.id || rid('t'); o.order = o.order ?? Date.now(); o.done = !!o.done; put('todo', o, 'Saved'); }, onDelete: isNew ? null : () => { closeDlg(); del('todo', t.id, 'To-do removed'); } });
+}
+function editPlace(p) {
+  const isNew = !p.id;
+  formDialog(isNew ? 'Add a place' : 'Edit place', [{ k: 'name', label: 'Name', full: true, af: isNew }, { k: 'kind', label: 'Kind', ph: 'Bistro, café, shop…' }, { k: 'address', label: 'Address' }, { k: 'loc', label: 'Location', type: 'loc' }, { k: 'hours', label: 'Hours' }, { k: 'res', label: 'Booking' }, { k: 'notes', label: 'Notes', type: 'textarea' }],
+    p, { onSave: o => { if (!o.name) return false; o.id = o.id || rid('p'); o.order = o.order ?? Date.now(); put('places', o, 'Saved'); }, onDelete: isNew ? null : () => { closeDlg(); del('places', p.id, 'Place removed'); } });
+}
+function editInfo(i) {
+  const isNew = !i.id;
+  formDialog(isNew ? 'Add a note' : 'Edit note', [{ k: 'title', label: 'Title', full: true, af: isNew }, { k: 'body', label: 'Text', type: 'textarea', rows: 8 }],
+    i, { onSave: o => { if (!o.title) return false; o.id = o.id || rid('i'); o.order = o.order ?? Date.now(); put('info', o, 'Saved'); }, onDelete: isNew ? null : () => { closeDlg(); del('info', i.id, 'Note removed'); } });
+}
+function editLog(l, autoLoc) {
+  const isNew = !l.id;
+  formDialog(isNew ? 'Log a place' : 'Edit log entry', [{ k: 'title', label: 'Where are you?', full: true, af: true, ph: 'e.g. Pont des Arts at sunset' }, { k: 'place', label: 'Place / address (optional)', full: true }, { k: 'loc', label: 'Location', type: 'loc' }, { k: 'note', label: 'What happened?', type: 'textarea', ph: 'Best hot chocolate ever…' }, { k: 'photo', label: 'Photo', type: 'photo' }],
+    l, { saveLabel: isNew ? 'Log it' : 'Save', onSave: o => { o.id = o.id || rid('l'); o.t = o.t || Date.now(); o.by = o.by || who(); put('log', o, isNew ? 'Logged ♥' : 'Saved'); }, onDelete: isNew ? null : () => { closeDlg(); del('log', l.id, 'Log entry removed'); } });
+  if (autoLoc) locAction('here');
+}
+function editBuy(b) {
+  const isNew = !b.id, ppl = T.meta.people.map(p => [p, p]);
+  formDialog(isNew ? 'Add to the shopping list' : 'Edit item', [{ k: 'item', label: 'What', full: true, af: isNew, ph: 'e.g. Ladurée macarons' },
+    { k: 'by', label: 'Added by', type: 'select', options: [['', 'Choose…'], ...ppl] }, { k: 'forWho', label: 'For', ph: 'Grandma, ourselves…' },
+    { k: 'price', label: 'Price / budget' }, { k: 'place', label: 'Where to get it', ph: 'Shop name or address' }, { k: 'loc', label: 'Location', type: 'loc' }, { k: 'notes', label: 'Notes', type: 'textarea' }],
+    { by: who(), ...b }, { onSave: o => { if (!o.item) return toast('What do you want to buy?'), false; if (!o.by) return toast('Choose who is adding it'), false; if (isNew && !who()) LS.set('who', o.by); o.id = o.id || rid('b'); o.t = o.t || Date.now(); o.bought = !!o.bought; put('buy', o, isNew ? `Added for everyone: ${o.item}` : 'Saved'); }, onDelete: isNew ? null : () => { closeDlg(); del('buy', b.id, 'Removed'); } });
+}
+function editCache(c) {
+  const isNew = !c.id;
+  formDialog(isNew ? 'Hide a cache' : 'Edit cache', [{ k: 'name', label: 'Name', full: true, af: isNew, ph: 'e.g. The bench with the best view' }, { k: 'loc', label: 'Where it is hidden', type: 'loc' },
+    { k: 'clue', label: 'Clue (everyone sees this)', type: 'textarea', ph: 'Where the old kings watched the river…' }, { k: 'hint', label: 'Hint (revealed on request)', type: 'textarea' },
+    { k: 'reward', label: 'Secret message (shown only when found)', type: 'textarea', ph: 'Ice cream is on me!' }, { k: 'radius', label: 'How close counts (meters)', type: 'number' }],
+    { radius: 30, ...c }, { note: isNew ? 'Stand at the spot and tap “Use my location”, or pick it on the map. GPS in the city is accurate to about 10–30 m, so choose an open spot.' : '', saveLabel: isNew ? 'Hide it' : 'Save',
+      onSave: o => { if (!o.name) return toast('Give it a name'), false; if (!hasLoc(o)) return toast('Pin a location first'), false; o.id = o.id || rid('c'); o.t = o.t || Date.now(); o.by = o.by || who(); o.radius = Math.max(10, +o.radius || 30); put('caches', o, isNew ? 'Cache hidden. Tell the others to start hunting!' : 'Saved'); },
+      onDelete: isNew ? null : () => { closeDlg(); del('caches', c.id, 'Cache removed'); } });
+}
+function editMeta() {
+  const m = T.meta, h = m.hotel || {};
+  formDialog('Trip & hotel', [{ k: 'title', label: 'Trip name' }, { k: 'subtitle', label: 'Subtitle' }, { k: 'hname', label: 'Hotel' }, { k: 'haddr', label: 'Hotel address' }, { k: 'hphone', label: 'Hotel phone' }, { k: 'people', label: 'Family (comma separated)', full: true }],
+    { title: m.title, subtitle: m.subtitle, hname: h.name, haddr: h.address, hphone: h.phone, people: m.people.join(', ') }, {
+      onSave: o => {
+        const meta = { ...m, title: o.title, subtitle: o.subtitle, hotel: { ...h, name: o.hname, address: o.haddr, phone: o.hphone }, people: o.people.split(',').map(s => s.trim()).filter(Boolean) };
+        T.meta = meta; if (conn) { pending.push({ path: 'meta', v: meta }); savePending(); flush(); } saveCache(); refresh(); toast('Saved');
+      }
+    });
+}
+
+/* ---------- sharing between phones (Firebase) ---------- */
+function qrSVG(text) { try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 6, margin: 2, scalable: true }); } catch (e) { return ''; } }
+const RULES = `{
+  "rules": {
+    ".read": false, ".write": false,
+    "trees": { "$key": {
+      ".read": "$key.length >= 16",
+      ".write": "$key.length >= 16"
+    } }
+  }
+}`;
+function guessDb() { try { const c = JSON.parse(localStorage.getItem('gft.conn') || 'null'); if (c && c.db) return c.db; } catch (e) {} try { return JSON.parse(localStorage.getItem('gft.lastDb') || 'null') || LS.get('lastDb') || ''; } catch (e) { return LS.get('lastDb') || ''; } }
+function openShare() {
+  if (conn) {
+    const link = shareLink();
+    openDlg(`<div class="dh"><h3>Share with the family</h3><button class="x" data-close>✕</button></div><div class="db">
+      <p style="margin-top:0"><span class="dot live"></span> <b>This trip is live.</b> Scan the code on each phone (or send the link). Everyone sees changes as they happen, and it keeps working offline.</p>
+      <div class="qr">${qrSVG(link)}</div><p><input readonly value="${esc(link)}" style="width:100%;padding:8px;border:1px solid var(--line)" onclick="this.select()"></p>
+      <div class="acts"><button class="btn primary" data-copy>Copy link</button></div>
+      <p class="muted" style="font-size:.85rem">The link is the key to your trip (flights, hotel): only share it within the family. Tip: on iPhone, open it in Safari and choose Share → Add to Home Screen to get an app icon.</p>
+      <details><summary class="muted">Disconnect this phone</summary><button class="btn sm danger" data-leave>Disconnect</button></details></div>`);
+  } else {
+    openDlg(`<div class="dh"><h3>Sync between phones</h3><button class="x" data-close>✕</button></div><div class="db">
+      <p style="margin-top:0">Right now the trip is saved only on this device. To use it on everyone's phones, it goes into the same private Firebase database as the family tree.</p>
+      <div class="form"><label class="full">Firebase database address<input id="fbUrl" value="${esc(guessDb())}" placeholder="https://….firebaseio.com"></label></div>
+      <details style="margin:10px 0"><summary>Using a new database?</summary><p>Create a Realtime Database at console.firebase.google.com and publish these rules:</p><pre style="white-space:pre-wrap;background:#efece4;padding:8px;font-size:.8rem">${esc(RULES)}</pre></details>
+      <div class="acts"><button class="btn primary" data-create>Put the trip online & make the link</button></div><p class="muted" id="shareMsg"></p>
+      <details><summary>Already have the trip link?</summary><div class="row" style="margin-top:8px"><input id="joinUrl" placeholder="Paste the link" style="flex:1;padding:8px;border:1px solid var(--line)"><button class="btn" data-join>Join</button></div></details></div>`);
+  }
+}
+async function createShared() {
+  const db = $('#fbUrl').value.trim().replace(/\/+$/, '');
+  if (!/^https:\/\/[\w.-]+\.(firebaseio\.com|firebasedatabase\.app)$/.test(db) && !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(db)) return $('#shareMsg').textContent = 'That should look like https://something.firebaseio.com';
+  LS.set('lastDb', db); $('#shareMsg').textContent = 'Uploading…';
+  const c = { db, key: rid('', 22) };
+  try { const r = await fetch(`${db}/trees/${c.key}.json`, { method: 'PUT', body: JSON.stringify(T) }); if (!r.ok) throw new Error('HTTP ' + r.status); conn = c; LS.set('conn', c); pending = []; saveCache(); openStream(); setStatus('live'); openShare(); toast('Your trip is live'); }
+  catch (e) { $('#shareMsg').textContent = 'Couldn’t reach the database (' + e.message + '). Check the address and the rules.'; }
+}
+const download = (name, text) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+
+/* ---------- events ---------- */
+document.addEventListener('click', async e => {
+  const t = e.target, q = s => t.closest(s);
+  let b;
+  if (q('[data-close]')) return closeDlg();
+  if (q('[data-fsave]')) return dlg._save && dlg._save();
+  if (q('[data-fdel]')) { if (confirm('Delete this?')) dlg._del && dlg._del(); return; }
+  if ((b = q('[data-loc]'))) return locAction(b.dataset.loc);
+  if (q('[data-photo]')) return $('#photoIn').click();
+  if (q('[data-nophoto]')) { formPhoto = null; $('#phPrev').innerHTML = ''; return; }
+  if ((b = q('nav.bottom [data-view]'))) return show(b.dataset.view);
+  if ((b = q('[data-day]'))) { state.day = b.dataset.day; LS.set('day', state.day); return renderPlan(); }
+  if ((b = q('[data-toggle]'))) { const id = b.dataset.toggle; state.open.has(id) ? state.open.delete(id) : state.open.add(id); return renderPlan(); }
+  if ((b = q('[data-done]'))) { const s = T.stops[b.dataset.done]; return put('stops', { ...s, done: !s.done }, s.done ? null : `✓ ${s.title}`, { undo: false, toast: !s.done }); }
+  if ((b = q('[data-edit-stop]'))) return editStop(T.stops[b.dataset.editStop]);
+  if ((b = q('[data-add-stop]'))) return editStop({ day: b.dataset.addStop });
+  if ((b = q('[data-edit-day]'))) return editDay(T.days[b.dataset.editDay]);
+  if ((b = q('[data-edit-todo]'))) return editTodo(T.todo[b.dataset.editTodo]);
+  if (q('[data-todo-new]')) return editTodo({});
+  if ((b = q('[data-edit-place]'))) return editPlace(T.places[b.dataset.editPlace]);
+  if (q('[data-place-new]')) return editPlace({});
+  if ((b = q('[data-place-add]'))) { const p = T.places[b.dataset.placeAdd]; return editStop({ title: p.name, place: p.name, address: p.address, lat: p.lat, lng: p.lng, cat: /falafel|bistro|steak|splurge|café|food/i.test(p.kind) ? 'meal' : 'sight', notes: [p.hours, p.res, p.notes].filter(Boolean).join(' · '), day: state.day || pickDefaultDay() }); }
+  if ((b = q('[data-edit-info]'))) return editInfo(T.info[b.dataset.editInfo]);
+  if (q('[data-info-new]')) return editInfo({});
+  if (q('[data-log-here]')) return editLog({}, true);
+  if (q('[data-log-new]')) return editLog({});
+  if ((b = q('[data-edit-log]'))) return editLog(T.log[b.dataset.editLog]);
+  if (q('[data-buy-new]')) return editBuy({});
+  if ((b = q('[data-edit-buy]'))) return editBuy(T.buy[b.dataset.editBuy]);
+  if ((b = q('[data-buyby]'))) { LS.set('buyBy', b.dataset.buyby); return renderBuy(); }
+  if (q('[data-near]')) { try { await getPos(true); renderBuy(); } catch (err) { toast(err.message); } return; }
+  if ((b = q('[data-playtab]'))) { playTab = b.dataset.playtab; LS.set('playTab', playTab); return renderPlay(); }
+  if ((b = q('[data-iam]'))) { LS.set('who', b.dataset.iam); return renderPlay(); }
+  if (q('[data-new-round]')) { if (!curRound() || confirm('Start a new round? Everyone gets a new card.')) newRound(); return; }
+  if ((b = q('[data-cell]'))) return tapCell(+b.dataset.cell);
+  if (q('[data-cache-new]')) return editCache({});
+  if ((b = q('[data-edit-cache]'))) return editCache(T.caches[b.dataset.editCache]);
+  if ((b = q('[data-hunt]'))) { state.hunt = b.dataset.hunt; LS.set('hunt', state.hunt); return renderPlay(); }
+  if (q('[data-stop-hunt]')) { state.hunt = null; LS.del('hunt'); return renderPlay(); }
+  if (q('[data-compass]')) { await enableCompass(); return renderPlay(); }
+  if (q('[data-hint]')) { $('#hintBox').hidden = !$('#hintBox').hidden; return; }
+  if (q('[data-check]')) return checkCache();
+  if ((b = q('[data-zoomimg]'))) { const lb = $('#lightbox'); lb.innerHTML = `<img src="${b.src}" alt="">`; lb.showModal(); return; }
+  if (t.id === 'lightbox' || q('#lightbox img')) return $('#lightbox').close();
+  if (q('[data-share]') || q('#syncBtn')) return openShare();
+  if (q('[data-create]')) return createShared();
+  if (q('[data-copy]')) { try { await navigator.clipboard.writeText(shareLink()); toast('Link copied'); } catch (err) { toast('Select the link and copy it'); } return; }
+  if (q('[data-join]')) { const m = String($('#joinUrl').value).match(/#join=([^/\s]+)\/([\w-]+)/); if (!m) return toast('That doesn’t look like the trip link'); closeDlg(); return connect({ db: dbFromLink(m[1]), key: m[2] }); }
+  if (q('[data-leave]')) { if (es) es.close(); conn = null; LS.del('conn'); pending = []; setStatus('local'); saveCache(); closeDlg(); return toast('This phone is no longer connected (a private copy stays here)'); }
+  if (q('[data-backup]')) return download(`paris-trip-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(T, null, 1));
+  if (q('[data-restore]')) return $('#fileIn').click();
+  if (q('[data-edit-meta]')) return editMeta();
+  if (q('#hotelBtn') || q('[data-hotel]')) return openHotel();
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('[data-todo]')) { const x = T.todo[t.dataset.todo]; return put('todo', { ...x, done: t.checked }, null, { undo: false, toast: false }); }
+  if (t.matches('[data-bought]')) { const x = T.buy[t.dataset.bought]; return put('buy', { ...x, bought: t.checked, boughtAt: t.checked ? Date.now() : null, boughtBy: t.checked ? who() : null }, t.checked ? `Bought: ${x.item}` : null, { undo: false, toast: t.checked }); }
+  if (t.id === 'whoSel') { LS.set('who', t.value); toast(t.value ? `Hi ${t.value}!` : 'OK'); }
+});
+$('#fileIn').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try { const d = norm(JSON.parse(await f.text())); if (!confirm(`Replace the trip${conn ? ' for everyone' : ''} with this backup?`)) return; T = d; if (conn) await fetch(url(''), { method: 'PUT', body: JSON.stringify(T) }); saveCache(); refresh(); toast('Backup loaded'); } catch (err) { toast('That isn’t a trip backup'); }
+});
+
+/* ---------- view switching ---------- */
+const VIEWS = ['plan', 'map', 'log', 'buy', 'play', 'more'];
+function show(v) {
+  if (!VIEWS.includes(v)) v = 'plan';
+  state.view = v; LS.set('view', v);
+  $$('main > section').forEach(s => s.hidden = s.id !== 'v-' + v);
+  $$('nav.bottom [data-view]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+  if (v !== 'play' && v !== 'buy') watchPos(false);
+  render();
+}
+function render() {
+  if (!T) return;
+  const v = state.view;
+  if (v === 'plan') renderPlan(); else if (v === 'map') renderMap(); else if (v === 'log') renderLog(); else if (v === 'buy') renderBuy(); else if (v === 'play') renderPlay(); else if (v === 'more') renderMore();
+}
+function refresh(remote) {
+  if (!T) return;
+  $('#tTitle').textContent = T.meta.title || 'Paris'; $('#tSub').textContent = T.meta.subtitle || '';
+  document.title = T.meta.title || 'Paris';
+  if (remote) { checkRemoteBingos(); if (dlg.open && $('#fm')) return; if (document.activeElement && document.activeElement.matches('input,textarea,select')) return; }
+  if (state.view === 'map') drawMap(); else render();
+}
+function welcome(msg) {
+  $('#v-plan').hidden = false;
+  $('#v-plan').innerHTML = `<div class="pad"><div class="card" style="margin-top:8vh"><h2 class="hand huge">Bonjour!</h2>${msg ? `<p class="warn">${esc(msg)}</p>` : ''}<p>This is a private trip planner. Open the trip link (or scan the QR code) a family member sent you.</p><div class="acts"><button class="btn primary" data-share>I have a link</button><button class="btn" data-restore>Open a backup</button></div></div></div>`;
+}
+(async function boot() {
+  const m = location.hash.match(/#join=([^/]+)\/([\w-]+)/);
+  if (m) { history.replaceState(null, '', location.pathname + location.search); const c = { db: dbFromLink(m[1]), key: m[2] }; if (!conn || conn.key !== c.key) conn = c; LS.set('conn', conn); }
+  if (conn) { const cached = await IDB.get(cacheKey()); if (cached) T = norm(cached); pending = (await IDB.get('pending.' + conn.key)) || []; }
+  else { const cached = await IDB.get('trip.local'); if (cached) T = norm(cached); else if (window.TRIP_SEED) { T = norm(clone(window.TRIP_SEED)); saveCache(); } }
+  setStatus(conn ? 'busy' : 'local');
+  if (T) { for (const b of list('bingo')) if (b.bingoAt) seenBingos.add(b.id); show(state.view); } else welcome();
+  if (conn) connect(conn, true);
+  loadWeather();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+  window.addEventListener('online', flush);
+})();
+
+</script>
+</body></html>
