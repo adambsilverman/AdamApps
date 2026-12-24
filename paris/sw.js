@@ -1,6 +1,6 @@
 // Offline: keep the app shell; always try the network first.
-const C = 'paris-v1';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './qrcode.js', './fonts/caveat-latin-500-normal.woff2', './fonts/caveat-latin-700-normal.woff2', './fonts/patrick-hand-latin-400-normal.woff2']).catch(() => {}))); });
+const C = 'paris-v2';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(['./', './index.html', './qrcode.js', './fonts/caveat-latin-500-normal.woff2', './fonts/caveat-latin-700-normal.woff2', './fonts/patrick-hand-latin-400-normal.woff2', './icons/icon-180.png']).catch(() => {}))); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
