@@ -259,6 +259,57 @@ details summary{cursor:pointer}
 .switcher{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:.9rem;color:var(--muted)}
 .switcher button{font:inherit;font-family:var(--hand);font-size:1.25rem;padding:0 12px;background:#fffdf7;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--wob);cursor:pointer}
 .switcher button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+
+/* games */
+.gamegrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 16px}
+.gtile{font:inherit;text-align:left;display:flex;flex-direction:column;gap:2px;padding:12px;background:#fffdf7;color:var(--ink);border:2px solid var(--ink);border-radius:var(--wob);box-shadow:3px 3px 0 rgba(31,58,95,.13);cursor:pointer}
+.gtile:nth-child(4n+2),.gtile:nth-child(4n+3){border-radius:var(--wob2)}
+.gtile .ic{width:30px;height:30px;color:var(--red)}
+.gtile b{font-family:var(--hand);font-size:1.45rem;line-height:1.05}
+.gtile small{font-size:.8rem;color:var(--muted);line-height:1.2}
+.gamebar{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.gamebar h2{font-size:2rem}
+.cup h3 .ic{color:var(--gold)}
+.cuprow{display:grid;grid-template-columns:70px 1fr 36px;gap:8px;align-items:center;margin:6px 0}
+.cuprow b{font-family:var(--hand);font-size:1.35rem}
+.cuprow.lead b{color:var(--red)}
+.bar{display:block;height:14px;background:linear-gradient(90deg,var(--gold) var(--w),transparent var(--w));border:1.5px solid var(--ink);border-radius:8px 4px 9px 5px}
+.pts{font-family:var(--hand);font-size:1.4rem;text-align:right}
+.prompt.got{border-color:var(--green)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:8px}
+.thumbs figure{margin:0;flex:none;width:110px}
+.thumbs img{width:110px;height:110px;object-fit:cover;border:4px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transform:rotate(-1.5deg);background:#eee;cursor:zoom-in}
+.thumbs figure:nth-child(even) img{transform:rotate(1.5deg)}
+.thumbs figcaption{font-family:var(--hand);font-size:1.15rem;text-align:center}
+.linkbtn{font:inherit;font-size:.75rem;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;padding:0}
+.guessin{font:inherit;font-size:16px;width:100px;padding:5px 8px;border:2px solid var(--ink);border-radius:6px 10px 5px 9px;background:#fffdf7;color:var(--ink)}
+.guessers{display:flex;gap:10px;flex-wrap:wrap;font-size:.9rem;color:var(--muted)}
+.guessers .in{color:var(--green);font-weight:bold}
+.reveal{font-family:var(--hand);font-size:1.6rem;color:var(--red);margin:4px 0}
+.results div{padding:2px 0}.results .won{color:var(--green);font-weight:bold}
+.frc .fr-t{font-family:var(--hand);font-size:1.6rem;line-height:1.05;font-weight:700;margin-top:4px;cursor:zoom-in}
+.frc .pron{font-size:.9rem;color:var(--red)} .frc .en{font-size:.92rem;color:var(--ink2)}
+.frc.ok{border-color:var(--green)}
+.trv.open{border-color:var(--green);box-shadow:3px 3px 0 rgba(47,125,79,.25)}
+.quiz .qn{font-family:var(--hand);color:var(--red);font-size:1.2rem}
+.opts{display:grid;gap:6px;margin-top:8px}
+.opt{font:inherit;text-align:left;padding:8px 12px;background:#fffdf7;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--wob);cursor:pointer}
+.opt.right{background:#dff0e4;border-color:var(--green);font-weight:bold}
+.opt.wrong{background:#fbe1de;border-color:var(--red);text-decoration:line-through}
+.opt:disabled{cursor:default;opacity:1;color:var(--ink)}
+.fact{margin:8px 0 0;font-size:.95rem;color:var(--ink2)}
+.crown{background:#fff6dc;border-color:var(--gold)}
+.score-big{font-family:var(--hand);font-size:1.6rem;color:var(--gold)}
+.rate{display:grid;gap:2px;margin-top:6px}
+.rate div{display:flex;align-items:center;gap:2px}
+.rate span{width:56px;font-size:.9rem;color:var(--muted)}
+.star{font-size:1.6rem;line-height:1;background:none;border:0;color:#d9cfb8;cursor:pointer;padding:0 2px}
+.star.on{color:var(--gold)}
+.steprow{display:grid;grid-template-columns:64px 110px 1fr 24px;gap:8px;align-items:center;margin:8px 0}
+.steprow b{font-family:var(--hand);font-size:1.35rem}
+.steprow input{font:inherit;font-size:16px;width:100%;padding:5px 8px;border:2px solid var(--ink);border-radius:6px 10px 5px 9px;background:#fffdf7;color:var(--ink)}
+.crownmini{font-size:1.1rem}
+.updbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3000;font:inherit;font-size:1rem;padding:10px 18px;background:var(--red);color:#fff;border:2px solid #fff;border-radius:var(--wob);box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
 </style>
 <script src="qrcode.js"></script>
 <script src="../private/paris-trip.js" onerror="void 0"></script>
@@ -292,6 +343,7 @@ details summary{cursor:pointer}
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
 <script>
+const BUILD = '20261224135154';
 /* Paris métro stations & links, from Île-de-France Mobilités open data (Licence Ouverte / ODbL) */
 const METRO={"s":[["Abbesses",48.88461,2.33823],["Aimé Césaire",48.90826,2.37775],["Alexandre Dumas",48.85631,2.39423],["Alma - Marceau",48.86457,2.30169],["Alésia",48.82818,2.32685],["Anatole France",48.8917,2.28487],["Anvers",48.88287,2.34413],["Argentine",48.87577,2.28905],["Arts et Métiers",48.86553,2.35713],["Asnières - Gennevilliers Les Courtilles",48.93054,2.28383],["Assemblée Nationale",48.86151,2.32084],["Aubervilliers-Pantin Quatre Chemins",48.9037,2.39228],["Avenue Émile Zola",48.84698,2.29398],["Avron",48.85132,2.39849],["Aéroport d’Orly (Terminaux 1-2-3)",48.7286,2.36069],["Bagneux - Lucie Aubrac",48.80355,2.31744],["Balard",48.83648,2.2781],["Barbara",48.80975,2.31764],["Barbès - Rochechouart",48.88411,2.34975],["Basilique de Saint-Denis",48.93743,2.36007],["Bastille",48.85297,2.36872],["Bel-Air",48.84161,2.40099],["Belleville",48.87214,2.37713],["Bercy",48.83902,2.38128],["Bibliothèque François Mitterrand",48.82979,2.37673],["Billancourt",48.83204,2.23819],["Bir-Hakeim",48.85415,2.28976],["Blanche",48.88352,2.33261],["Bobigny - Pantin - Raymond Queneau",48.89534,2.42626],["Bobigny Pablo Picasso",48.90699,2.44946],["Boissière",48.86711,2.29016],["Bolivar",48.88079,2.37393],["Bonne Nouvelle",48.87057,2.34836],["Botzaris",48.87949,2.38936],["Boucicaut",48.84098,2.28815],["Boulogne Jean Jaurès",48.84305,2.23839],["Boulogne Pont de Saint-Cloud",48.8407,2.22839],["Bourse",48.86874,2.34075],["Brochant",48.89117,2.31941],["Bréguet-Sabin",48.85623,2.37026],["Buttes Chaumont",48.87837,2.38181],["Buzenval",48.85211,2.40148],["Bérault",48.84551,2.42834],["Cadet",48.87607,2.34342],["Cambronne",48.84781,2.3017],["Campo-Formio",48.83587,2.3588],["Cardinal Lemoine",48.84648,2.35147],["Carrefour Pleyel",48.91972,2.34359],["Censier - Daubenton",48.84046,2.35174],["Champs-Élysées - Clemenceau",48.86785,2.31373],["Chardon Lagache",48.84492,2.26664],["Charenton - Écoles",48.82157,2.4142],["Charles Michels",48.84629,2.28644],["Charles de Gaulle - Etoile",48.87363,2.29462],["Charonne",48.85466,2.38553],["Chaussée d'Antin - La Fayette",48.87364,2.33328],["Chemin Vert",48.85738,2.36799],["Chevaleret",48.83486,2.36769],["Chevilly-Larue (Marché International)",48.75905,2.36648],["Château Landon",48.87965,2.36258],["Château Rouge",48.88748,2.34952],["Château d'Eau",48.8722,2.35657],["Château de Vincennes",48.84429,2.44077],["Châtelet",48.85826,2.34829],["Châtillon-Montrouge",48.81062,2.30268],["Cité",48.85538,2.34688],["Cluny - La Sorbonne",48.85063,2.34472],["Colonel Fabien",48.87796,2.37042],["Commerce",48.84461,2.29377],["Concorde",48.86556,2.32134],["Convention",48.83732,2.29729],["Corentin Cariou",48.89491,2.38211],["Corentin Celton",48.82703,2.27911],["Corvisart",48.82984,2.34912],["Coteaux Beauclair",48.88198,2.46835],["Cour Saint-Emilion",48.83334,2.38654],["Courcelles",48.87916,2.3032],["Couronnes",48.86896,2.38059],["Crimée",48.89084,2.37704],["Croix de Chavaux",48.85856,2.43626],["Créteil - L'Échat",48.79646,2.44914],["Créteil - Préfecture",48.77967,2.46012],["Créteil - Université",48.78996,2.45227],["Danube",48.8819,2.39337],["Daumesnil",48.83947,2.39541],["Denfert-Rochereau",48.83389,2.33277],["Dugommier",48.83875,2.38859],["Dupleix",48.85117,2.29261],["Duroc",48.84716,2.31606],["Edgar Quinet",48.84094,2.32533],["Esplanade de la Défense",48.88756,2.24942],["Etienne Marcel",48.86379,2.3499],["Europe",48.8788,2.3229],["Exelmans",48.84301,2.26015],["Faidherbe - Chaligny",48.84986,2.38506],["Falguière",48.84507,2.31839],["Filles du Calvaire",48.86247,2.36606],["Fort d'Aubervilliers",48.91468,2.4041],["Franklin D. Roosevelt",48.86919,2.30997],["Front Populaire",48.90654,2.36564],["Félix Faure",48.84299,2.29257],["Gabriel Péri",48.91659,2.29407],["Gallieni",48.86499,2.41668],["Gambetta",48.86506,2.39868],["Gare Montparnasse",48.84067,2.31934],["Gare Saint-Lazare",48.87594,2.32527],["Gare d'Austerlitz",48.84235,2.36683],["Gare de Lyon",48.8444,2.37515],["Gare de l'Est",48.87703,2.35865],["Gare du Nord",48.88096,2.35614],["Garibaldi",48.9063,2.33181],["Gaîté",48.83803,2.32233],["George V",48.87182,2.3012],["Glacière",48.83089,2.34387],["Goncourt",48.87006,2.37089],["Grands Boulevards",48.87114,2.34346],["Guy Môquet",48.89285,2.32749],["Havre - Caumartin",48.87357,2.32715],["Hoche",48.89133,2.40195],["Hôpital Bicêtre",48.81041,2.35012],["Hôtel de Ville",48.85662,2.35141],["Invalides",48.86171,2.31377],["Iéna",48.86466,2.29412],["Jacques Bonsergent",48.87087,2.3608],["Jasmin",48.85227,2.26808],["Jaurès",48.88246,2.37079],["Javel",48.84638,2.27767],["Jourdain",48.87438,2.38935],["Jules Joffrin",48.8926,2.34467],["Jussieu",48.84617,2.35466],["Kléber",48.8714,2.29324],["L'Haÿ-les-Roses",48.77554,2.35403],["La Chapelle",48.88444,2.36044],["La Courneuve - 8 Mai 1945",48.92089,2.41069],["La Dhuys",48.87805,2.46514],["La Défense",48.89161,2.23976],["La Fourche",48.88773,2.3254],["La Motte-Picquet - Grenelle",48.84918,2.29841],["La Muette",48.85824,2.27387],["La Tour-Maubourg",48.85745,2.3099],["Lamarck - Caulaincourt",48.88957,2.33968],["Laumière",48.88483,2.37969],["Le Kremlin-Bicêtre",48.81037,2.36218],["Le Peletier",48.87467,2.33964],["Ledru-Rollin",48.85135,2.37591],["Les Agnettes",48.92324,2.28658],["Les Gobelins",48.83657,2.35158],["Les Halles",48.86252,2.34607],["Les Sablons",48.88006,2.27114],["Liberté",48.82611,2.40713],["Liège",48.87978,2.3281],["Louis Blanc",48.88161,2.36525],["Louise Michel",48.88852,2.28822],["Lourmel",48.83846,2.28234],["Louvre - Rivoli",48.8609,2.34064],["Mabillon",48.85283,2.33623],["Madeleine",48.87003,2.32472],["Mairie d'Aubervilliers",48.91403,2.38138],["Mairie d'Issy",48.82457,2.27364],["Mairie d'Ivry",48.81105,2.3841],["Mairie de Clichy",48.90306,2.30513],["Mairie de Montreuil",48.86235,2.4424],["Mairie de Montrouge",48.81862,2.32079],["Mairie de Saint-Ouen",48.91252,2.33428],["Mairie des Lilas",48.87976,2.41615],["Maison Blanche",48.82185,2.35863],["Maisons-Alfort - Les Juilliottes",48.80365,2.4448],["Maisons-Alfort - Stade",48.80887,2.43511],["Malakoff - Plateau de Vanves",48.82255,2.29886],["Malakoff - Rue Etienne Dolet",48.81477,2.29665],["Malesherbes",48.88244,2.31023],["Maraîchers",48.85267,2.40609],["Marcadet - Poissonniers",48.89132,2.35027],["Marcel Sembat",48.83374,2.2435],["Marx Dormoy",48.89023,2.35964],["Maubert - Mutualité",48.8498,2.34863],["Michel Bizot",48.83689,2.40268],["Michel-Ange - Auteuil",48.84823,2.26467],["Michel-Ange - Molitor",48.8452,2.26185],["Mirabeau",48.84734,2.2736],["Miromesnil",48.87356,2.31459],["Monceau",48.88046,2.30894],["Montgallet",48.8443,2.39016],["Montreuil - Hôpital",48.87761,2.45493],["Mouton-Duvernet",48.83108,2.32967],["Ménilmontant",48.86687,2.3833],["Nation",48.84893,2.39633],["Nationale",48.83306,2.36258],["Neuilly Porte Maillot",48.87806,2.28205],["Notre-Dame des Champs",48.84492,2.32875],["Notre-Dame-de-Lorette",48.87587,2.33792],["Oberkampf",48.86449,2.36836],["Odéon",48.85214,2.33965],["Olympiades",48.82707,2.3672],["Opéra",48.87124,2.33189],["Ourcq",48.88715,2.38715],["Palais Royal - Musée du Louvre",48.86253,2.33601],["Parmentier",48.86563,2.3745],["Passy",48.85787,2.28537],["Pasteur",48.84244,2.31253],["Pelleport",48.86835,2.40144],["Pernety",48.83326,2.31924],["Philippe Auguste",48.85801,2.39022],["Picpus",48.84509,2.40212],["Pierre et Marie Curie",48.81557,2.37661],["Pigalle",48.88227,2.33772],["Place Monge",48.84315,2.35214],["Place d'Italie",48.83108,2.35582],["Place de Clichy",48.88403,2.32848],["Place des Fêtes",48.87715,2.39335],["Plaisance",48.83173,2.3143],["Pointe du Lac",48.76903,2.46435],["Poissonnière",48.87753,2.34893],["Pont Cardinet",48.88783,2.31506],["Pont Marie (Cité des Arts)",48.85373,2.35645],["Pont Neuf",48.859,2.34301],["Pont de Levallois - Bécon",48.89725,2.28022],["Pont de Neuilly",48.88423,2.25972],["Pont de Sèvres",48.82981,2.23073],["Porte Dauphine",48.87158,2.27545],["Porte Dorée",48.8355,2.40677],["Porte d'Auteuil",48.84756,2.25891],["Porte d'Italie",48.81877,2.35992],["Porte d'Ivry",48.82138,2.3695],["Porte d'Orléans",48.82242,2.32557],["Porte de Bagnolet",48.86399,2.40879],["Porte de Champerret",48.88567,2.29286],["Porte de Charenton",48.83244,2.40019],["Porte de Choisy",48.8198,2.36501],["Porte de Clichy",48.89441,2.31381],["Porte de Clignancourt",48.89818,2.34511],["Porte de Montreuil",48.8536,2.41097],["Porte de Pantin",48.88886,2.3941],["Porte de Saint-Cloud",48.83801,2.25716],["Porte de Saint-Ouen",48.89768,2.32925],["Porte de Vanves",48.827,2.30544],["Porte de Versailles",48.83252,2.28784],["Porte de Vincennes",48.84716,2.41017],["Porte de la Chapelle",48.89765,2.35942],["Porte de la Villette",48.89783,2.38621],["Porte des Lilas",48.87707,2.40823],["Pré-Saint-Gervais",48.87965,2.39846],["Pyramides",48.86636,2.33427],["Pyrénées",48.87396,2.38503],["Père Lachaise",48.86273,2.387],["Péreire Levallois",48.88513,2.29742],["Quai de la Gare",48.83701,2.37324],["Quai de la Rapée",48.84589,2.36772],["Quatre Septembre",48.86964,2.33766],["Rambuteau",48.86052,2.35327],["Ranelagh",48.85561,2.27042],["Raspail",48.83878,2.33062],["Rennes",48.84865,2.32832],["Reuilly - Diderot",48.84727,2.3866],["Richard-Lenoir",48.85893,2.37163],["Richelieu - Drouot",48.87203,2.33901],["Riquet",48.88833,2.37397],["Robespierre",48.85564,2.42222],["Romainville - Carnot",48.8834,2.4408],["Rome",48.88209,2.3207],["Rosny Bois Perrier",48.88249,2.48139],["Rue Saint-Maur",48.86409,2.38047],["Rue de la Pompe",48.86472,2.27829],["Rue des Boulets",48.85214,2.38956],["Rue du Bac",48.85614,2.32579],["Réaumur - Sébastopol",48.86609,2.35186],["République",48.86769,2.36415],["Saint-Ambroise",48.86173,2.37539],["Saint-Augustin",48.87459,2.31965],["Saint-Denis - Pleyel",48.91783,2.34502],["Saint-Denis - Porte de Paris",48.92964,2.35764],["Saint-Denis - Université",48.9462,2.36465],["Saint-Fargeau",48.87185,2.40441],["Saint-François-Xavier",48.85122,2.31435],["Saint-Georges",48.8787,2.33753],["Saint-Germain-des-Prés",48.85348,2.33342],["Saint-Jacques",48.83289,2.33713],["Saint-Mandé",48.84604,2.41883],["Saint-Marcel",48.83908,2.36095],["Saint-Michel Notre-Dame",48.8528,2.34439],["Saint-Ouen",48.90412,2.32076],["Saint-Paul (Le Marais)",48.85503,2.36151],["Saint-Philippe du Roule",48.87279,2.31089],["Saint-Placide",48.84671,2.32662],["Saint-Sulpice",48.85149,2.33198],["Saint-Sébastien - Froissart",48.86097,2.36725],["Sentier",48.86734,2.34708],["Serge Gainsbourg",48.88115,2.42664],["Simplon",48.895,2.34677],["Solférino",48.85823,2.32334],["Stalingrad",48.88406,2.36693],["Strasbourg - Saint-Denis",48.86924,2.35304],["Sully - Morland",48.85099,2.36221],["Sèvres - Babylone",48.85156,2.32696],["Sèvres-Lecourbe",48.84515,2.31031],["Ségur",48.8472,2.30719],["Temple",48.86645,2.3613],["Ternes",48.87825,2.29814],["Thiais - Orly (Pont de Rungis)",48.74723,2.37123],["Tolbiac",48.82585,2.35697],["Trinité - d'Estienne d'Orves",48.8765,2.3319],["Trocadéro",48.86345,2.28722],["Tuileries",48.86428,2.33115],["Télégraphe",48.87522,2.39847],["Vaneau",48.84854,2.32063],["Varenne",48.85662,2.31505],["Vaugirard",48.83934,2.30107],["Vavin",48.84189,2.32926],["Victor Hugo",48.86975,2.28527],["Villejuif - Louis Aragon",48.78764,2.36652],["Villejuif Léo Lagrange",48.80506,2.36387],["Villejuif Paul Vaillant-Couturier",48.79627,2.3673],["Villiers",48.88152,2.31558],["Volontaires",48.84152,2.30824],["Voltaire",48.85829,2.37987],["Wagram",48.88349,2.30398],["École Militaire",48.85445,2.30566],["École Vétérinaire de Maisons-Alfort",48.814,2.42157],["Église d'Auteuil",48.84772,2.26976],["Église de Pantin",48.89347,2.41348]],"n":[[211,"8"],[81,"8"],[266,"3"],[197,"3"],[296,"3"],[266,"5"],[191,"5"],[123,"5"],[178,"10"],[50,"10"],[35,"10"],[221,"10"],[254,"5"],[117,"3"],[194,"3"],[105,"3"],[177,"10"],[318,"10"],[262,"9"],[301,"9"],[138,"9"],[115,"9"],[255,"9"],[32,"9"],[267,"9"],[191,"9"],[314,"9"],[268,"9"],[117,"9"],[180,"9"],[282,"9"],[98,"9"],[231,"9"],[171,"9"],[257,"9"],[161,"9"],[233,"9"],[93,"9"],[173,"9"],[250,"9"],[124,"9"],[54,"9"],[122,"9"],[266,"9"],[291,"9"],[186,"9"],[263,"9"],[41,"9"],[55,"9"],[177,"9"],[178,"9"],[3,"9"],[266,"11"],[114,"11"],[8,"11"],[218,"9"],[25,"9"],[79,"9"],[103,"3B"],[200,"3B"],[272,"3B"],[240,"3B"],[240,"11"],[164,"11"],[303,"11"],[103,"3"],[244,"3"],[225,"3"],[209,"11"],[127,"11"],[125,"5"],[290,"5"],[141,"5"],[193,"14"],[24,"14"],[165,"14"],[75,"14"],[23,"14"],[107,"14"],[63,"14"],[242,"14"],[156,"14"],[105,"14"],[213,"14"],[92,"3"],[105,"12"],[156,"12"],[300,"12"],[69,"12"],[63,"11"],[120,"11"],[106,"10"],[129,"10"],[46,"10"],[137,"10"],[295,"10"],[12,"10"],[88,"10"],[304,"10"],[126,"10"],[52,"10"],[155,"10"],[293,"10"],[192,"10"],[175,"10"],[66,"10"],[293,"12"],[252,"12"],[264,"12"],[106,"5"],[247,"5"],[278,"5"],[179,"10"],[36,"10"],[249,"11"],[243,"11"],[22,"11"],[8,"3"],[265,"3"],[287,"11"],[45,"5"],[109,"5"],[39,"5"],[232,"5"],[195,"5"],[118,"5"],[20,"5"],[207,"5"],[108,"5"],[28,"5"],[319,"5"],[29,"5"],[286,"3"],[261,"3"],[245,"3"],[315,"3"],[226,"3"],[102,"3"],[152,"3"],[248,"3"],[37,"3"],[312,"3"],[170,"3"],[5,"3"],[216,"3"],[104,"12"],[189,"12"],[95,"12"],[199,"12"],[313,"12"],[205,"12"],[274,"12"],[0,"12"],[238,"12"],[174,"12"],[99,"12"],[236,"12"],[70,"12"],[72,"12"],[289,"12"],[190,"12"],[10,"12"],[306,"12"],[172,"12"],[128,"12"],[140,"12"],[158,"12"],[186,"2"],[13,"2"],[186,"6"],[203,"6"],[281,"1"],[20,"1"],[120,"1"],[302,"1"],[69,"1"],[196,"1"],[253,"1"],[186,"1"],[107,"1"],[237,"1"],[277,"1"],[188,"1"],[7,"1"],[148,"1"],[154,"1"],[63,"1"],[98,"1"],[112,"1"],[49,"1"],[53,"1"],[63,"4"],[147,"4"],[65,"4"],[49,"13"],[180,"13"],[121,"13"],[53,"2"],[297,"2"],[308,"2"],[53,"6"],[130,"6"],[69,"8"],[156,"8"],[121,"8"],[20,"8"],[56,"8"],[144,"8"],[253,"8"],[94,"8"],[182,"8"],[217,"1"],[90,"1"],[135,"1"],[42,"1"],[62,"1"],[312,"2"],[181,"2"],[259,"2"],[290,"2"],[132,"2"],[125,"2"],[76,"2"],[219,"2"],[208,"2"],[244,"2"],[202,"2"],[185,"2"],[2,"2"],[205,"2"],[6,"2"],[27,"2"],[77,"2"],[67,"2"],[18,"2"],[22,"2"],[208,"13"],[150,"13"],[136,"13"],[18,"4"],[109,"4"],[60,"4"],[251,"4"],[307,"4"],[85,"4"],[172,"4"],[288,"4"],[230,"4"],[291,"4"],[265,"4"],[61,"4"],[104,"4"],[275,"4"],[192,"4"],[284,"4"],[279,"4"],[283,"4"],[224,"4"],[4,"4"],[162,"4"],[91,"4"],[184,"4"],[108,"4"],[251,"6"],[85,"6"],[89,"6"],[104,"6"],[199,"6"],[104,"13"],[88,"13"],[111,"13"],[276,"6"],[291,"8"],[266,"8"],[32,"8"],[113,"6"],[246,"6"],[23,"6"],[57,"6"],[137,"6"],[87,"6"],[44,"6"],[294,"6"],[301,"6"],[198,"6"],[30,"6"],[26,"6"],[21,"6"],[207,"6"],[187,"6"],[73,"6"],[84,"6"],[86,"6"],[137,"8"],[68,"8"],[316,"8"],[84,"8"],[176,"8"],[305,"13"],[16,"8"],[153,"8"],[34,"8"],[100,"8"],[139,"8"],[194,"8"],[255,"8"],[115,"8"],[96,"8"],[285,"8"],[220,"8"],[227,"8"],[149,"8"],[51,"8"],[317,"8"],[80,"8"],[82,"8"],[166,"8"],[167,"8"],[273,"13"],[105,"13"],[229,"13"],[38,"13"],[160,"13"],[234,"13"],[110,"13"],[116,"13"],[235,"13"],[210,"13"],[168,"13"],[201,"13"],[145,"13"],[9,"13"],[101,"13"],[169,"13"],[64,"13"],[47,"13"],[271,"13"],[163,"13"],[270,"13"],[19,"13"],[63,"7"],[214,"7"],[215,"7"],[207,"7"],[146,"7"],[299,"7"],[206,"7"],[129,"7"],[48,"7"],[59,"7"],[108,"7"],[151,"7"],[290,"7"],[256,"7"],[292,"7"],[165,"7"],[78,"7"],[223,"7"],[228,"7"],[204,"7"],[222,"7"],[239,"7"],[71,"7"],[11,"7"],[242,"7"],[194,"7"],[196,"7"],[212,"7"],[43,"7"],[55,"7"],[143,"7"],[142,"7"],[97,"7"],[133,"7"],[159,"7"],[310,"7"],[311,"7"],[309,"7"],[1,"12"],[125,"7B"],[151,"7B"],[31,"7B"],[209,"7B"],[241,"7B"],[33,"7B"],[40,"7B"],[83,"7B"],[17,"4"],[229,"14"],[280,"14"],[163,"14"],[269,"14"],[15,"4"],[157,"12"],[258,"11"],[183,"11"],[134,"11"],[74,"11"],[260,"11"],[298,"14"],[58,"14"],[14,"14"],[131,"14"],[119,"14"]],"e":[[0,1],[1,315],[2,3],[2,4],[3,133],[4,117],[5,6],[5,7],[6,12],[7,128],[8,9],[8,10],[8,11],[9,112],[10,11],[10,113],[11,16],[12,122],[13,14],[13,15],[14,139],[15,84],[16,17],[17,99],[18,19],[18,20],[19,42],[20,39],[21,22],[21,23],[22,48],[23,44],[24,25],[24,26],[25,43],[26,41],[27,28],[27,29],[28,48],[29,30],[30,31],[31,51],[32,33],[32,34],[32,35],[33,47],[34,57],[35,57],[36,37],[36,38],[37,50],[38,56],[39,40],[40,49],[41,46],[42,51],[43,44],[45,46],[45,47],[49,50],[52,53],[52,54],[53,116],[54,114],[55,56],[58,59],[59,60],[60,61],[62,63],[62,64],[63,119],[64,68],[65,66],[65,67],[66,133],[67,137],[68,69],[69,115],[70,71],[70,72],[71,121],[72,124],[73,74],[73,75],[74,76],[75,403],[76,77],[77,78],[78,79],[79,80],[80,81],[81,82],[82,83],[83,388],[84,141],[85,86],[85,87],[86,88],[87,160],[88,161],[89,90],[90,114],[91,92],[92,93],[93,104],[94,95],[94,96],[95,97],[96,100],[97,98],[98,102],[99,100],[99,112],[101,102],[101,103],[103,105],[104,105],[106,107],[106,108],[107,146],[108,159],[109,110],[109,111],[110,126],[111,120],[115,116],[117,118],[118,132],[119,394],[120,127],[121,128],[122,126],[123,124],[123,125],[125,130],[129,130],[129,131],[132,140],[134,135],[134,136],[135,142],[136,138],[138,143],[139,140],[141,142],[143,144],[145,146],[145,147],[147,148],[148,149],[149,162],[150,151],[150,152],[151,160],[152,165],[153,154],[153,155],[154,163],[155,378],[156,157],[156,158],[157,162],[158,166],[159,161],[163,164],[164,165],[167,168],[168,228],[169,170],[170,287],[171,172],[171,173],[172,179],[173,186],[174,175],[174,176],[175,189],[176,185],[177,178],[177,179],[178,180],[180,181],[181,214],[182,183],[182,184],[183,190],[184,211],[185,186],[187,188],[187,189],[188,190],[191,192],[191,193],[192,260],[193,255],[194,195],[194,196],[195,319],[196,298],[197,198],[197,199],[198,222],[199,223],[200,201],[201,285],[202,203],[202,204],[203,304],[204,303],[205,206],[205,207],[206,308],[207,209],[208,209],[208,210],[210,296],[211,212],[212,213],[214,215],[216,217],[216,218],[217,222],[218,224],[219,220],[219,221],[220,234],[221,233],[224,231],[225,226],[225,227],[226,228],[227,232],[229,230],[229,231],[230,234],[232,235],[233,235],[236,237],[236,238],[237,319],[238,321],[238,325],[239,240],[239,241],[240,262],[241,245],[242,243],[242,244],[243,251],[244,261],[245,246],[246,247],[248,249],[248,250],[249,260],[250,262],[251,256],[252,253],[252,254],[253,255],[254,256],[257,258],[257,259],[258,261],[259,387],[263,264],[263,265],[264,271],[265,266],[266,267],[267,282],[268,269],[268,270],[269,318],[270,329],[271,275],[272,273],[272,274],[273,307],[274,306],[275,290],[276,277],[276,278],[277,292],[278,289],[279,280],[279,281],[280,286],[281,282],[283,284],[283,285],[284,286],[287,291],[288,289],[288,290],[291,292],[293,294],[293,295],[294,302],[295,303],[296,297],[297,309],[298,318],[299,300],[300,301],[301,302],[304,305],[305,306],[307,308],[309,310],[310,311],[311,312],[312,313],[313,317],[314,315],[314,316],[316,317],[320,321],[320,322],[322,332],[323,324],[323,325],[324,337],[326,327],[326,328],[327,329],[328,333],[330,331],[330,332],[333,334],[335,336],[335,337],[335,338],[336,339],[338,339],[340,341],[340,342],[341,354],[342,366],[343,344],[343,345],[344,348],[345,355],[346,347],[346,348],[347,354],[349,350],[349,351],[350,367],[351,352],[352,353],[353,356],[355,360],[355,371],[356,362],[357,358],[357,359],[358,360],[359,374],[361,362],[361,363],[363,372],[364,365],[364,366],[365,369],[367,368],[368,370],[369,370],[371,375],[372,373],[375,376],[376,377],[378,393],[379,380],[379,381],[381,385],[382,383],[382,384],[383,386],[384,385],[384,386],[387,392],[388,389],[389,390],[390,391],[394,395],[395,396],[396,397],[397,398],[399,400],[399,401],[400,402],[402,403]],"c":{"10":"#C9910D","1":"#FFBE00","3B":"#6EC4E8","4":"#A0006E","6":"#6ECA97","8":"#D282BE","9":"#B6BD00","12":"#007852","7":"#F49FB3","5":"#FF7E2E","2":"#0055C8","14":"#62259D","7B":"#6ECA97","13":"#6EC4E8","3":"#6E6E00","11":"#704B1C"}};
 
@@ -319,7 +371,7 @@ const IDB = (() => {
   return { get: k => run('readonly', s => s.get(k)).catch(() => null), put: (k, v) => run('readwrite', s => s.put(v, k)).catch(() => null), del: k => run('readwrite', s => s.delete(k)).catch(() => null) };
 })();
 
-const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo', 'phrases'];
+const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo', 'phrases', 'snaps', 'pprompts', 'prices', 'pguess', 'fr', 'quiz', 'pastries', 'rates', 'steps'];
 const PUBLIC_URL = 'https://adambsilverman.github.io/AdamApps/paris/';
 let T = null;
 let conn = LS.get('conn');
@@ -417,7 +469,7 @@ async function connect(c, quiet) {
     const data = await r.json();
     if (data) { T = norm(data); for (const p of pending) setAt(p.path.split('/'), p.v); saveCache(); }
     else if (T) await fetch(url(''), { method: 'PUT', body: JSON.stringify(T) });
-    applyFoodV1(); refresh(); openStream(); flush();
+    applyFoodV1(); refresh(); openStream(); flush(); if (typeof photoFlush === 'function') photoFlush();
     if (!quiet) toast('Connected: everyone sees changes live');
   } catch (e) { setStatus('off'); if (!T) welcome('Couldn’t reach the trip. Check the internet connection.'); setTimeout(() => connect(c, true), 10000); }
 }
@@ -955,13 +1007,9 @@ const LINES = (() => { const L = []; for (let r = 0; r < 5; r++) L.push([0, 1, 2
 const marked = (rec, i) => i === 12 || !!(rec.marks && rec.marks['c' + i]);
 const bestLine = rec => Math.max(...LINES.map(l => l.filter(i => marked(rec, i)).length));
 const hasBingo = rec => LINES.some(l => l.every(i => marked(rec, i)));
-let playTab = LS.get('playTab', 'bingo');
+let playTab = LS.get('playTab', 'home');
 const seenBingos = new Set(LS.get('seenBingos', []));
 
-function renderPlay() {
-  $('#v-play').innerHTML = `<div class="pad"><div class="seg" role="tablist"><button data-playtab="bingo" aria-selected="${playTab === 'bingo'}">Paris Bingo</button><button data-playtab="hunt" aria-selected="${playTab === 'hunt'}">Treasure hunt</button></div><div id="playBody"></div></div>`;
-  if (playTab === 'bingo') { watchPos(false); renderBingo(); } else renderHuntInto();
-}
 function renderHuntInto() { const holder = document.createElement('div'); holder.id = 'v-hunt'; $('#playBody').appendChild(holder); renderHunt(); $('#v-hunt').firstElementChild.classList.remove('pad'); }
 
 function renderBingo() {
@@ -1014,6 +1062,313 @@ function newRound() {
   const n = (list('rounds').length || 0) + 1, id = rid('r');
   put('rounds', { id, n, t: Date.now(), by: who() }, `Round ${n} started: new cards for everyone`, { undo: false });
 }
+
+/* ================================================================
+   PLAY: game menu + Photo hunt, Guess the price, French challenge,
+   Monument trivia, Croissant critic, Steps race, Family Cup.
+   Per-player records use ids like <thing>_<player> so phones never
+   overwrite each other. Photos live outside the trip tree
+   (trees/<key>-ph/<id>) so the trip itself stays small and fast.
+   ================================================================ */
+const GAMES = [
+  ['bingo', 'Paris Bingo', 'star', 'Spot things, mark your card, first line wins'],
+  ['photo', 'Photo hunt', 'heart', 'Snap the prompts; see everyone’s photos'],
+  ['price', 'Guess the price', 'bag', 'Closest guess wins the round'],
+  ['french', 'French challenge', 'speech', 'Say today’s phrase to a real Parisian'],
+  ['trivia', 'Monument trivia', 'arc', 'Unlocks when you’re at the monument'],
+  ['critic', 'Croissant critic', 'croissant', 'Rate every treat; crown the best'],
+  ['steps', 'Steps race', 'map', 'Who walked Paris the most?'],
+  ['hunt', 'Treasure hunt', 'compass', 'Hide a cache, follow the arrow'],
+];
+const pkey = p => String(p).replace(/[^A-Za-z0-9]/g, '');
+function switcherHTML(label = 'Playing as') {
+  const me = who();
+  return `<div class="switcher"><span>${esc(label)}:</span>${T.meta.people.map(p => `<button data-iam="${esc(p)}" aria-selected="${p === me}">${esc(p)}</button>`).join('')}</div>`;
+}
+function needWho(body) {
+  if (who()) return false;
+  body.innerHTML = `<div class="card"><h3 class="hand big">Who’s playing on this phone?</h3><p class="sp">You can switch any time, so one phone can be shared.</p><div class="row" style="margin-top:8px">${T.meta.people.map(p => `<button class="btn" data-iam="${esc(p)}">${esc(p)}</button>`).join('')}</div></div>`;
+  return true;
+}
+
+/* ---------- play home ---------- */
+function renderPlay() {
+  const g = GAMES.some(x => x[0] === playTab) ? playTab : 'home';
+  if (g !== 'hunt') watchPos(false);
+  if (g === 'home') {
+    const cup = familyCup();
+    $('#v-play').innerHTML = `<div class="pad"><div class="pagehead">${icon('star', 'big')}<div><h2>Let’s play</h2><p class="muted">Every game works on a shared phone: tap your name to switch.</p></div></div>
+      ${switcherHTML()}
+      <div class="gamegrid">${GAMES.map(([k, n, ic, d]) => `<button class="gtile" data-game="${k}">${icon(ic)}<b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('')}</div>
+      <div class="card cup"><h3>${icon('star')} The Family Cup</h3><div class="cuprows">${cup.rows.map((r, i) => `<div class="cuprow${i === 0 && r.pts ? ' lead' : ''}"><b>${esc(r.p)}</b><span class="bar" style="--w:${cup.max ? Math.round(r.pts / cup.max * 100) : 0}%"></span><span class="pts">${r.pts}</span></div>`).join('')}</div>
+      <p class="muted" style="font-size:.8rem;margin:6px 0 0">Bingo win 3 · cache found 2 · price round won 2 · photo 1 · French phrase said 1 · trivia answer right 1 · top steps of the day 2</p></div></div>`;
+    return;
+  }
+  $('#v-play').innerHTML = `<div class="pad"><div class="gamebar"><button class="btn sm" data-game="home">‹ All games</button><h2>${esc(GAMES.find(x => x[0] === g)[1])}</h2></div><div id="playBody"></div></div>`;
+  ({ bingo: renderBingo, hunt: renderHuntInto, photo: renderPhoto, price: renderPrice, french: renderFrench, trivia: renderTrivia, critic: renderCritic, steps: renderSteps })[g]();
+}
+
+/* ---------- Family Cup ---------- */
+function familyCup() {
+  const pts = Object.fromEntries(T.meta.people.map(p => [p, 0])), add = (p, n) => { if (p in pts) pts[p] += n; };
+  for (const r of list('rounds')) { const w = list('bingo').filter(b => b.round === r.id && b.bingoAt).sort((a, b) => a.bingoAt - b.bingoAt)[0]; if (w) add(w.player, 3); }
+  for (const c of list('caches')) if (c.found) add(c.found.by, 2);
+  for (const s of list('snaps')) add(s.player, 1);
+  for (const r of list('prices')) if (r.revealed) for (const w of priceWinners(r)) add(w, 2);
+  for (const f of list('fr')) if (f.confirmedBy) add(f.player, 1);
+  for (const q of list('quiz')) { const m = TRIVIA[q.mon]; if (!m) continue; for (const k in q.answers || {}) if (m.qs[+k.slice(1)] && m.qs[+k.slice(1)][2] === q.answers[k]) add(q.player, 1); }
+  const byDay = {}; for (const s of list('steps')) if (s.n > 0) (byDay[s.date] = byDay[s.date] || []).push(s);
+  for (const d in byDay) { const top = Math.max(...byDay[d].map(s => s.n)); byDay[d].filter(s => s.n === top).forEach(s => add(s.player, 2)); }
+  const rows = Object.entries(pts).map(([p, n]) => ({ p, pts: n })).sort((a, b) => b.pts - a.pts);
+  return { rows, max: Math.max(0, ...rows.map(r => r.pts)) };
+}
+
+/* ---------- photos: resize + separate storage ---------- */
+function pickImage() {
+  return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/*'; i.onchange = () => res(i.files[0] || null); i.click(); });
+}
+async function resizeImage(f, max = 800, q = 0.68) {
+  const u = URL.createObjectURL(f); const img = new Image(); await new Promise((r, j) => { img.onload = r; img.onerror = j; img.src = u; });
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)); const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); return c.toDataURL('image/jpeg', q);
+}
+const phUrl = id => `${conn.db}/trees/${conn.key}-ph/${id}.json`;
+let phBusy = false;
+async function photoFlush() {
+  if (!conn || phBusy) return; phBusy = true;
+  try { const q = (await IDB.get('phq')) || []; while (q.length) { const id = q[0], d = await IDB.get('ph.' + id); if (d) { const r = await fetch(phUrl(id), { method: 'PUT', body: JSON.stringify(d) }); if (!r.ok) throw 0; } q.shift(); await IDB.put('phq', q); } } catch (e) { setTimeout(photoFlush, 15000); }
+  phBusy = false;
+}
+async function photoSave(id, data) { await IDB.put('ph.' + id, data); const q = (await IDB.get('phq')) || []; q.push(id); await IDB.put('phq', q); photoFlush(); }
+async function photoGet(id) {
+  let d = await IDB.get('ph.' + id); if (d || !conn) return d || null;
+  try { const r = await fetch(phUrl(id)); d = await r.json(); if (d) IDB.put('ph.' + id, d); return d; } catch (e) { return null; }
+}
+async function photoDel(id) { IDB.del('ph.' + id); if (conn) fetch(phUrl(id), { method: 'DELETE' }).catch(() => {}); }
+function hydratePhotos(root = document) { $$('img[data-ph]:not([src])', root).forEach(async im => { const d = await photoGet(im.dataset.ph); if (d) im.src = d; else im.alt = 'photo not synced yet'; }); }
+window.addEventListener('online', photoFlush);
+
+/* ---------- 1. Photo hunt ---------- */
+const PHOTO_PROMPTS = ['Family selfie with the Eiffel Tower', 'A pigeon at a famous spot', 'The fanciest dessert we ate', 'Someone in a beret (not us!)', 'A tiny Parisian car', 'A dog in a café or shop', 'The best shop window', 'A green Wallace fountain', 'Our reflection in the Louvre pyramid', 'A street musician', 'A bridge over the Seine', 'Something pink', 'A view from up high', 'A funny or strange sign', 'A living statue or mime', 'Our feet on a famous spot', 'The most Parisian balcony', 'A painting that looks like one of us', 'Copy a statue’s pose', 'The best baguette pose'];
+function photoPrompts() { return [...PHOTO_PROMPTS.map((t, i) => ({ id: 'pp' + i, t })), ...list('pprompts', (a, b) => (a.t0 || 0) - (b.t0 || 0)).map(p => ({ id: p.id, t: p.text, custom: true }))]; }
+function renderPhoto() {
+  const body = $('#playBody'); if (needWho(body)) return;
+  const me = who(), snaps = list('snaps');
+  const done = new Set(snaps.filter(s => s.player === me).map(s => s.prompt));
+  let h = switcherHTML() + `<p class="sp">Snap each prompt as you find it. ${done.size} of ${photoPrompts().length} done by ${esc(me)}.</p>`;
+  for (const p of photoPrompts()) {
+    const ss = snaps.filter(s => s.prompt === p.id).sort((a, b) => a.t - b.t);
+    h += `<div class="card prompt${done.has(p.id) ? ' got' : ''}"><div class="row" style="justify-content:space-between"><h3>${esc(p.t)}</h3><button class="btn sm ${done.has(p.id) ? '' : 'primary'}" data-snap="${p.id}">${done.has(p.id) ? 'Retake' : 'Snap it'}</button></div>
+      ${ss.length ? `<div class="thumbs">${ss.map(s => `<figure><img data-ph="${s.id}" data-zoomph alt=""><figcaption>${esc(s.player)}${s.player === me ? ` <button class="linkbtn" data-unsnap="${s.id}">remove</button>` : ''}</figcaption></figure>`).join('')}</div>` : ''}</div>`;
+  }
+  h += `<button class="btn" data-prompt-new>+ Add your own prompt</button>`;
+  body.innerHTML = h; hydratePhotos(body);
+}
+async function snapPrompt(promptId) {
+  const f = await pickImage(); if (!f) return;
+  let data; try { data = await resizeImage(f, 800, 0.66); } catch (e) { return toast('Couldn’t read that photo'); }
+  const me = who(), id = `sn_${promptId}_${pkey(me)}`;
+  const old = T.snaps[id]; if (old) await IDB.del('ph.' + id);
+  await photoSave(id, data);
+  put('snaps', { id, prompt: promptId, player: me, t: Date.now() }, `📸 ${me} snapped it!`, { undo: false });
+}
+
+/* ---------- 2. Guess the price ---------- */
+function priceWinners(r) {
+  const gs = list('pguess').filter(g => g.round === r.id && typeof g.g === 'number'); if (!gs.length || typeof r.price !== 'number') return [];
+  const best = Math.min(...gs.map(g => Math.abs(g.g - r.price))); return gs.filter(g => Math.abs(g.g - r.price) === best).map(g => g.player);
+}
+function renderPrice() {
+  const body = $('#playBody'); if (needWho(body)) return;
+  const me = who(), rounds = list('prices', (a, b) => b.t - a.t);
+  let h = switcherHTML() + `<p class="sp">Spot something with a price tag (a menu, a shop window). Everyone guesses secretly, then reveal: closest wins.</p><button class="btn red" data-price-new>+ New round</button>`;
+  for (const r of rounds) {
+    const gs = list('pguess').filter(g => g.round === r.id), mine = gs.find(g => g.player === me);
+    h += `<div class="card"><div class="row" style="justify-content:space-between"><h3>${esc(r.item)}</h3><span class="muted">${r.where ? esc(r.where) : ''}</span></div>`;
+    if (!r.revealed) {
+      h += `<div class="guessers">${T.meta.people.map(p => `<span class="${gs.some(g => g.player === p) ? 'in' : ''}">${esc(p)} ${gs.some(g => g.player === p) ? '✓' : '…'}</span>`).join('')}</div>
+        <div class="row" style="margin-top:8px"><span>${esc(me)}’s guess: €</span><input type="number" inputmode="decimal" step="0.01" min="0" class="guessin" id="g_${r.id}" value="${mine ? mine.g : ''}" placeholder="0.00"><button class="btn sm primary" data-guess="${r.id}">${mine ? 'Change' : 'Lock it in'}</button></div>
+        <div class="acts"><button class="btn sm red" data-reveal="${r.id}">Reveal the real price</button><button class="btn sm" data-price-del="${r.id}">Delete</button></div>`;
+    } else {
+      const win = priceWinners(r);
+      h += `<div class="reveal">Real price: <b>€${r.price.toFixed(2)}</b></div><div class="results">${gs.sort((a, b) => Math.abs(a.g - r.price) - Math.abs(b.g - r.price)).map(g => `<div class="${win.includes(g.player) ? 'won' : ''}"><b>${esc(g.player)}</b> €${g.g.toFixed(2)} <span class="muted">${g.g === r.price ? 'exact!' : (g.g > r.price ? '+' : '−') + '€' + Math.abs(g.g - r.price).toFixed(2)}</span>${win.includes(g.player) ? ' ★' : ''}</div>`).join('') || '<div class="muted">No guesses</div>'}</div>`;
+    }
+    h += `</div>`;
+  }
+  if (!rounds.length) h += `<p class="empty">No rounds yet. Try a macaron box, a museum fridge magnet, or a fancy hot chocolate.</p>`;
+  body.innerHTML = h;
+}
+
+/* ---------- 3. French challenge ---------- */
+const FR_POOL = () => Object.entries(PH).filter(([k]) => k !== 'help' && k !== 'taxi' && k !== 'hotel').flatMap(([, v]) => v[1]).filter(p => !/\{/.test(p[0]));
+function hashStr(s) { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+function frPhrase(date, p, alt = 0) { const pool = FR_POOL(); return pool[hashStr(date + '|' + p + '|' + alt) % pool.length]; }
+function renderFrench() {
+  const body = $('#playBody'); if (needWho(body)) return;
+  const date = parisToday();
+  let h = `<p class="sp">Each person gets one phrase a day to say to a <b>real Parisian</b> (a waiter, a shopkeeper…). Someone else in the family confirms they heard it.</p><div class="sec">${esc(dFrench(date))}</div>`;
+  for (const p of T.meta.people) {
+    const rec = T.fr[`fr_${date}_${pkey(p)}`] || {}; const [fr, en, pr] = frPhrase(date, p, rec.alt || 0);
+    h += `<div class="card frc${rec.confirmedBy ? ' ok' : ''}"><div class="row" style="justify-content:space-between"><h3>${esc(p)}</h3>${rec.confirmedBy ? `<span class="chip booked">Said it! ✓ ${esc(rec.confirmedBy)}</span>` : ''}</div>
+      <div class="fr-t" data-bigsay="${esc(fr)}">${esc(fr)}</div><div class="pron">${esc(pr)}</div><div class="en">${esc(en)}</div>
+      <div class="acts"><button class="btn sm primary say" data-say="${esc(fr)}">${icon('play')} Listen</button><button class="btn sm say" data-say="${esc(fr)}" data-slow>Slowly</button>
+      ${rec.confirmedBy ? `<button class="btn sm" data-fr-undo="${esc(p)}">Undo</button>` : `${T.meta.people.filter(x => x !== p).map(x => `<button class="btn sm" data-fr-ok="${esc(p)}" data-by="${esc(x)}">✓ ${esc(x)} heard it</button>`).join('')}${(rec.alt || 0) < 2 ? `<button class="btn sm" data-fr-swap="${esc(p)}">Different phrase</button>` : ''}`}</div></div>`;
+  }
+  const tot = Object.fromEntries(T.meta.people.map(p => [p, 0])); for (const f of list('fr')) if (f.confirmedBy && f.player in tot) tot[f.player]++;
+  h += `<div class="sec">Phrases said this trip</div><div class="score">${Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span class="sc"><b>${esc(p)}</b> ${n}</span>`).join('')}</div>`;
+  body.innerHTML = h;
+}
+function frSet(p, patch) { const date = parisToday(), id = `fr_${date}_${pkey(p)}`; put('fr', { ...(T.fr[id] || { id, player: p, date }), ...patch, id }, null, { undo: false, toast: false }); }
+
+/* ---------- 4. Monument trivia ---------- */
+const TRIVIA = {
+  eiffel: { n: 'Eiffel Tower', lat: 48.8584, lng: 2.2945, qs: [
+    ['The tower was built for which event?', ['The 1889 World’s Fair', 'The 1900 Olympics', 'Napoleon’s coronation', 'The end of World War I'], 0, 'It opened for the Exposition Universelle of 1889, 100 years after the French Revolution.'],
+    ['How long was it originally supposed to stand?', ['5 years', '20 years', '100 years', 'Forever'], 1, 'It was meant to come down after 20 years; it was saved partly because it was useful as a radio antenna.'],
+    ['What is its nickname?', ['La Grande Dame', 'La Dame de fer (the Iron Lady)', 'La Tour d’argent', 'La Baguette'], 1, '“La Dame de fer”: the Iron Lady.'],
+    ['After dark, how often does it sparkle?', ['Every 15 minutes', 'At the start of every hour, for 5 minutes', 'Only on Saturdays', 'Once, at midnight'], 1, 'It glitters for 5 minutes at the top of each hour in the evening.'],
+    ['About how tall is it, with its antennas?', ['130 m', '230 m', '330 m', '530 m'], 2, 'About 330 m: roughly an 81-storey building.'],
+  ] },
+  louvre: { n: 'The Louvre', lat: 48.8606, lng: 2.3376, qs: [
+    ['Before it was a museum, the Louvre was…', ['A train station', 'A royal fortress and palace', 'A prison', 'A university'], 1, 'It began as a fortress around 1190 and became a royal palace before the museum opened in 1793.'],
+    ['Who designed the glass pyramid?', ['Gustave Eiffel', 'I. M. Pei', 'Le Corbusier', 'Frank Gehry'], 1, 'Architect I. M. Pei; it opened in 1989.'],
+    ['Who painted the Mona Lisa?', ['Michelangelo', 'Raphael', 'Leonardo da Vinci', 'Monet'], 2, 'Leonardo da Vinci. In French she’s “La Joconde”.'],
+    ['The Winged Victory of Samothrace shows which goddess?', ['Athena', 'Nike', 'Venus', 'Hera'], 1, 'Nike, the Greek goddess of victory, landing on a ship’s prow.'],
+    ['What is the Venus de Milo famous for missing?', ['Her head', 'Her arms', 'Her feet', 'Her nose'], 1, 'Her arms were never found.'],
+  ] },
+  notredame: { n: 'Notre-Dame', lat: 48.8530, lng: 2.3499, qs: [
+    ['Construction of Notre-Dame began in…', ['1063', '1163', '1563', '1863'], 1, 'Work started in 1163 and took nearly 200 years.'],
+    ['What did the gargoyles originally do?', ['Scare away birds', 'Carry rainwater away from the walls', 'Hold up the roof', 'Ring the bells'], 1, 'Gargoyles are water spouts; the word is related to “gargle”.'],
+    ['In what year did the big fire happen?', ['2001', '2012', '2019', '2023'], 2, 'April 2019. The cathedral reopened in December 2024.'],
+    ['Which author wrote “The Hunchback of Notre-Dame”?', ['Victor Hugo', 'Alexandre Dumas', 'Jules Verne', 'Molière'], 0, 'Victor Hugo, 1831. The book helped save the cathedral from decay.'],
+    ['What is “Point Zéro” in front of the cathedral?', ['A café', 'The spot distances from Paris are measured from', 'Where the river is deepest', 'The first métro stop'], 1, 'A bronze star marks the point from which road distances to Paris are measured.'],
+  ] },
+  arc: { n: 'Arc de Triomphe', lat: 48.8738, lng: 2.2950, qs: [
+    ['Who ordered the Arc de Triomphe to be built?', ['Louis XIV', 'Napoleon', 'Charles de Gaulle', 'Marie Antoinette'], 1, 'Napoleon, in 1806, after his victory at Austerlitz.'],
+    ['What lies beneath the arch?', ['A métro station', 'The Tomb of the Unknown Soldier', 'Napoleon’s tomb', 'A secret library'], 1, 'The Unknown Soldier from World War I, with a flame relit every evening.'],
+    ['How many avenues meet at the Étoile around it?', ['4', '8', '12', '20'], 2, 'Twelve avenues: that’s why it’s called the “star” (étoile).'],
+    ['About how many steps to the rooftop?', ['84', '184', '284', '484'], 2, '284 steps; there’s a lift only for those who need it.'],
+  ] },
+  sacrecoeur: { n: 'Sacré-Cœur', lat: 48.8867, lng: 2.3431, qs: [
+    ['Sacré-Cœur stands on the highest natural point in Paris. What’s the hill called?', ['Montparnasse', 'Montmartre', 'Belleville', 'Ménilmontant'], 1, 'Montmartre: the “mount of the martyrs”.'],
+    ['Why does the basilica stay so white?', ['It’s repainted yearly', 'Its stone releases a white mineral when it rains', 'It’s made of marble', 'It’s covered in chalk'], 1, 'Its travertine stone releases calcite when wet, so rain keeps it white.'],
+    ['When was it finished?', ['1714', '1814', '1914', '1964'], 2, 'Completed in 1914, consecrated in 1919 after World War I.'],
+    ['Which square nearby is famous for painters?', ['Place du Tertre', 'Place Vendôme', 'Place de la Concorde', 'Place des Vosges'], 0, 'Place du Tertre, where artists paint and sell portraits.'],
+  ] },
+  orsay: { n: 'Musée d’Orsay', lat: 48.8600, lng: 2.3266, qs: [
+    ['What was the Musée d’Orsay before it was a museum?', ['A palace', 'A train station', 'A factory', 'A hospital'], 1, 'The Gare d’Orsay railway station, built for the 1900 World’s Fair.'],
+    ['What giant objects can you look through on the top floor?', ['Telescopes', 'Clock faces', 'Stained-glass roses', 'Portholes'], 1, 'The huge station clocks: great for photos.'],
+    ['Orsay is famous for which art movement?', ['Cubism', 'Impressionism', 'Pop art', 'Renaissance'], 1, 'Impressionism: Monet, Renoir, Degas, plus Van Gogh.'],
+    ['Which Van Gogh night painting hangs at Orsay?', ['The Starry Night', 'Starry Night Over the Rhône', 'Sunflowers', 'The Potato Eaters'], 1, '“Starry Night Over the Rhône” (the famous “Starry Night” is in New York).'],
+  ] },
+  chapelle: { n: 'Sainte-Chapelle', lat: 48.8554, lng: 2.3450, qs: [
+    ['Which king built Sainte-Chapelle?', ['Louis IX (Saint Louis)', 'Louis XIV', 'Henri IV', 'Charlemagne'], 0, 'Louis IX built it to hold relics, including the Crown of Thorns.'],
+    ['It was consecrated in…', ['848', '1248', '1648', '1848'], 1, '1248: built in only about 7 years.'],
+    ['What is it most famous for?', ['Its organ', 'Its stained-glass windows', 'Its bell tower', 'Its gardens'], 1, '15 huge windows with over 1,100 Bible scenes.'],
+  ] },
+};
+const TRIVIA_R = 700;
+let triviaOpen = null;
+function renderTrivia() {
+  const body = $('#playBody'); if (needWho(body)) return;
+  const me = who();
+  if (triviaOpen && TRIVIA[triviaOpen]) return renderTriviaQuiz(body, triviaOpen);
+  let h = switcherHTML() + `<p class="sp">Each quiz unlocks when you’re within ${TRIVIA_R} m of the monument: perfect for waiting in line.</p><div class="row"><button class="btn sm" data-near-trivia>${state.pos ? 'Update my location' : 'Check my location'}</button></div>`;
+  for (const [k, m] of Object.entries(TRIVIA)) {
+    const d = state.pos ? distM(state.pos, m) : null, open = d != null && d <= TRIVIA_R, rec = T.quiz[`qz_${k}_${pkey(me)}`];
+    const right = rec ? Object.entries(rec.answers || {}).filter(([q, a]) => m.qs[+q.slice(1)] && m.qs[+q.slice(1)][2] === a).length : 0, ans = rec ? Object.keys(rec.answers || {}).length : 0;
+    h += `<div class="card trv${open ? ' open' : ''}"><div class="row" style="justify-content:space-between"><h3>${open ? '' : '🔒 '}${esc(m.n)}</h3><span class="muted">${ans ? `${right}/${m.qs.length} right` : `${m.qs.length} questions`}</span></div>
+      <div class="sp">${d == null ? 'Location unknown' : open ? 'Unlocked: you’re here!' : `${fmtDist(d)} away`}</div>
+      <div class="acts">${open ? `<button class="btn sm primary" data-trivia="${k}">Play</button>` : `<button class="btn sm" data-trivia="${k}" data-force>Play anyway</button>`}</div></div>`;
+  }
+  body.innerHTML = h;
+}
+function renderTriviaQuiz(body, k) {
+  const m = TRIVIA[k], me = who(), id = `qz_${k}_${pkey(me)}`, rec = T.quiz[id] || { answers: {} };
+  let h = `<div class="row" style="justify-content:space-between"><button class="btn sm" data-trivia-back>‹ Monuments</button><b class="hand big">${esc(m.n)}</b></div>` + switcherHTML();
+  let right = 0;
+  m.qs.forEach(([q, opts, ok, fact], i) => {
+    const a = (rec.answers || {})['q' + i]; if (a === ok) right++;
+    h += `<div class="card quiz"><div class="qn">Q${i + 1}</div><h3>${esc(q)}</h3><div class="opts">${opts.map((o, j) => `<button class="opt${a == null ? '' : j === ok ? ' right' : j === a ? ' wrong' : ''}" data-ans="${k}" data-q="${i}" data-a="${j}" ${a != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>${a != null ? `<p class="fact">${a === ok ? '✓ ' : '✗ '}${esc(fact)}</p>` : ''}</div>`;
+  });
+  h += `<div class="card"><b>${esc(me)}: ${right} / ${m.qs.length}</b>${T.meta.people.filter(p => p !== me).map(p => { const r = T.quiz[`qz_${k}_${pkey(p)}`]; if (!r) return ''; const n = Object.entries(r.answers || {}).filter(([q, a]) => m.qs[+q.slice(1)] && m.qs[+q.slice(1)][2] === a).length; return ` · ${esc(p)}: ${n}`; }).join('')}</div>`;
+  body.innerHTML = h;
+}
+
+/* ---------- 5. Croissant critic ---------- */
+const KINDS = ['Croissant', 'Pain au chocolat', 'Hot chocolate', 'Macaron', 'Ice cream', 'Crêpe', 'Baguette', 'Pastry', 'Other'];
+const CRIT = ['Looks', 'Taste', 'Wow'];
+function critScore(itemId) { const rs = list('rates').filter(r => r.item === itemId); if (!rs.length) return null; const v = rs.flatMap(r => CRIT.map((_, i) => r['c' + i]).filter(Boolean)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; }
+function renderCritic() {
+  const body = $('#playBody'); if (needWho(body)) return;
+  const me = who(), items = list('pastries', (a, b) => (critScore(b.id) ?? -1) - (critScore(a.id) ?? -1) || b.t - a.t);
+  let h = switcherHTML() + `<p class="sp">Add each treat you try, then everyone rates it (tap the stars). The best one of the trip gets the crown.</p><button class="btn red" data-pastry-new>+ Add a treat</button>`;
+  const musts = list('stops').filter(s => s.must && !items.some(p => p.stop === s.id));
+  if (musts.length) h += `<div class="filters">${musts.map(s => `<button data-pastry-from="${s.id}">+ ${esc(s.place || s.title)}</button>`).join('')}</div>`;
+  const crowns = {}; for (const p of items) { const sc = critScore(p.id); if (sc != null && (!crowns[p.kind] || sc > crowns[p.kind][1])) crowns[p.kind] = [p.id, sc]; }
+  const best = items.find(p => critScore(p.id) != null);
+  if (best) h += `<div class="card crown"><div class="hand big">👑 Best of the trip so far</div><b>${esc(best.name)}</b> <span class="muted">${esc(best.place || '')}</span> · ${critScore(best.id).toFixed(1)} ★</div>`;
+  for (const p of items) {
+    const mine = T.rates[`rt_${p.id}_${pkey(me)}`] || {}, sc = critScore(p.id), n = list('rates').filter(r => r.item === p.id).length;
+    h += `<div class="card pastry"><div class="row" style="justify-content:space-between"><h3>${crowns[p.kind] && crowns[p.kind][0] === p.id && sc != null ? '👑 ' : ''}${esc(p.name)}</h3><span class="score-big">${sc != null ? sc.toFixed(1) + ' ★' : '—'}</span></div>
+      <div class="sp">${esc(p.kind)}${p.place ? ' · ' + esc(p.place) : ''}${n ? ` · rated by ${n}` : ''}</div>
+      <div class="rate">${CRIT.map((c, i) => `<div><span>${c}</span>${[1, 2, 3, 4, 5].map(v => `<button class="star${(mine['c' + i] || 0) >= v ? ' on' : ''}" data-rate="${p.id}" data-c="${i}" data-v="${v}" aria-label="${c} ${v}">★</button>`).join('')}</div>`).join('')}</div>
+      <div class="acts"><button class="btn sm" data-pastry-edit="${p.id}">Edit</button></div></div>`;
+  }
+  if (!items.length) h += `<p class="empty">Nothing rated yet. First croissant, go!</p>`;
+  body.innerHTML = h;
+}
+function editPastry(p) {
+  const isNew = !p.id;
+  formDialog(isNew ? 'Add a treat' : 'Edit treat', [{ k: 'name', label: 'What', full: true, af: isNew, ph: 'e.g. Ispahan croissant' }, { k: 'kind', label: 'Kind', type: 'select', options: KINDS.map(k => [k, k]) }, { k: 'place', label: 'Where' }],
+    { kind: 'Croissant', ...p }, { onSave: o => { if (!o.name) return false; o.id = o.id || rid('pa'); o.t = o.t || Date.now(); o.by = o.by || who(); put('pastries', o, isNew ? 'Added: now rate it!' : 'Saved', { undo: false }); }, onDelete: isNew ? null : () => { closeDlg(); del('pastries', p.id, 'Removed'); } });
+}
+
+/* ---------- 6. Steps race ---------- */
+let stepsDay = null;
+function renderSteps() {
+  const body = $('#playBody'); const ds = daysList(); const today = parisToday();
+  if (!stepsDay) stepsDay = (ds.find(d => d.date === today) || ds[0] || { date: today }).date;
+  const rec = p => T.steps[`st_${stepsDay}_${pkey(p)}`];
+  const vals = T.meta.people.map(p => [p, (rec(p) || {}).n || 0]), max = Math.max(1, ...vals.map(v => v[1]));
+  const tot = Object.fromEntries(T.meta.people.map(p => [p, 0])); for (const s of list('steps')) if (s.player in tot) tot[s.player] += s.n || 0;
+  let h = `<p class="sp">Type in everyone’s steps each evening: iPhone Health/Fitness app, or the <b>Activity</b> app on an Apple Watch (scroll down to Total Steps), which is how Zoey can play. The day’s top walker gets 2 Family Cup points.</p>
+    <div class="days">${ds.map(d => `<button data-stepday="${d.date}" aria-selected="${d.date === stepsDay}"><b>${dShort(d.date)}</b></button>`).join('')}</div>`;
+  h += `<div class="card">${vals.map(([p, n]) => `<div class="steprow"><b>${esc(p)}</b><input type="number" inputmode="numeric" min="0" step="1" value="${n || ''}" placeholder="steps" data-steps="${esc(p)}"><span class="bar" style="--w:${Math.round(n / max * 100)}%"></span>${n && n === max ? '<span class="crownmini">👑</span>' : ''}</div>`).join('')}</div>`;
+  const km = n => (n * 0.00075).toFixed(1);
+  h += `<div class="sec">Whole trip</div><div class="score">${Object.entries(tot).sort((a, b) => b[1] - a[1]).map(([p, n]) => `<span class="sc"><b>${esc(p)}</b> ${n.toLocaleString()} <small class="muted">≈${km(n)} km</small></span>`).join('')}</div>`;
+  body.innerHTML = h;
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click', async e => {
+  let b; const q = s => e.target.closest(s);
+  if ((b = q('[data-game]'))) { playTab = b.dataset.game; LS.set('playTab', playTab); triviaOpen = null; renderPlay(); window.scrollTo(0, 0); return; }
+  if ((b = q('[data-snap]'))) return snapPrompt(b.dataset.snap);
+  if ((b = q('[data-unsnap]'))) { if (!confirm('Remove this photo?')) return; const id = b.dataset.unsnap; photoDel(id); return del('snaps', id, 'Photo removed'); }
+  if ((b = q('[data-zoomph]'))) { if (!b.src) return; const lb = $('#lightbox'); lb.innerHTML = `<img src="${b.src}" alt="">`; lb.showModal(); return; }
+  if (q('[data-prompt-new]')) return formDialog('Add a photo prompt', [{ k: 'text', label: 'Prompt', full: true, af: true, ph: 'e.g. A cat on a windowsill' }], {}, { onSave: o => { if (!o.text) return false; const id = rid('pr'); put('pprompts', { id, text: o.text, t0: Date.now(), by: who() }, 'Prompt added', { undo: false }); } });
+  if (q('[data-price-new]')) return formDialog('New price round', [{ k: 'item', label: 'What are we pricing?', full: true, af: true, ph: 'e.g. Box of 12 macarons' }, { k: 'where', label: 'Where', full: true }], {}, { onSave: o => { if (!o.item) return false; put('prices', { id: rid('pz'), item: o.item, where: o.where, by: who(), t: Date.now(), revealed: false }, 'Round started: everyone guess!', { undo: false }); } });
+  if ((b = q('[data-guess]'))) { const v = parseFloat(($('#g_' + b.dataset.guess) || {}).value); if (!(v >= 0)) return toast('Type a price in euros'); const me = who(); put('pguess', { id: `pg_${b.dataset.guess}_${pkey(me)}`, round: b.dataset.guess, player: me, g: Math.round(v * 100) / 100 }, `${me}’s guess is locked in`, { undo: false }); return; }
+  if ((b = q('[data-reveal]'))) { const r = T.prices[b.dataset.reveal]; const v = parseFloat(prompt(`Real price of “${r.item}” in €?`)); if (!(v >= 0)) return; put('prices', { ...r, price: Math.round(v * 100) / 100, revealed: true }, null, { undo: false, toast: false }); const w = priceWinners({ ...r, price: v, revealed: true }); toast(w.length ? `${w.join(' & ')} wins!` : 'Revealed'); return; }
+  if ((b = q('[data-price-del]'))) { if (confirm('Delete this round?')) { list('pguess').filter(g => g.round === b.dataset.priceDel).forEach(g => del('pguess', g.id)); del('prices', b.dataset.priceDel, 'Round deleted'); } return; }
+  if ((b = q('[data-fr-ok]'))) { frSet(b.dataset.frOk, { confirmedBy: b.dataset.by, t: Date.now() }); toast(`Bravo ${b.dataset.frOk}!`); return; }
+  if ((b = q('[data-fr-undo]'))) return frSet(b.dataset.frUndo, { confirmedBy: null });
+  if ((b = q('[data-fr-swap]'))) { const p = b.dataset.frSwap, r = T.fr[`fr_${parisToday()}_${pkey(p)}`] || {}; return frSet(p, { alt: (r.alt || 0) + 1 }); }
+  if (q('[data-near-trivia]')) { try { await getPos(true); } catch (err) { toast(err.message); } return renderPlay(); }
+  if ((b = q('[data-trivia]'))) { triviaOpen = b.dataset.trivia; return renderPlay(); }
+  if (q('[data-trivia-back]')) { triviaOpen = null; return renderPlay(); }
+  if ((b = q('[data-ans]'))) { const k = b.dataset.ans, me = who(), id = `qz_${k}_${pkey(me)}`, rec = T.quiz[id] || { id, mon: k, player: me, answers: {} }; if ((rec.answers || {})['q' + b.dataset.q] != null) return; put('quiz', { ...rec, answers: { ...(rec.answers || {}), ['q' + b.dataset.q]: +b.dataset.a } }, null, { undo: false, toast: false }); return; }
+  if (q('[data-pastry-new]')) return editPastry({});
+  if ((b = q('[data-pastry-from]'))) { const s = T.stops[b.dataset.pastryFrom]; const kind = /chocolat chaud|hot choc/i.test(s.must) ? 'Hot chocolate' : /macaron/i.test(s.must) ? 'Macaron' : /ice|glace|scoop/i.test(s.must) ? 'Ice cream' : /croissant/i.test(s.must) ? 'Croissant' : /pain au chocolat|escargot/i.test(s.must) ? 'Pastry' : 'Other'; put('pastries', { id: rid('pa'), name: s.must.split(/[+(:]/)[0].trim().slice(0, 60), kind, place: s.place || s.title, stop: s.id, t: Date.now(), by: who() }, 'Added: now rate it!', { undo: false }); return; }
+  if ((b = q('[data-pastry-edit]'))) return editPastry(T.pastries[b.dataset.pastryEdit]);
+  if ((b = q('[data-rate]'))) { const me = who(), id = `rt_${b.dataset.rate}_${pkey(me)}`, r = T.rates[id] || { id, item: b.dataset.rate, player: me }; put('rates', { ...r, ['c' + b.dataset.c]: +b.dataset.v }, null, { undo: false, toast: false }); return; }
+  if ((b = q('[data-stepday]'))) { stepsDay = b.dataset.stepday; return renderPlay(); }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('[data-steps]')) { const p = t.dataset.steps, n = Math.max(0, Math.round(+t.value || 0)), id = `st_${stepsDay}_${pkey(p)}`; put('steps', { id, date: stepsDay, player: p, n }, `${p}: ${n.toLocaleString()} steps`, { undo: false }); }
+});
 
 /* ================================================================
    Dialogs, forms, events, sharing, start-up
@@ -1263,6 +1618,16 @@ $('#fileIn').addEventListener('change', async e => {
 // Keep #join=… in the address: iPhone Home Screen apps don't share Safari's storage,
 // so the saved icon must carry the trip key itself.
 function keepJoinHash() { if (!conn || location.protocol === 'file:') return; const h = '#join=' + shareLink().split('#join=')[1]; if (location.hash !== h) history.replaceState(null, '', location.pathname + location.search + h); }
+
+// New-version check: Home Screen apps can stay open for days
+let updShown = false;
+async function checkUpdate() {
+  if (updShown || location.protocol === 'file:' || !navigator.onLine) return;
+  try { const t = await (await fetch(location.pathname + '?v=' + Date.now(), { cache: 'no-store' })).text(); const m = t.match(/const BUILD = '([^']+)'/);
+    if (m && m[1] !== BUILD) { updShown = true; const d = document.createElement('button'); d.className = 'updbar'; d.textContent = 'New version of the app: tap to update'; d.onclick = () => location.reload(); document.body.appendChild(d); } } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkUpdate(); });
+setInterval(checkUpdate, 30 * 60000);
 
 /* ---------- view switching ---------- */
 const VIEWS = ['plan', 'map', 'log', 'buy', 'play', 'more'];
