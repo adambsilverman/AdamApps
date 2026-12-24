@@ -240,6 +240,19 @@ details summary{cursor:pointer}
 .filters button[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
 .filters small{opacity:.75}
 .addedby{font-size:.85rem;color:var(--muted)}.addedby b{font-family:var(--hand);font-size:1.15rem;color:var(--ink);font-weight:700}
+
+/* phrasebook */
+.phrase{border-bottom:1.5px dashed rgba(31,58,95,.3);padding:10px 0}
+.phrase .fr-t{font-family:var(--hand);font-size:1.75rem;line-height:1.05;font-weight:700;cursor:zoom-in}
+.phrase .pron{font-size:.9rem;color:var(--red);letter-spacing:.02em}
+.phrase .en{font-size:.95rem;color:var(--ink2);margin:2px 0 6px}
+.say .ic{width:15px;height:15px;fill:currentColor;stroke:none}
+.say.on{background:var(--red);border-color:var(--red);color:#fff}
+.ph-tabs{margin-top:0}
+.bigsay{background:var(--paper);color:var(--ink);padding:30px 24px;border-radius:var(--wob);max-width:92vw;text-align:center}
+.bigsay div{font-family:var(--hand);font-size:clamp(2.4rem,10vw,4.5rem);line-height:1.05;font-weight:700;margin-bottom:18px}
+.bigsay .ic{fill:currentColor;stroke:none}
+.bigsay p{color:var(--muted);font-size:.85rem}
 </style>
 <script src="qrcode.js"></script>
 <script src="../private/paris-trip.js" onerror="void 0"></script>
@@ -300,7 +313,7 @@ const IDB = (() => {
   return { get: k => run('readonly', s => s.get(k)).catch(() => null), put: (k, v) => run('readwrite', s => s.put(v, k)).catch(() => null), del: k => run('readwrite', s => s.delete(k)).catch(() => null) };
 })();
 
-const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo'];
+const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo', 'phrases'];
 const PUBLIC_URL = 'https://adambsilverman.github.io/AdamApps/paris/';
 let T = null;
 let conn = LS.get('conn');
@@ -487,6 +500,8 @@ const D = {
   book: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/>',
   star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  play: '<path d="M7 4.5v15l12-7.5z"/>',
+  speech: '<path d="M4 5h16v10H10l-4 4v-4H4z"/>',
 };
 const icon = (n, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${D[n] || ''}</svg>`;
 const CAT = { sight: ['Sight', 'arc', 'var(--sight)'], meal: ['Meal', 'fork', 'var(--meal)'], snack: ['Snack', 'croissant', 'var(--snack)'], travel: ['Travel', 'plane', 'var(--travel)'], hotel: ['Hotel', 'bed', 'var(--hotel)'], other: ['Other', 'star', 'var(--travel)'] };
@@ -527,7 +542,7 @@ function renderPlan() {
       <div class="acts">${s.address || hasLoc(s) ? `<a class="btn sm primary" href="${esc(dirUrl(destOf(s)))}" target="_blank" rel="noopener">Directions</a>${origin ? `<a class="btn sm" href="${esc(dirUrl(destOf(s), origin))}" target="_blank" rel="noopener">From previous stop</a>` : ''}<a class="btn sm" href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Map</a>`
         : s.search ? `<a class="btn sm primary" href="${esc(searchUrl(s.search))}" target="_blank" rel="noopener">Find nearby</a>` : ''}
         ${linkBtn(s.link, s.linkLabel || 'Website')}
-        <button class="btn sm" data-done="${s.id}">${s.done ? 'Not done' : 'Done ✓'}</button><button class="btn sm" data-edit-stop="${s.id}">Edit</button></div>` : ''}
+        <button class="btn sm" data-phrases="${s.id}">Say it in French</button><button class="btn sm" data-done="${s.id}">${s.done ? 'Not done' : 'Done ✓'}</button><button class="btn sm" data-edit-stop="${s.id}">Edit</button></div>` : ''}
       </div></div>`;
     if (s.address || hasLoc(s)) prev = s;
   }
@@ -691,6 +706,7 @@ function renderMore() {
       ${t.due ? `<div class="due">${esc(t.due)}</div>` : ''}<div class="tt">${esc(t.title)}</div>${t.notes ? `<div class="sp">${esc(t.notes)}</div>` : ''}
       <div class="acts">${linkBtn(t.link, t.link && t.link.startsWith('tel:') ? 'Call' : 'Open')}<button class="btn sm" data-edit-todo="${t.id}">Edit</button></div></div></div>`;
   h += `<button class="btn" data-todo-new>+ Add a to-do</button>`;
+  h += `<div class="card"><div class="row" style="justify-content:space-between"><h3>${icon('speech')} Say it in French</h3><button class="btn sm primary" data-phrases>Open the phrasebook</button></div><p class="sp">Café, restaurant, bakery, métro, taxi, museums, shopping & help, with a French voice to listen to (normal or slow).</p></div>`;
   h += `<div class="pagehead" style="margin-top:26px">${icon('fork', 'big')}<div><h2>Food & backups</h2><p class="muted">Hours and reservation rules, checked Dec 2026.</p></div></div>`;
   for (const p of list('places')) h += `<div class="card"><h3>${esc(p.name)} <span class="muted" style="font-size:.85rem;font-family:inherit">· ${esc(p.kind || '')}</span></h3>
       <div class="sp">${esc(p.address || '')}</div>${p.hours ? `<div class="sp"><b>Hours:</b> ${esc(p.hours)}</div>` : ''}${p.res ? `<div class="sp"><b>Booking:</b> ${esc(p.res)}</div>` : ''}${p.notes ? `<div class="more">${esc(p.notes)}</div>` : ''}
@@ -1081,10 +1097,10 @@ function editCache(c) {
 }
 function editMeta() {
   const m = T.meta, h = m.hotel || {};
-  formDialog('Trip & hotel', [{ k: 'title', label: 'Trip name' }, { k: 'subtitle', label: 'Subtitle' }, { k: 'hname', label: 'Hotel' }, { k: 'haddr', label: 'Hotel address' }, { k: 'hphone', label: 'Hotel phone' }, { k: 'people', label: 'Family (comma separated)', full: true }],
-    { title: m.title, subtitle: m.subtitle, hname: h.name, haddr: h.address, hphone: h.phone, people: m.people.join(', ') }, {
+  formDialog('Trip & hotel', [{ k: 'title', label: 'Trip name' }, { k: 'subtitle', label: 'Subtitle' }, { k: 'hname', label: 'Hotel' }, { k: 'haddr', label: 'Hotel address' }, { k: 'hphone', label: 'Hotel phone' }, { k: 'people', label: 'Family (comma separated)', full: true }, { k: 'lastName', label: 'Reservation name', hint: 'Used in the French phrase “a reservation under …”' }],
+    { title: m.title, subtitle: m.subtitle, hname: h.name, haddr: h.address, hphone: h.phone, people: m.people.join(', '), lastName: m.lastName || '' }, {
       onSave: o => {
-        const meta = { ...m, title: o.title, subtitle: o.subtitle, hotel: { ...h, name: o.hname, address: o.haddr, phone: o.hphone }, people: o.people.split(',').map(s => s.trim()).filter(Boolean) };
+        const meta = { ...m, title: o.title, subtitle: o.subtitle, hotel: { ...h, name: o.hname, address: o.haddr, phone: o.hphone }, people: o.people.split(',').map(s => s.trim()).filter(Boolean), lastName: o.lastName };
         T.meta = meta; if (conn) { pending.push({ path: 'meta', v: meta }); savePending(); flush(); } saveCache(); refresh(); toast('Saved');
       }
     });
@@ -1237,6 +1253,202 @@ function welcome(msg) {
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   window.addEventListener('online', flush);
 })();
+
+/* ================================================================
+   SAY IT IN FRENCH: phrasebook with voice playback (Web Speech API)
+   [french, english, pronunciation]
+   ================================================================ */
+const PH = {
+  basics: ['Basics', [
+    ['Bonjour !', 'Hello / good morning (say it first, always)', 'bohn-ZHOOR'],
+    ['Bonsoir !', 'Good evening (after about 6 pm)', 'bohn-SWAHR'],
+    ['S’il vous plaît.', 'Please', 'seel voo PLEH'],
+    ['Merci beaucoup !', 'Thank you very much', 'mair-SEE boh-KOO'],
+    ['Excusez-moi.', 'Excuse me (to get attention)', 'ex-kew-zay MWAH'],
+    ['Pardon !', 'Sorry! / Pardon me (bumping past)', 'par-DOHN'],
+    ['Parlez-vous anglais ?', 'Do you speak English?', 'par-lay voo ahn-GLEH'],
+    ['Je ne comprends pas.', 'I don’t understand.', 'zhuh nuh kohm-PRAHN pah'],
+    ['Pouvez-vous répéter plus lentement, s’il vous plaît ?', 'Could you repeat more slowly, please?', 'poo-vay voo ray-pay-TAY plew lahnt-MAHN, seel voo PLEH'],
+    ['Au revoir, bonne journée !', 'Goodbye, have a nice day!', 'oh ruh-VWAHR, bun zhoor-NAY'],
+    ['Bonne soirée !', 'Have a nice evening!', 'bun swah-RAY'],
+  ]],
+  cafe: ['Café', [
+    ['Une table pour quatre, s’il vous plaît.', 'A table for four, please.', 'ewn TAH-bluh poor KAT-ruh, seel voo PLEH'],
+    ['Un café, s’il vous plaît.', 'An espresso, please.', 'uhn kah-FAY, seel voo PLEH'],
+    ['Un café crème, s’il vous plaît.', 'A coffee with milk, please.', 'uhn kah-FAY KREM'],
+    ['Deux chocolats chauds, s’il vous plaît.', 'Two hot chocolates, please.', 'duh shoh-koh-LAH SHOH'],
+    ['Une carafe d’eau, s’il vous plaît.', 'A jug of tap water (free), please.', 'ewn kah-RAHF DOH'],
+    ['Un croque-madame, s’il vous plaît.', 'A croque-madame (ham & cheese toastie with egg), please.', 'uhn krok mah-DAHM'],
+    ['L’addition, s’il vous plaît.', 'The check, please.', 'lah-dee-SYOHN, seel voo PLEH'],
+    ['Je peux payer par carte ?', 'Can I pay by card?', 'zhuh puh pay-YAY par KART'],
+  ]],
+  restaurant: ['Restaurant', [
+    ['Bonsoir, nous avons une réservation{name}.', 'Good evening, we have a reservation{nameEn}.', 'bohn-SWAHR, nooz ah-VOHN ewn ray-zair-vah-SYOHN'],
+    ['Nous sommes quatre.', 'There are four of us.', 'noo sum KAT-ruh'],
+    ['Qu’est-ce que vous nous conseillez ?', 'What do you recommend?', 'kess kuh voo noo kohn-say-YAY'],
+    ['Je voudrais ceci, s’il vous plaît.', 'I would like this, please (point at the menu).', 'zhuh voo-DREH suh-SEE'],
+    ['Saignant, s’il vous plaît.', 'Rare, please', 'sen-YAHN'],
+    ['À point, s’il vous plaît.', 'Medium, please', 'ah PWAN'],
+    ['Bien cuit, s’il vous plaît.', 'Well done, please', 'byan KWEE'],
+    ['Est-ce qu’il y a des noix ou des cacahuètes dedans ?', 'Are there nuts or peanuts in it?', 'ess keel yah day NWAH oo day kah-kah-WET duh-DAHN'],
+    ['C’était délicieux, merci !', 'That was delicious, thank you!', 'say-TEH day-lee-SYUH, mair-SEE'],
+    ['L’addition, s’il vous plaît.', 'The check, please.', 'lah-dee-SYOHN, seel voo PLEH'],
+  ]],
+  bakery: ['Bakery & crêpes', [
+    ['Je voudrais une baguette, s’il vous plaît.', 'I’d like a baguette, please.', 'zhuh voo-DREH ewn bah-GET'],
+    ['Quatre croissants, s’il vous plaît.', 'Four croissants, please.', 'KAT-ruh krwah-SAHN'],
+    ['Deux pains au chocolat, s’il vous plaît.', 'Two chocolate croissants, please.', 'duh pan oh shoh-koh-LAH'],
+    ['Une crêpe au Nutella, s’il vous plaît.', 'A Nutella crêpe, please.', 'ewn KREP oh new-teh-LAH'],
+    ['Une crêpe beurre-sucre, s’il vous plaît.', 'A butter-and-sugar crêpe, please.', 'ewn KREP bur SEW-kruh'],
+    ['C’est combien ?', 'How much is it?', 'say kohm-BYAN'],
+    ['C’est tout, merci.', 'That’s all, thanks.', 'say TOO, mair-SEE'],
+  ]],
+  museum: ['Museums & sights', [
+    ['Nous avons des billets en ligne.', 'We have tickets online.', 'nooz ah-VOHN day bee-YAY ahn LEEN'],
+    ['Deux adultes et deux enfants, s’il vous plaît.', 'Two adults and two children, please.', 'duhz ah-DEWLT ay duhz ahn-FAHN'],
+    ['Les enfants ont moins de dix-huit ans.', 'The kids are under eighteen.', 'layz ahn-FAHN ohn mwan duh deez-WEET AHN'],
+    ['Où sont les toilettes ?', 'Where are the restrooms?', 'oo sohn lay twah-LET'],
+    ['Où est le vestiaire ?', 'Where is the coat check?', 'oo eh luh ves-TYAIR'],
+    ['Où est la sortie ?', 'Where is the exit?', 'oo eh lah sor-TEE'],
+    ['C’est magnifique !', 'It’s magnificent!', 'say mahn-yee-FEEK'],
+  ]],
+  metro: ['Métro', [
+    ['Où est la station de métro ?', 'Where is the métro station?', 'oo eh lah stah-SYOHN duh may-TROH'],
+    ['C’est quelle direction pour Charles de Gaulle–Étoile ?', 'Which direction for Charles de Gaulle–Étoile?', 'say kel dee-rek-SYOHN poor sharl duh gohl ay-TWAHL'],
+    ['Ce train va à George V ?', 'Does this train go to George V?', 'suh TRAN vah ah zhorzh SANK'],
+    ['Pardon, je descends !', 'Excuse me, I’m getting off!', 'par-DOHN, zhuh day-SAHN'],
+    ['Quatre tickets, s’il vous plaît.', 'Four tickets, please.', 'KAT-ruh tee-KAY'],
+  ]],
+  taxi: ['Taxi', [
+    ['Bonjour ! À l’hôtel {hotel}, {address}, s’il vous plaît.', 'Hello! To the {hotel}, {address}, please.', 'ah loh-TEL … seel voo PLEH'],
+    ['À l’aéroport Charles de Gaulle, s’il vous plaît.', 'To Charles de Gaulle airport, please.', 'ah lah-ay-roh-POR sharl duh GOHL'],
+    ['Combien de temps ça prend ?', 'How long does it take?', 'kohm-BYAN duh TAHN sah PRAHN'],
+    ['Je peux payer par carte ?', 'Can I pay by card?', 'zhuh puh pay-YAY par KART'],
+    ['Arrêtez-vous ici, s’il vous plaît.', 'Stop here, please.', 'ah-reh-tay VOO ee-SEE'],
+  ]],
+  hotel: ['Hotel', [
+    ['Bonjour, nous avons une réservation{name}.', 'Hello, we have a reservation{nameEn}.', 'bohn-ZHOOR, nooz ah-VOHN ewn ray-zair-vah-SYOHN'],
+    ['Pouvons-nous laisser nos bagages ?', 'Can we leave our bags?', 'poo-vohn noo leh-SAY noh bah-GAZH'],
+    ['Est-ce que la chambre est prête ?', 'Is the room ready?', 'ess kuh lah SHAHM-bruh eh PRET'],
+    ['Pouvez-vous nous appeler un taxi ?', 'Could you call us a taxi?', 'poo-vay voo nooz ah-PLAY uhn tahk-SEE'],
+    ['Le petit-déjeuner est à quelle heure ?', 'What time is breakfast?', 'luh puh-TEE day-zhuh-NAY eh tah kel UR'],
+    ['Quel est le mot de passe du wifi ?', 'What’s the wifi password?', 'kel eh luh moh duh PAHSS dew wee-FEE'],
+  ]],
+  shop: ['Shopping', [
+    ['Je regarde seulement, merci.', 'Just looking, thanks.', 'zhuh ruh-GARD suhl-MAHN, mair-SEE'],
+    ['Combien ça coûte ?', 'How much does it cost?', 'kohm-BYAN sah KOOT'],
+    ['Vous l’avez en plus petit ? En plus grand ?', 'Do you have it smaller? Bigger?', 'voo lah-VAY ahn plew puh-TEE? ahn plew GRAHN'],
+    ['C’est pour offrir : pouvez-vous l’emballer ?', 'It’s a gift: could you wrap it?', 'say poor oh-FREER: poo-vay voo lahm-bah-LAY'],
+    ['Je le prends !', 'I’ll take it!', 'zhuh luh PRAHN'],
+  ]],
+  fun: ['Teen fun', [
+    ['C’est trop beau !', 'It’s so beautiful!', 'say troh BOH'],
+    ['J’adore !', 'I love it!', 'zhah-DOR'],
+    ['Vous pouvez nous prendre en photo, s’il vous plaît ?', 'Could you take a photo of us, please?', 'voo poo-VAY noo PRAHN-druh ahn foh-TOH'],
+    ['C’est trop bon !', 'It’s sooo good!', 'say troh BOHN'],
+    ['On y va !', 'Let’s go!', 'ohn ee VAH'],
+  ]],
+  help: ['Help', [
+    ['Au secours !', 'Help!', 'oh suh-KOOR'],
+    ['Appelez une ambulance !', 'Call an ambulance!', 'ah-play ewn ahm-bew-LAHNSS'],
+    ['Nous sommes perdus.', 'We are lost.', 'noo sum pair-DEW'],
+    ['J’ai perdu mon téléphone.', 'I lost my phone.', 'zhay pair-DEW mohn tay-lay-FUN'],
+    ['Où est la pharmacie la plus proche ?', 'Where is the nearest pharmacy?', 'oo eh lah far-mah-SEE lah plew PROSH'],
+    ['J’ai besoin d’un médecin.', 'I need a doctor.', 'zhay buh-ZWAN duhn mayd-SAN'],
+  ]],
+};
+// extra phrases for particular places
+const PH_SPECIAL = [
+  [/entrec[oô]te/i, [['Saignant, à point ou bien cuit ?', 'Rare, medium or well done? (they’ll ask you this)', 'sen-YAHN, ah PWAN, oo byan KWEE'], ['Encore des frites, s’il vous plaît !', 'More fries, please! (refills are free)', 'ahn-KOR day FREET']]],
+  [/flore/i, [['Un croque-madame, s’il vous plaît.', 'A croque-madame, please.', 'uhn krok mah-DAHM']]],
+  [/fallafel|falafel/i, [['Un falafel spécial, s’il vous plaît.', 'A falafel “special” (with eggplant), please.', 'uhn fah-lah-FEL spay-SYAL'], ['Sans piment, s’il vous plaît.', 'No hot sauce, please.', 'sahn pee-MAHN']]],
+  [/louvre/i, [['Où est la Joconde ?', 'Where is the Mona Lisa?', 'oo eh lah zhoh-KOHND']]],
+  [/eiffel/i, [['On monte au sommet !', 'We’re going to the top!', 'ohn MOHNT oh soh-MAY'], ['Où est l’ascenseur pour le sommet ?', 'Where is the lift to the top?', 'oo eh lah-sahn-SUR poor luh soh-MAY']]],
+  [/train bleu/i, [['C’est magnifique ici !', 'It’s magnificent in here!', 'say mahn-yee-FEEK ee-SEE']]],
+  [/sacr[ée]|montmartre/i, [['Où est l’entrée du dôme ?', 'Where is the entrance to the dome?', 'oo eh lahn-TRAY dew DOHM']]],
+  [/notre/i, [['Nous avons une réservation pour la visite.', 'We have a reservation for the visit.', 'nooz ah-VOHN ewn ray-zair-vah-SYOHN poor lah vee-ZEET']]],
+  [/cdg|charles de gaulle airport|aa 75/i, [['Où est le terminal pour American Airlines ?', 'Where is the terminal for American Airlines?', 'oo eh luh tair-mee-NAHL poor …']]],
+];
+function phraseCatsFor(s) {
+  const t = `${s.title || ''} ${s.place || ''} ${s.search || ''}`;
+  if (/caf[eé]|flore/i.test(t)) return ['cafe', 'basics'];
+  if (/cr[eê]pe|boulang|bakery|breakfast|croissant/i.test(t)) return ['bakery', 'cafe'];
+  if (/taxi|cdg|airport|flight|aa 7/i.test(t)) return ['taxi', 'basics'];
+  if (/m[ée]tro|line \d/i.test(t)) return ['metro', 'basics'];
+  if (/shop|buy|gift|march[ée]/i.test(t)) return ['shop', 'basics'];
+  return { meal: ['restaurant', 'basics'], snack: ['bakery', 'cafe'], sight: ['museum', 'basics'], hotel: ['hotel', 'basics'], travel: ['metro', 'taxi'] }[s.cat] || ['basics', 'help'];
+}
+function fillPh(txt) {
+  const h = (T.meta.hotel || {}), last = (T.meta.lastName || '').trim();
+  return txt.replace('{hotel}', h.name ? h.name.replace(/^h[oô]tel\s+/i, '') : '').replace('{address}', (h.address || '').replace(/,?\s*75\d{3}\s*Paris/i, ''))
+    .replace('{name}', last ? ` au nom de ${last}` : '').replace('{nameEn}', last ? ` under ${last}` : '').replace(/\s+,/g, ',');
+}
+
+/* ---------- speech ---------- */
+let frVoice = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return null;
+  const vs = speechSynthesis.getVoices().filter(v => /^fr(-|_|$)/i.test(v.lang));
+  frVoice = vs.find(v => /fr[-_]FR/i.test(v.lang) && /Am[ée]lie|Thomas|Audrey|Google/i.test(v.name)) || vs.find(v => /fr[-_]FR/i.test(v.lang)) || vs[0] || null;
+  return frVoice;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, slow, btn) {
+  if (!('speechSynthesis' in window)) return toast('This browser can’t speak: try Safari or Chrome');
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[“”]/g, ''));
+  u.lang = 'fr-FR'; const v = frVoice || pickVoice(); try { if (v) u.voice = v; } catch (e) {}
+  u.rate = slow ? 0.6 : 0.9;
+  if (btn) { $$('.say.on').forEach(b => b.classList.remove('on')); btn.classList.add('on'); u.onend = u.onerror = () => btn.classList.remove('on'); }
+  speechSynthesis.speak(u);
+}
+
+/* ---------- UI ---------- */
+function phraseCard(p, i) {
+  const [fr, en, pr] = p.map(fillPh);
+  return `<div class="phrase"><div class="fr-t" data-bigsay="${esc(fr)}">${esc(fr)}</div>${pr ? `<div class="pron">${esc(pr)}</div>` : ''}<div class="en">${esc(en)}</div>
+    <div class="row"><button class="btn sm primary say" data-say="${esc(fr)}">${icon('play')} Listen</button><button class="btn sm say" data-say="${esc(fr)}" data-slow>Slowly</button>${p.custom ? `<button class="btn sm" data-edit-phrase="${p.custom}">Edit</button>` : ''}</div></div>`;
+}
+function customPhrases(cat) { return list('phrases').filter(x => !cat || x.cat === cat).map(x => Object.assign([x.fr, x.en, x.pron || ''], { custom: x.id })); }
+function openPhrases(stopId, cat) {
+  const s = stopId && T.stops[stopId];
+  const cats = s ? phraseCatsFor(s) : null;
+  cat = cat || (cats ? 'here' : LS.get('phCat', 'basics'));
+  let items, title;
+  if (cat === 'here' && s) {
+    const t = `${s.title} ${s.place || ''}`;
+    items = [...PH_SPECIAL.filter(([re]) => re.test(t)).flatMap(([, ps]) => ps), ...cats.flatMap(c => [...PH[c][1], ...customPhrases(c)])];
+    items = items.filter((p, i) => items.findIndex(q => q[0] === p[0]) === i);
+    title = s.title;
+  } else { items = [...(PH[cat] ? PH[cat][1] : []), ...customPhrases(cat)]; title = PH[cat] ? PH[cat][0] : 'Phrases'; }
+  const tabs = (s ? [['here', 'For this stop']] : []).concat(Object.entries(PH).map(([k, v]) => [k, v[0]]));
+  openDlg(`<div class="dh"><h3>Say it in French</h3><button class="x" data-close aria-label="Close">✕</button></div>
+    <div class="db"><div class="filters ph-tabs">${tabs.map(([k, l]) => `<button data-phcat="${k}" data-phstop="${s ? s.id : ''}" aria-selected="${k === cat}">${esc(l)}</button>`).join('')}</div>
+    ${cat === 'here' ? `<p class="muted" style="margin:0 0 6px">For <b>${esc(title)}</b></p>` : ''}
+    ${items.map(phraseCard).join('')}
+    <p class="muted" style="font-size:.85rem">Tip: tap the French words to show them big, to hold up for a waiter or driver. ${!frVoice ? 'If you hear no French voice, check the phone isn’t on silent.' : ''}</p>
+    <div class="acts"><button class="btn sm" data-phrase-new="${esc(cat === 'here' && cats ? cats[0] : cat)}">+ Add your own phrase</button></div></div>`);
+  if (cat !== 'here') LS.set('phCat', cat);
+}
+function bigSay(fr) {
+  const lb = $('#lightbox'); lb.innerHTML = `<div class="bigsay"><div>${esc(fr)}</div><button class="btn primary" data-say="${esc(fr)}">${icon('play')} Listen</button><p>Tap outside to close</p></div>`; lb.showModal();
+}
+function editPhrase(p) {
+  const isNew = !p.id;
+  formDialog(isNew ? 'Add a phrase' : 'Edit phrase', [{ k: 'fr', label: 'In French', full: true, af: true, ph: 'e.g. Une glace à la vanille, s’il vous plaît.' }, { k: 'en', label: 'In English', full: true }, { k: 'pron', label: 'How to say it (optional)', full: true },
+    { k: 'cat', label: 'Where', type: 'select', options: Object.entries(PH).map(([k, v]) => [k, v[0]]) }],
+    p, { note: 'Tip: Google Translate can give you the French; the Listen button reads it out.', onSave: o => { if (!o.fr) return toast('Type the French'), false; o.id = o.id || rid('ph'); o.t = o.t || Date.now(); o.by = o.by || who(); put('phrases', o, 'Phrase saved'); LS.set('phCat', o.cat); setTimeout(() => openPhrases(null, o.cat), 50); },
+      onDelete: isNew ? null : () => { closeDlg(); del('phrases', p.id, 'Phrase removed'); } });
+}
+document.addEventListener('click', e => {
+  let b;
+  if ((b = e.target.closest('[data-say]'))) { e.stopPropagation(); return say(b.dataset.say, b.hasAttribute('data-slow'), b); }
+  if ((b = e.target.closest('[data-bigsay]'))) return bigSay(b.dataset.bigsay);
+  if ((b = e.target.closest('[data-phcat]'))) return openPhrases(b.dataset.phstop || null, b.dataset.phcat);
+  if ((b = e.target.closest('[data-phrases]'))) return openPhrases(b.dataset.phrases || null);
+  if ((b = e.target.closest('[data-phrase-new]'))) return editPhrase({ cat: PH[b.dataset.phraseNew] ? b.dataset.phraseNew : 'basics' });
+  if ((b = e.target.closest('[data-edit-phrase]'))) return editPhrase(T.phrases[b.dataset.editPhrase]);
+}, true);
 
 </script>
 </body></html>
