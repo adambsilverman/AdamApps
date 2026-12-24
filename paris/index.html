@@ -310,18 +310,54 @@ details summary{cursor:pointer}
 .steprow input{font:inherit;font-size:16px;width:100%;padding:5px 8px;border:2px solid var(--ink);border-radius:6px 10px 5px 9px;background:#fffdf7;color:var(--ink)}
 .crownmini{font-size:1.1rem}
 .updbar{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:3000;font:inherit;font-size:1rem;padding:10px 18px;background:var(--red);color:#fff;border:2px solid #fff;border-radius:var(--wob);box-shadow:0 3px 10px rgba(0,0,0,.25);cursor:pointer}
+
+/* home */
+nav.bottom button{font-size:.72rem}
+nav.bottom button .ic{width:22px;height:22px}
+.brand{cursor:pointer}
+.hero{padding:14px 8px 4px;margin-bottom:12px;isolation:isolate}
+.hero .fr{font-family:var(--hand);font-size:1.6rem;color:var(--red)}
+.hero h2{font-size:2.5rem;line-height:1}
+.hero p{margin:4px 0}
+.skyline{display:block;width:100%;height:46px;margin-top:6px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.kicker{font-family:var(--hand);font-size:1.25rem;color:var(--red);display:flex;align-items:center;gap:6px}
+.kicker .ic{width:18px;height:18px}
+.feature.french{position:relative;background:#fffdf7;border:2.5px solid var(--ink);border-radius:var(--wob);padding:14px 14px 12px;margin:0 0 14px;box-shadow:4px 4px 0 rgba(200,55,45,.18)}
+.feature.french:before{content:"";position:absolute;top:-10px;left:24px;width:90px;height:22px;background:rgba(247,185,176,.85);transform:rotate(-4deg)}
+.fhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.fhead h3{font-size:1.7rem}.fhead h3 span{color:var(--ink2)}
+.feature .phrase:last-of-type{border-bottom:0}
+.cats{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cats button{font:inherit;font-size:.92rem;padding:3px 11px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:var(--wob);cursor:pointer}
+.cats button:nth-child(even){border-radius:var(--wob2);background:#fff8e6}
+.nextup{border-left:6px solid var(--c)}
+.nextup h3{font-size:1.7rem}
+.hgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.htile{font:inherit;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 4px;background:#fffdf7;color:var(--ink);border:2px solid var(--ink);border-radius:var(--wob);cursor:pointer;text-align:center}
+.htile:nth-child(even){border-radius:var(--wob2)}
+.htile .ic{width:28px;height:28px;color:var(--red)}
+.htile b{font-family:var(--hand);font-size:1.35rem;line-height:1.05}
+.htile small{font-size:.72rem;color:var(--muted);line-height:1.15}
+.btn.big .ic{width:22px;height:22px}
+.feature.ftq{position:relative;background:#fffdf7;border:2.5px solid var(--ink);border-radius:var(--wob2);padding:14px;margin:14px 0;box-shadow:4px 4px 0 rgba(185,138,46,.25)}
+.feature.ftq:before{content:"";position:absolute;top:-10px;right:30px;width:80px;height:22px;background:rgba(169,198,242,.85);transform:rotate(3deg)}
+.feature.ftq h3{font-size:1.55rem;margin-top:4px}
+.feature.ftq .tag{color:var(--ink2)}
+.ftsc{font-size:.85rem;white-space:nowrap}
+.feature.ftq .switcher{margin:10px 0 0}
 </style>
 <script src="qrcode.js"></script>
 <script src="../private/paris-trip.js" onerror="void 0"></script>
 </head><body>
 <header class="top">
-  <div class="brand"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 2v3M10.5 5h3l.6 4h-4.2zM9.9 9h4.2l1.2 5H8.7zM8.7 14h6.6M7.2 22c1.2-3.2 2.1-5.4 2.7-8M16.8 22c-1.2-3.2-2.1-5.4-2.7-8M9.6 19.2c1.3-1.4 3.5-1.4 4.8 0"/></svg>
+  <div class="brand" role="button" title="Home"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 2v3M10.5 5h3l.6 4h-4.2zM9.9 9h4.2l1.2 5H8.7zM8.7 14h6.6M7.2 22c1.2-3.2 2.1-5.4 2.7-8M16.8 22c-1.2-3.2-2.1-5.4-2.7-8M9.6 19.2c1.3-1.4 3.5-1.4 4.8 0"/></svg>
     <div style="min-width:0"><h1 id="tTitle">Paris</h1><small id="tSub"></small></div></div>
   <button class="hbtn red" id="hotelBtn" title="Step-by-step back to the hotel"><svg viewBox="0 0 24 24" class="ic"><path d="M3 19V7M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6M6.5 12.5a1.8 1.8 0 1 0 0-.1"/></svg>Back to hotel</button>
   <button class="hbtn" id="syncBtn" title="Sync & share"><span class="dot" id="dot"></span><span id="stat">This phone</span></button>
 </header>
 <main>
-  <section id="v-plan"></section>
+  <section id="v-home"></section>
+  <section id="v-plan" hidden></section>
   <section id="v-map" hidden></section>
   <section id="v-log" hidden></section>
   <section id="v-buy" hidden></section>
@@ -329,7 +365,8 @@ details summary{cursor:pointer}
   <section id="v-more" hidden></section>
 </main>
 <nav class="bottom" role="tablist">
-  <button data-view="plan" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/></svg>Plan</button>
+  <button data-view="home" aria-selected="true"><svg class="ic" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/></svg>Home</button>
+  <button data-view="plan"><svg class="ic" viewBox="0 0 24 24"><path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-5a3 3 0 0 0-3 3"/><path d="M20 4v14h-6"/></svg>Plan</button>
   <button data-view="map"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg>Map</button>
   <button data-view="log"><svg class="ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>Log</button>
   <button data-view="buy"><svg class="ic" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy</button>
@@ -343,7 +380,7 @@ details summary{cursor:pointer}
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
 
 <script>
-const BUILD = '20261224152940';
+const BUILD = '20261224161056';
 /* Paris métro stations & links, from Île-de-France Mobilités open data (Licence Ouverte / ODbL) */
 const METRO={"s":[["Abbesses",48.88461,2.33823],["Aimé Césaire",48.90826,2.37775],["Alexandre Dumas",48.85631,2.39423],["Alma - Marceau",48.86457,2.30169],["Alésia",48.82818,2.32685],["Anatole France",48.8917,2.28487],["Anvers",48.88287,2.34413],["Argentine",48.87577,2.28905],["Arts et Métiers",48.86553,2.35713],["Asnières - Gennevilliers Les Courtilles",48.93054,2.28383],["Assemblée Nationale",48.86151,2.32084],["Aubervilliers-Pantin Quatre Chemins",48.9037,2.39228],["Avenue Émile Zola",48.84698,2.29398],["Avron",48.85132,2.39849],["Aéroport d’Orly (Terminaux 1-2-3)",48.7286,2.36069],["Bagneux - Lucie Aubrac",48.80355,2.31744],["Balard",48.83648,2.2781],["Barbara",48.80975,2.31764],["Barbès - Rochechouart",48.88411,2.34975],["Basilique de Saint-Denis",48.93743,2.36007],["Bastille",48.85297,2.36872],["Bel-Air",48.84161,2.40099],["Belleville",48.87214,2.37713],["Bercy",48.83902,2.38128],["Bibliothèque François Mitterrand",48.82979,2.37673],["Billancourt",48.83204,2.23819],["Bir-Hakeim",48.85415,2.28976],["Blanche",48.88352,2.33261],["Bobigny - Pantin - Raymond Queneau",48.89534,2.42626],["Bobigny Pablo Picasso",48.90699,2.44946],["Boissière",48.86711,2.29016],["Bolivar",48.88079,2.37393],["Bonne Nouvelle",48.87057,2.34836],["Botzaris",48.87949,2.38936],["Boucicaut",48.84098,2.28815],["Boulogne Jean Jaurès",48.84305,2.23839],["Boulogne Pont de Saint-Cloud",48.8407,2.22839],["Bourse",48.86874,2.34075],["Brochant",48.89117,2.31941],["Bréguet-Sabin",48.85623,2.37026],["Buttes Chaumont",48.87837,2.38181],["Buzenval",48.85211,2.40148],["Bérault",48.84551,2.42834],["Cadet",48.87607,2.34342],["Cambronne",48.84781,2.3017],["Campo-Formio",48.83587,2.3588],["Cardinal Lemoine",48.84648,2.35147],["Carrefour Pleyel",48.91972,2.34359],["Censier - Daubenton",48.84046,2.35174],["Champs-Élysées - Clemenceau",48.86785,2.31373],["Chardon Lagache",48.84492,2.26664],["Charenton - Écoles",48.82157,2.4142],["Charles Michels",48.84629,2.28644],["Charles de Gaulle - Etoile",48.87363,2.29462],["Charonne",48.85466,2.38553],["Chaussée d'Antin - La Fayette",48.87364,2.33328],["Chemin Vert",48.85738,2.36799],["Chevaleret",48.83486,2.36769],["Chevilly-Larue (Marché International)",48.75905,2.36648],["Château Landon",48.87965,2.36258],["Château Rouge",48.88748,2.34952],["Château d'Eau",48.8722,2.35657],["Château de Vincennes",48.84429,2.44077],["Châtelet",48.85826,2.34829],["Châtillon-Montrouge",48.81062,2.30268],["Cité",48.85538,2.34688],["Cluny - La Sorbonne",48.85063,2.34472],["Colonel Fabien",48.87796,2.37042],["Commerce",48.84461,2.29377],["Concorde",48.86556,2.32134],["Convention",48.83732,2.29729],["Corentin Cariou",48.89491,2.38211],["Corentin Celton",48.82703,2.27911],["Corvisart",48.82984,2.34912],["Coteaux Beauclair",48.88198,2.46835],["Cour Saint-Emilion",48.83334,2.38654],["Courcelles",48.87916,2.3032],["Couronnes",48.86896,2.38059],["Crimée",48.89084,2.37704],["Croix de Chavaux",48.85856,2.43626],["Créteil - L'Échat",48.79646,2.44914],["Créteil - Préfecture",48.77967,2.46012],["Créteil - Université",48.78996,2.45227],["Danube",48.8819,2.39337],["Daumesnil",48.83947,2.39541],["Denfert-Rochereau",48.83389,2.33277],["Dugommier",48.83875,2.38859],["Dupleix",48.85117,2.29261],["Duroc",48.84716,2.31606],["Edgar Quinet",48.84094,2.32533],["Esplanade de la Défense",48.88756,2.24942],["Etienne Marcel",48.86379,2.3499],["Europe",48.8788,2.3229],["Exelmans",48.84301,2.26015],["Faidherbe - Chaligny",48.84986,2.38506],["Falguière",48.84507,2.31839],["Filles du Calvaire",48.86247,2.36606],["Fort d'Aubervilliers",48.91468,2.4041],["Franklin D. Roosevelt",48.86919,2.30997],["Front Populaire",48.90654,2.36564],["Félix Faure",48.84299,2.29257],["Gabriel Péri",48.91659,2.29407],["Gallieni",48.86499,2.41668],["Gambetta",48.86506,2.39868],["Gare Montparnasse",48.84067,2.31934],["Gare Saint-Lazare",48.87594,2.32527],["Gare d'Austerlitz",48.84235,2.36683],["Gare de Lyon",48.8444,2.37515],["Gare de l'Est",48.87703,2.35865],["Gare du Nord",48.88096,2.35614],["Garibaldi",48.9063,2.33181],["Gaîté",48.83803,2.32233],["George V",48.87182,2.3012],["Glacière",48.83089,2.34387],["Goncourt",48.87006,2.37089],["Grands Boulevards",48.87114,2.34346],["Guy Môquet",48.89285,2.32749],["Havre - Caumartin",48.87357,2.32715],["Hoche",48.89133,2.40195],["Hôpital Bicêtre",48.81041,2.35012],["Hôtel de Ville",48.85662,2.35141],["Invalides",48.86171,2.31377],["Iéna",48.86466,2.29412],["Jacques Bonsergent",48.87087,2.3608],["Jasmin",48.85227,2.26808],["Jaurès",48.88246,2.37079],["Javel",48.84638,2.27767],["Jourdain",48.87438,2.38935],["Jules Joffrin",48.8926,2.34467],["Jussieu",48.84617,2.35466],["Kléber",48.8714,2.29324],["L'Haÿ-les-Roses",48.77554,2.35403],["La Chapelle",48.88444,2.36044],["La Courneuve - 8 Mai 1945",48.92089,2.41069],["La Dhuys",48.87805,2.46514],["La Défense",48.89161,2.23976],["La Fourche",48.88773,2.3254],["La Motte-Picquet - Grenelle",48.84918,2.29841],["La Muette",48.85824,2.27387],["La Tour-Maubourg",48.85745,2.3099],["Lamarck - Caulaincourt",48.88957,2.33968],["Laumière",48.88483,2.37969],["Le Kremlin-Bicêtre",48.81037,2.36218],["Le Peletier",48.87467,2.33964],["Ledru-Rollin",48.85135,2.37591],["Les Agnettes",48.92324,2.28658],["Les Gobelins",48.83657,2.35158],["Les Halles",48.86252,2.34607],["Les Sablons",48.88006,2.27114],["Liberté",48.82611,2.40713],["Liège",48.87978,2.3281],["Louis Blanc",48.88161,2.36525],["Louise Michel",48.88852,2.28822],["Lourmel",48.83846,2.28234],["Louvre - Rivoli",48.8609,2.34064],["Mabillon",48.85283,2.33623],["Madeleine",48.87003,2.32472],["Mairie d'Aubervilliers",48.91403,2.38138],["Mairie d'Issy",48.82457,2.27364],["Mairie d'Ivry",48.81105,2.3841],["Mairie de Clichy",48.90306,2.30513],["Mairie de Montreuil",48.86235,2.4424],["Mairie de Montrouge",48.81862,2.32079],["Mairie de Saint-Ouen",48.91252,2.33428],["Mairie des Lilas",48.87976,2.41615],["Maison Blanche",48.82185,2.35863],["Maisons-Alfort - Les Juilliottes",48.80365,2.4448],["Maisons-Alfort - Stade",48.80887,2.43511],["Malakoff - Plateau de Vanves",48.82255,2.29886],["Malakoff - Rue Etienne Dolet",48.81477,2.29665],["Malesherbes",48.88244,2.31023],["Maraîchers",48.85267,2.40609],["Marcadet - Poissonniers",48.89132,2.35027],["Marcel Sembat",48.83374,2.2435],["Marx Dormoy",48.89023,2.35964],["Maubert - Mutualité",48.8498,2.34863],["Michel Bizot",48.83689,2.40268],["Michel-Ange - Auteuil",48.84823,2.26467],["Michel-Ange - Molitor",48.8452,2.26185],["Mirabeau",48.84734,2.2736],["Miromesnil",48.87356,2.31459],["Monceau",48.88046,2.30894],["Montgallet",48.8443,2.39016],["Montreuil - Hôpital",48.87761,2.45493],["Mouton-Duvernet",48.83108,2.32967],["Ménilmontant",48.86687,2.3833],["Nation",48.84893,2.39633],["Nationale",48.83306,2.36258],["Neuilly Porte Maillot",48.87806,2.28205],["Notre-Dame des Champs",48.84492,2.32875],["Notre-Dame-de-Lorette",48.87587,2.33792],["Oberkampf",48.86449,2.36836],["Odéon",48.85214,2.33965],["Olympiades",48.82707,2.3672],["Opéra",48.87124,2.33189],["Ourcq",48.88715,2.38715],["Palais Royal - Musée du Louvre",48.86253,2.33601],["Parmentier",48.86563,2.3745],["Passy",48.85787,2.28537],["Pasteur",48.84244,2.31253],["Pelleport",48.86835,2.40144],["Pernety",48.83326,2.31924],["Philippe Auguste",48.85801,2.39022],["Picpus",48.84509,2.40212],["Pierre et Marie Curie",48.81557,2.37661],["Pigalle",48.88227,2.33772],["Place Monge",48.84315,2.35214],["Place d'Italie",48.83108,2.35582],["Place de Clichy",48.88403,2.32848],["Place des Fêtes",48.87715,2.39335],["Plaisance",48.83173,2.3143],["Pointe du Lac",48.76903,2.46435],["Poissonnière",48.87753,2.34893],["Pont Cardinet",48.88783,2.31506],["Pont Marie (Cité des Arts)",48.85373,2.35645],["Pont Neuf",48.859,2.34301],["Pont de Levallois - Bécon",48.89725,2.28022],["Pont de Neuilly",48.88423,2.25972],["Pont de Sèvres",48.82981,2.23073],["Porte Dauphine",48.87158,2.27545],["Porte Dorée",48.8355,2.40677],["Porte d'Auteuil",48.84756,2.25891],["Porte d'Italie",48.81877,2.35992],["Porte d'Ivry",48.82138,2.3695],["Porte d'Orléans",48.82242,2.32557],["Porte de Bagnolet",48.86399,2.40879],["Porte de Champerret",48.88567,2.29286],["Porte de Charenton",48.83244,2.40019],["Porte de Choisy",48.8198,2.36501],["Porte de Clichy",48.89441,2.31381],["Porte de Clignancourt",48.89818,2.34511],["Porte de Montreuil",48.8536,2.41097],["Porte de Pantin",48.88886,2.3941],["Porte de Saint-Cloud",48.83801,2.25716],["Porte de Saint-Ouen",48.89768,2.32925],["Porte de Vanves",48.827,2.30544],["Porte de Versailles",48.83252,2.28784],["Porte de Vincennes",48.84716,2.41017],["Porte de la Chapelle",48.89765,2.35942],["Porte de la Villette",48.89783,2.38621],["Porte des Lilas",48.87707,2.40823],["Pré-Saint-Gervais",48.87965,2.39846],["Pyramides",48.86636,2.33427],["Pyrénées",48.87396,2.38503],["Père Lachaise",48.86273,2.387],["Péreire Levallois",48.88513,2.29742],["Quai de la Gare",48.83701,2.37324],["Quai de la Rapée",48.84589,2.36772],["Quatre Septembre",48.86964,2.33766],["Rambuteau",48.86052,2.35327],["Ranelagh",48.85561,2.27042],["Raspail",48.83878,2.33062],["Rennes",48.84865,2.32832],["Reuilly - Diderot",48.84727,2.3866],["Richard-Lenoir",48.85893,2.37163],["Richelieu - Drouot",48.87203,2.33901],["Riquet",48.88833,2.37397],["Robespierre",48.85564,2.42222],["Romainville - Carnot",48.8834,2.4408],["Rome",48.88209,2.3207],["Rosny Bois Perrier",48.88249,2.48139],["Rue Saint-Maur",48.86409,2.38047],["Rue de la Pompe",48.86472,2.27829],["Rue des Boulets",48.85214,2.38956],["Rue du Bac",48.85614,2.32579],["Réaumur - Sébastopol",48.86609,2.35186],["République",48.86769,2.36415],["Saint-Ambroise",48.86173,2.37539],["Saint-Augustin",48.87459,2.31965],["Saint-Denis - Pleyel",48.91783,2.34502],["Saint-Denis - Porte de Paris",48.92964,2.35764],["Saint-Denis - Université",48.9462,2.36465],["Saint-Fargeau",48.87185,2.40441],["Saint-François-Xavier",48.85122,2.31435],["Saint-Georges",48.8787,2.33753],["Saint-Germain-des-Prés",48.85348,2.33342],["Saint-Jacques",48.83289,2.33713],["Saint-Mandé",48.84604,2.41883],["Saint-Marcel",48.83908,2.36095],["Saint-Michel Notre-Dame",48.8528,2.34439],["Saint-Ouen",48.90412,2.32076],["Saint-Paul (Le Marais)",48.85503,2.36151],["Saint-Philippe du Roule",48.87279,2.31089],["Saint-Placide",48.84671,2.32662],["Saint-Sulpice",48.85149,2.33198],["Saint-Sébastien - Froissart",48.86097,2.36725],["Sentier",48.86734,2.34708],["Serge Gainsbourg",48.88115,2.42664],["Simplon",48.895,2.34677],["Solférino",48.85823,2.32334],["Stalingrad",48.88406,2.36693],["Strasbourg - Saint-Denis",48.86924,2.35304],["Sully - Morland",48.85099,2.36221],["Sèvres - Babylone",48.85156,2.32696],["Sèvres-Lecourbe",48.84515,2.31031],["Ségur",48.8472,2.30719],["Temple",48.86645,2.3613],["Ternes",48.87825,2.29814],["Thiais - Orly (Pont de Rungis)",48.74723,2.37123],["Tolbiac",48.82585,2.35697],["Trinité - d'Estienne d'Orves",48.8765,2.3319],["Trocadéro",48.86345,2.28722],["Tuileries",48.86428,2.33115],["Télégraphe",48.87522,2.39847],["Vaneau",48.84854,2.32063],["Varenne",48.85662,2.31505],["Vaugirard",48.83934,2.30107],["Vavin",48.84189,2.32926],["Victor Hugo",48.86975,2.28527],["Villejuif - Louis Aragon",48.78764,2.36652],["Villejuif Léo Lagrange",48.80506,2.36387],["Villejuif Paul Vaillant-Couturier",48.79627,2.3673],["Villiers",48.88152,2.31558],["Volontaires",48.84152,2.30824],["Voltaire",48.85829,2.37987],["Wagram",48.88349,2.30398],["École Militaire",48.85445,2.30566],["École Vétérinaire de Maisons-Alfort",48.814,2.42157],["Église d'Auteuil",48.84772,2.26976],["Église de Pantin",48.89347,2.41348]],"n":[[211,"8"],[81,"8"],[266,"3"],[197,"3"],[296,"3"],[266,"5"],[191,"5"],[123,"5"],[178,"10"],[50,"10"],[35,"10"],[221,"10"],[254,"5"],[117,"3"],[194,"3"],[105,"3"],[177,"10"],[318,"10"],[262,"9"],[301,"9"],[138,"9"],[115,"9"],[255,"9"],[32,"9"],[267,"9"],[191,"9"],[314,"9"],[268,"9"],[117,"9"],[180,"9"],[282,"9"],[98,"9"],[231,"9"],[171,"9"],[257,"9"],[161,"9"],[233,"9"],[93,"9"],[173,"9"],[250,"9"],[124,"9"],[54,"9"],[122,"9"],[266,"9"],[291,"9"],[186,"9"],[263,"9"],[41,"9"],[55,"9"],[177,"9"],[178,"9"],[3,"9"],[266,"11"],[114,"11"],[8,"11"],[218,"9"],[25,"9"],[79,"9"],[103,"3B"],[200,"3B"],[272,"3B"],[240,"3B"],[240,"11"],[164,"11"],[303,"11"],[103,"3"],[244,"3"],[225,"3"],[209,"11"],[127,"11"],[125,"5"],[290,"5"],[141,"5"],[193,"14"],[24,"14"],[165,"14"],[75,"14"],[23,"14"],[107,"14"],[63,"14"],[242,"14"],[156,"14"],[105,"14"],[213,"14"],[92,"3"],[105,"12"],[156,"12"],[300,"12"],[69,"12"],[63,"11"],[120,"11"],[106,"10"],[129,"10"],[46,"10"],[137,"10"],[295,"10"],[12,"10"],[88,"10"],[304,"10"],[126,"10"],[52,"10"],[155,"10"],[293,"10"],[192,"10"],[175,"10"],[66,"10"],[293,"12"],[252,"12"],[264,"12"],[106,"5"],[247,"5"],[278,"5"],[179,"10"],[36,"10"],[249,"11"],[243,"11"],[22,"11"],[8,"3"],[265,"3"],[287,"11"],[45,"5"],[109,"5"],[39,"5"],[232,"5"],[195,"5"],[118,"5"],[20,"5"],[207,"5"],[108,"5"],[28,"5"],[319,"5"],[29,"5"],[286,"3"],[261,"3"],[245,"3"],[315,"3"],[226,"3"],[102,"3"],[152,"3"],[248,"3"],[37,"3"],[312,"3"],[170,"3"],[5,"3"],[216,"3"],[104,"12"],[189,"12"],[95,"12"],[199,"12"],[313,"12"],[205,"12"],[274,"12"],[0,"12"],[238,"12"],[174,"12"],[99,"12"],[236,"12"],[70,"12"],[72,"12"],[289,"12"],[190,"12"],[10,"12"],[306,"12"],[172,"12"],[128,"12"],[140,"12"],[158,"12"],[186,"2"],[13,"2"],[186,"6"],[203,"6"],[281,"1"],[20,"1"],[120,"1"],[302,"1"],[69,"1"],[196,"1"],[253,"1"],[186,"1"],[107,"1"],[237,"1"],[277,"1"],[188,"1"],[7,"1"],[148,"1"],[154,"1"],[63,"1"],[98,"1"],[112,"1"],[49,"1"],[53,"1"],[63,"4"],[147,"4"],[65,"4"],[49,"13"],[180,"13"],[121,"13"],[53,"2"],[297,"2"],[308,"2"],[53,"6"],[130,"6"],[69,"8"],[156,"8"],[121,"8"],[20,"8"],[56,"8"],[144,"8"],[253,"8"],[94,"8"],[182,"8"],[217,"1"],[90,"1"],[135,"1"],[42,"1"],[62,"1"],[312,"2"],[181,"2"],[259,"2"],[290,"2"],[132,"2"],[125,"2"],[76,"2"],[219,"2"],[208,"2"],[244,"2"],[202,"2"],[185,"2"],[2,"2"],[205,"2"],[6,"2"],[27,"2"],[77,"2"],[67,"2"],[18,"2"],[22,"2"],[208,"13"],[150,"13"],[136,"13"],[18,"4"],[109,"4"],[60,"4"],[251,"4"],[307,"4"],[85,"4"],[172,"4"],[288,"4"],[230,"4"],[291,"4"],[265,"4"],[61,"4"],[104,"4"],[275,"4"],[192,"4"],[284,"4"],[279,"4"],[283,"4"],[224,"4"],[4,"4"],[162,"4"],[91,"4"],[184,"4"],[108,"4"],[251,"6"],[85,"6"],[89,"6"],[104,"6"],[199,"6"],[104,"13"],[88,"13"],[111,"13"],[276,"6"],[291,"8"],[266,"8"],[32,"8"],[113,"6"],[246,"6"],[23,"6"],[57,"6"],[137,"6"],[87,"6"],[44,"6"],[294,"6"],[301,"6"],[198,"6"],[30,"6"],[26,"6"],[21,"6"],[207,"6"],[187,"6"],[73,"6"],[84,"6"],[86,"6"],[137,"8"],[68,"8"],[316,"8"],[84,"8"],[176,"8"],[305,"13"],[16,"8"],[153,"8"],[34,"8"],[100,"8"],[139,"8"],[194,"8"],[255,"8"],[115,"8"],[96,"8"],[285,"8"],[220,"8"],[227,"8"],[149,"8"],[51,"8"],[317,"8"],[80,"8"],[82,"8"],[166,"8"],[167,"8"],[273,"13"],[105,"13"],[229,"13"],[38,"13"],[160,"13"],[234,"13"],[110,"13"],[116,"13"],[235,"13"],[210,"13"],[168,"13"],[201,"13"],[145,"13"],[9,"13"],[101,"13"],[169,"13"],[64,"13"],[47,"13"],[271,"13"],[163,"13"],[270,"13"],[19,"13"],[63,"7"],[214,"7"],[215,"7"],[207,"7"],[146,"7"],[299,"7"],[206,"7"],[129,"7"],[48,"7"],[59,"7"],[108,"7"],[151,"7"],[290,"7"],[256,"7"],[292,"7"],[165,"7"],[78,"7"],[223,"7"],[228,"7"],[204,"7"],[222,"7"],[239,"7"],[71,"7"],[11,"7"],[242,"7"],[194,"7"],[196,"7"],[212,"7"],[43,"7"],[55,"7"],[143,"7"],[142,"7"],[97,"7"],[133,"7"],[159,"7"],[310,"7"],[311,"7"],[309,"7"],[1,"12"],[125,"7B"],[151,"7B"],[31,"7B"],[209,"7B"],[241,"7B"],[33,"7B"],[40,"7B"],[83,"7B"],[17,"4"],[229,"14"],[280,"14"],[163,"14"],[269,"14"],[15,"4"],[157,"12"],[258,"11"],[183,"11"],[134,"11"],[74,"11"],[260,"11"],[298,"14"],[58,"14"],[14,"14"],[131,"14"],[119,"14"]],"e":[[0,1],[1,315],[2,3],[2,4],[3,133],[4,117],[5,6],[5,7],[6,12],[7,128],[8,9],[8,10],[8,11],[9,112],[10,11],[10,113],[11,16],[12,122],[13,14],[13,15],[14,139],[15,84],[16,17],[17,99],[18,19],[18,20],[19,42],[20,39],[21,22],[21,23],[22,48],[23,44],[24,25],[24,26],[25,43],[26,41],[27,28],[27,29],[28,48],[29,30],[30,31],[31,51],[32,33],[32,34],[32,35],[33,47],[34,57],[35,57],[36,37],[36,38],[37,50],[38,56],[39,40],[40,49],[41,46],[42,51],[43,44],[45,46],[45,47],[49,50],[52,53],[52,54],[53,116],[54,114],[55,56],[58,59],[59,60],[60,61],[62,63],[62,64],[63,119],[64,68],[65,66],[65,67],[66,133],[67,137],[68,69],[69,115],[70,71],[70,72],[71,121],[72,124],[73,74],[73,75],[74,76],[75,403],[76,77],[77,78],[78,79],[79,80],[80,81],[81,82],[82,83],[83,388],[84,141],[85,86],[85,87],[86,88],[87,160],[88,161],[89,90],[90,114],[91,92],[92,93],[93,104],[94,95],[94,96],[95,97],[96,100],[97,98],[98,102],[99,100],[99,112],[101,102],[101,103],[103,105],[104,105],[106,107],[106,108],[107,146],[108,159],[109,110],[109,111],[110,126],[111,120],[115,116],[117,118],[118,132],[119,394],[120,127],[121,128],[122,126],[123,124],[123,125],[125,130],[129,130],[129,131],[132,140],[134,135],[134,136],[135,142],[136,138],[138,143],[139,140],[141,142],[143,144],[145,146],[145,147],[147,148],[148,149],[149,162],[150,151],[150,152],[151,160],[152,165],[153,154],[153,155],[154,163],[155,378],[156,157],[156,158],[157,162],[158,166],[159,161],[163,164],[164,165],[167,168],[168,228],[169,170],[170,287],[171,172],[171,173],[172,179],[173,186],[174,175],[174,176],[175,189],[176,185],[177,178],[177,179],[178,180],[180,181],[181,214],[182,183],[182,184],[183,190],[184,211],[185,186],[187,188],[187,189],[188,190],[191,192],[191,193],[192,260],[193,255],[194,195],[194,196],[195,319],[196,298],[197,198],[197,199],[198,222],[199,223],[200,201],[201,285],[202,203],[202,204],[203,304],[204,303],[205,206],[205,207],[206,308],[207,209],[208,209],[208,210],[210,296],[211,212],[212,213],[214,215],[216,217],[216,218],[217,222],[218,224],[219,220],[219,221],[220,234],[221,233],[224,231],[225,226],[225,227],[226,228],[227,232],[229,230],[229,231],[230,234],[232,235],[233,235],[236,237],[236,238],[237,319],[238,321],[238,325],[239,240],[239,241],[240,262],[241,245],[242,243],[242,244],[243,251],[244,261],[245,246],[246,247],[248,249],[248,250],[249,260],[250,262],[251,256],[252,253],[252,254],[253,255],[254,256],[257,258],[257,259],[258,261],[259,387],[263,264],[263,265],[264,271],[265,266],[266,267],[267,282],[268,269],[268,270],[269,318],[270,329],[271,275],[272,273],[272,274],[273,307],[274,306],[275,290],[276,277],[276,278],[277,292],[278,289],[279,280],[279,281],[280,286],[281,282],[283,284],[283,285],[284,286],[287,291],[288,289],[288,290],[291,292],[293,294],[293,295],[294,302],[295,303],[296,297],[297,309],[298,318],[299,300],[300,301],[301,302],[304,305],[305,306],[307,308],[309,310],[310,311],[311,312],[312,313],[313,317],[314,315],[314,316],[316,317],[320,321],[320,322],[322,332],[323,324],[323,325],[324,337],[326,327],[326,328],[327,329],[328,333],[330,331],[330,332],[333,334],[335,336],[335,337],[335,338],[336,339],[338,339],[340,341],[340,342],[341,354],[342,366],[343,344],[343,345],[344,348],[345,355],[346,347],[346,348],[347,354],[349,350],[349,351],[350,367],[351,352],[352,353],[353,356],[355,360],[355,371],[356,362],[357,358],[357,359],[358,360],[359,374],[361,362],[361,363],[363,372],[364,365],[364,366],[365,369],[367,368],[368,370],[369,370],[371,375],[372,373],[375,376],[376,377],[378,393],[379,380],[379,381],[381,385],[382,383],[382,384],[383,386],[384,385],[384,386],[387,392],[388,389],[389,390],[390,391],[394,395],[395,396],[396,397],[397,398],[399,400],[399,401],[400,402],[402,403]],"c":{"10":"#C9910D","1":"#FFBE00","3B":"#6EC4E8","4":"#A0006E","6":"#6ECA97","8":"#D282BE","9":"#B6BD00","12":"#007852","7":"#F49FB3","5":"#FF7E2E","2":"#0055C8","14":"#62259D","7B":"#6ECA97","13":"#6EC4E8","3":"#6E6E00","11":"#704B1C"}};
 
@@ -371,7 +408,7 @@ const IDB = (() => {
   return { get: k => run('readonly', s => s.get(k)).catch(() => null), put: (k, v) => run('readwrite', s => s.put(v, k)).catch(() => null), del: k => run('readwrite', s => s.delete(k)).catch(() => null) };
 })();
 
-const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo', 'phrases', 'snaps', 'pprompts', 'prices', 'pguess', 'fr', 'quiz', 'pastries', 'rates', 'steps'];
+const COLLS = ['days', 'stops', 'todo', 'places', 'info', 'log', 'buy', 'caches', 'rounds', 'bingo', 'phrases', 'snaps', 'pprompts', 'prices', 'pguess', 'fr', 'quiz', 'pastries', 'rates', 'steps', 'ftq'];
 const PUBLIC_URL = 'https://adambsilverman.github.io/AdamApps/paris/';
 let T = null;
 let conn = LS.get('conn');
@@ -1101,7 +1138,7 @@ function renderPlay() {
       ${switcherHTML()}
       <div class="gamegrid">${GAMES.map(([k, n, ic, d]) => `<button class="gtile" data-game="${k}">${icon(ic)}<b>${esc(n)}</b><small>${esc(d)}</small></button>`).join('')}</div>
       <div class="card cup"><h3>${icon('star')} The Family Cup</h3><div class="cuprows">${cup.rows.map((r, i) => `<div class="cuprow${i === 0 && r.pts ? ' lead' : ''}"><b>${esc(r.p)}</b><span class="bar" style="--w:${cup.max ? Math.round(r.pts / cup.max * 100) : 0}%"></span><span class="pts">${r.pts}</span></div>`).join('')}</div>
-      <p class="muted" style="font-size:.8rem;margin:6px 0 0">Bingo win 3 · cache found 2 · price round won 2 · photo 1 · French phrase said 1 · trivia answer right 1 · top steps of the day 2</p></div></div>`;
+      <p class="muted" style="font-size:.8rem;margin:6px 0 0">Bingo win 3 · cache found 2 · price round won 2 · photo 1 · French phrase said 1 · trivia answer right 1 (monuments & home page) · top steps of the day 2</p></div></div>`;
     return;
   }
   $('#v-play').innerHTML = `<div class="pad"><div class="gamebar"><button class="btn sm" data-game="home">‹ All games</button><h2>${esc(GAMES.find(x => x[0] === g)[1])}</h2></div><div id="playBody"></div></div>`;
@@ -1117,6 +1154,7 @@ function familyCup() {
   for (const r of list('prices')) if (r.revealed) for (const w of priceWinners(r)) add(w, 2);
   for (const f of list('fr')) if (f.confirmedBy) add(f.player, 1);
   for (const q of list('quiz')) { const m = TRIVIA[q.mon]; if (!m) continue; for (const k in q.answers || {}) if (m.qs[+k.slice(1)] && m.qs[+k.slice(1)][2] === q.answers[k]) add(q.player, 1); }
+  for (const r of list('ftq')) for (const k in r.answers || {}) { const q = FT[+k.slice(1)]; if (q && q[2] === r.answers[k]) add(r.player, 1); }
   const byDay = {}; for (const s of list('steps')) if (s.n > 0) (byDay[s.date] = byDay[s.date] || []).push(s);
   for (const d in byDay) { const top = Math.max(...byDay[d].map(s => s.n)); byDay[d].filter(s => s.n === top).forEach(s => add(s.player, 2)); }
   const rows = Object.entries(pts).map(([p, n]) => ({ p, pts: n })).sort((a, b) => b.pts - a.pts);
@@ -1371,6 +1409,141 @@ document.addEventListener('change', e => {
 });
 
 /* ================================================================
+   HOME: the front page
+   ================================================================ */
+let homeShuffle = 0;
+function tripPhase() {
+  const ds = daysList(), today = parisToday();
+  if (!ds.length) return { k: 'none' };
+  const i = ds.findIndex(d => d.date === today);
+  if (i >= 0) return { k: 'during', n: i + 1, of: ds.length, day: ds[i] };
+  if (today < ds[0].date) return { k: 'before', days: Math.round((dParse(ds[0].date) - dParse(today)) / 864e5), day: ds[0] };
+  return { k: 'after', day: ds[ds.length - 1] };
+}
+function nextStop(ph) {
+  if (ph.k === 'during') { const now = parisNow(); const ss = stopsOf(ph.day.id).filter(s => !s.done); return ss.find(s => (s.time || '') >= now) || ss[ss.length - 1] || null; }
+  if (ph.k === 'before') return stopsOf(ph.day.id).find(s => s.cat !== 'travel') || stopsOf(ph.day.id)[0] || null;
+  return null;
+}
+const HOME_CATS = [['basics', 'Basics'], ['cafe', 'Café'], ['restaurant', 'Restaurant'], ['bakery', 'Bakery'], ['museum', 'Museums'], ['metro', 'Métro'], ['shop', 'Shopping'], ['dogs', 'Dogs'], ['fun', 'Teen fun'], ['sister', 'Sister teasing'], ['help', 'Help']];
+function renderHome() {
+  if (!T) return;
+  const ph = tripPhase(), nx = nextStop(ph), me = who();
+  const hello = parisNow() >= '18:00' ? 'Bonsoir' : 'Bonjour';
+  const headline = ph.k === 'before' ? (ph.days === 1 ? 'Paris is tomorrow!' : `${ph.days} days until Paris`) : ph.k === 'during' ? `Day ${ph.n} of ${ph.of}: ${ph.day.title}` : ph.k === 'after' ? 'Merci, Paris!' : '';
+  // featured phrases: for the next stop if there is one, otherwise basics; shuffle cycles through
+  let pool, forWhat = '';
+  if (nx && ph.k === 'during') { const t = `${nx.title} ${nx.place || ''}`; pool = [...PH_SPECIAL.filter(([re]) => re.test(t)).flatMap(([, p]) => p), ...phraseCatsFor(nx).flatMap(c => PH[c][1])]; forWhat = nx.place || nx.title; }
+  else pool = PH.basics[1];
+  pool = pool.filter((p, i) => pool.findIndex(q => q[0] === p[0]) === i && !/\{name\}/.test(p[0]));
+  const start = (homeShuffle * 3) % Math.max(1, pool.length), feat = [0, 1, 2].map(i => pool[(start + i) % pool.length]).filter((p, i, a) => a.indexOf(p) === i);
+  const todo = list('todo').filter(t => !t.done).length;
+  const musts = ph.k === 'during' ? stopsOf(ph.day.id).filter(s => s.must && !s.done) : [];
+  const cup = familyCup().rows; const lead = cup[0] && cup[0].pts ? cup[0] : null;
+  const st = nx && STATUS[nx.status];
+  $('#v-home').innerHTML = `<div class="pad">
+    <div class="hero wash"><div class="fr">${esc(hello)}${me ? ', ' + esc(me) : ''} !</div><h2>${esc(headline)}</h2>
+      <p class="muted">${esc(T.meta.subtitle || '')}</p>${ph.day ? wxLine(ph.k === 'during' ? ph.day.date : ph.day.date) : ''}
+      <svg class="skyline" viewBox="0 0 320 60" aria-hidden="true"><path d="M0 58 H320" /><path d="M40 58 V40 h14 v18 M47 40 v-6 M60 58 V46 h18 v12 M120 58 v-22 l8 -6 l8 6 v22 M128 30 v-6 M150 58 l6 -36 l2 -10 l2 10 l6 36 M154 38 h8 M152 48 h12 M200 58 V42 a10 10 0 0 1 20 0 V58 M196 42 h28 M240 58 V44 h24 v14 M276 58 V36 h10 v22" /></svg>
+    </div>
+
+    <section class="feature french">
+      <div class="fhead"><div><div class="kicker">${icon('speech')} Say it in French</div><h3>${forWhat ? `For <span>${esc(forWhat)}</span>` : 'Phrases to know'}</h3></div><button class="btn sm" data-home-shuffle>More ↻</button></div>
+      ${feat.map(p => phraseCard(p)).join('')}
+      <div class="cats">${HOME_CATS.map(([k, l]) => `<button data-phcat="${k}">${esc(l)}</button>`).join('')}</div>
+      <div class="acts"><button class="btn primary" data-phrases="${nx ? nx.id : ''}">Open the phrasebook</button></div>
+    </section>
+
+    ${nx ? `<section class="card nextup" style="--c:${(CAT[nx.cat] || CAT.other)[2]}"><div class="kicker">${ph.k === 'during' ? 'Next up' : 'First up'} · ${esc(dShort(nx.day ? T.days[nx.day].date : ''))} ${esc(t12(nx.time))}</div>
+      <h3>${esc(nx.title)}${st ? ` <span class="chip ${st[1]}">${esc(nx.status === 'booked' ? 'Booked' : st[0])}</span>` : ''}${nx.must ? ' <span class="chip must">Must-try</span>' : ''}</h3>
+      ${nx.place || nx.address ? `<div class="sp">${esc(nx.place || nx.address)}</div>` : ''}${nx.must ? `<div class="musttry">${icon('star')} <b>Order:</b> ${esc(nx.must)}</div>` : ''}
+      <div class="acts">${nx.address || hasLoc(nx) ? `<a class="btn sm primary" href="${esc(dirUrl(destOf(nx)))}" target="_blank" rel="noopener">Directions</a>` : nx.search ? `<a class="btn sm primary" href="${esc(searchUrl(nx.search))}" target="_blank" rel="noopener">Find nearby</a>` : ''}<button class="btn sm" data-goto-stop="${nx.id}">See the day</button></div></section>` : ''}
+
+    <button class="btn big red" data-hotel>${icon('bed')} Back to the hotel</button>
+
+    ${ftCardHTML()}
+
+    <div class="hgrid">
+      <button class="htile" data-goto="plan">${icon('book')}<b>Plan</b><small>${daysList().length} days</small></button>
+      <button class="htile" data-goto="map">${icon('map')}<b>Map</b><small>Everything nearby</small></button>
+      <button class="htile" data-goto="play">${icon('star')}<b>Games</b><small>${lead ? `${esc(lead.p)} leads the Cup` : '8 family games'}</small></button>
+      <button class="htile" data-goto="buy">${icon('bag')}<b>Shopping</b><small>${list('buy').filter(b => !b.bought).length} on the list</small></button>
+      <button class="htile" data-goto="log">${icon('heart')}<b>Travel log</b><small>${list('log').length} places</small></button>
+      <button class="htile" data-goto="more">${icon('list')}<b>Book ahead</b><small>${todo ? `${todo} still to do` : 'All done ✓'}</small></button>
+    </div>
+    ${musts.length ? `<div class="sec">Must-try today</div>${musts.map(s => `<div class="card"><b>${esc(s.place || s.title)}</b> <span class="muted">${esc(t12(s.time))}</span><div class="musttry">${icon('star')} ${esc(s.must)}</div></div>`).join('')}` : ''}
+  </div>`;
+}
+document.addEventListener('click', e => {
+  let b;
+  if (e.target.closest('[data-home-shuffle]')) { homeShuffle++; return renderHome(); }
+  if ((b = e.target.closest('[data-goto]'))) { show(b.dataset.goto); window.scrollTo(0, 0); return; }
+  if ((b = e.target.closest('[data-goto-stop]'))) { const s = T.stops[b.dataset.gotoStop]; state.day = s.day; state.open.add(s.id); show('plan'); setTimeout(() => { const el = $(`[data-stop="${s.id}"]`); if (el) el.scrollIntoView({ block: 'center' }); }, 50); return; }
+  if (e.target.closest('.brand')) { show('home'); window.scrollTo(0, 0); }
+});
+
+/* ---------- French trivia on the front page ---------- */
+// [question, options, correct index, fact, tag]
+const FT = [
+  ['What was Paris called in Roman times?', ['Lutetia', 'Parisium', 'Gallia', 'Seinopolis'], 0, 'The Romans called it Lutetia (Lutèce in French). The name “Paris” comes from the Parisii, the Celtic tribe who lived there.', 'Paris'],
+  ['How many arrondissements (districts) does Paris have?', ['12', '16', '20', '32'], 2, '20, numbered in a spiral from the center outward, like a snail shell. Your hotel is in the 8th.', 'Paris'],
+  ['What do French people say instead of “cheese!” for a photo?', ['Fromage!', 'Ouistiti!', 'Baguette!', 'Bonjour!'], 1, '“Ouistiti!” means marmoset (a small monkey); saying it makes you smile.', 'French life'],
+  ['When did the Paris Métro open?', ['1863', '1900', '1925', '1961'], 1, 'Line 1 opened in July 1900, in time for the World’s Fair. It’s still the line right by your hotel.', 'Paris'],
+  ['President de Gaulle once complained: “How can you govern a country that has 246 varieties of…”', ['wine', 'cheese', 'bread', 'opinions'], 1, 'Cheese! Today France is usually said to have more than 1,000.', 'France'],
+  ['Which is the most visited country in the world?', ['USA', 'Spain', 'Italy', 'France'], 3, 'France, with roughly 100 million international visitors a year.', 'France'],
+  ['A mini Statue of Liberty stands in Paris. Where?', ['On top of the Louvre', 'On an island in the Seine', 'At the airport', 'In Montmartre'], 1, 'On the Île aux Cygnes, facing west toward the original in New York. The big one was a gift from France in 1886.', 'Americans in France'],
+  ['What is the oldest bridge in Paris still standing?', ['Pont Neuf (“New Bridge”)', 'Pont Alexandre III', 'Pont des Arts', 'Pont de l’Alma'], 0, 'Funny but true: Pont Neuf, the “New Bridge”, finished in 1607, is the oldest.', 'Paris'],
+  ['What is France’s national motto?', ['Vive la France', 'Liberté, Égalité, Fraternité', 'Joie de vivre', 'L’État, c’est moi'], 1, 'Liberty, Equality, Fraternity: you’ll see it carved over town halls and schools.', 'France'],
+  ['In a French restaurant, when will the waiter bring the check?', ['With dessert', 'When you ask for it', 'After exactly one hour', 'Before the food'], 1, 'Bringing the check early would be rushing you. Say “L’addition, s’il vous plaît”.', 'Americans in France'],
+  ['What MUST you say when you walk into a small French shop?', ['Nothing', '“Bonjour !”', '“Excuse me”', '“Ça va ?”'], 1, '“Bonjour, Madame / Monsieur” when you walk in, “Merci, au revoir” when you leave. Skipping it is considered rude.', 'Americans in France'],
+  ['Is tipping required in French restaurants?', ['Yes, 20%', 'Yes, 15%', 'No, service is included by law', 'Only at lunch'], 2, '“Service compris”: service is included in the price. Rounding up or leaving a euro or two for great service is a nice extra.', 'Americans in France'],
+  ['Ask for a “carafe d’eau” and you get…', ['Fancy bottled water', 'Free tap water', 'Sparkling water', 'A small wine'], 1, 'Restaurants are required to serve tap water free of charge.', 'Americans in France'],
+  ['What’s the French “first floor” (premier étage)?', ['The ground floor', 'The American 2nd floor', 'The basement', 'The roof'], 1, 'The ground floor is the “rez-de-chaussée”; the “1er étage” is one flight up. Watch out in elevators!', 'Americans in France'],
+  ['The baguette was added to which UNESCO list in 2022?', ['World Heritage Sites', 'Intangible Cultural Heritage', 'Endangered Species', 'Wonders of the World'], 1, 'The know-how and culture of baguette bread is on UNESCO’s Intangible Cultural Heritage list.', 'French life'],
+  ['By French law, a “baguette de tradition” can contain only…', ['Flour, water, salt & yeast', 'Flour, milk & butter', 'Anything the baker likes', 'Flour, sugar & eggs'], 0, 'A 1993 decree: flour, water, salt and yeast or leaven, and no additives.', 'French life'],
+  ['About how many baguettes do the French eat a year?', ['6 million', '60 million', '600 million', '6 billion'], 3, 'Around 6 billion, roughly 320 every second.', 'French life'],
+  ['About how many people’s remains are in the Paris Catacombs?', ['6,000', '60,000', '600,000', '6 million'], 3, 'About 6 million, moved there from overflowing cemeteries in the late 1700s.', 'Paris'],
+  ['How big is the Mona Lisa?', ['About the size of a laptop screen', 'As big as a door', 'Wall-sized', 'Postcard-sized'], 0, 'Only 77 × 53 cm (30 × 21 in). Many people are surprised how small it is.', 'Paris'],
+  ['When do French kids traditionally have their afternoon snack, “le goûter”?', ['10 am', '4 pm', '7 pm', 'Midnight'], 1, 'Around 4 pm: often bread with chocolate, a pain au chocolat or a crêpe.', 'French life'],
+  ['How many cheek kisses (“la bise”) do Parisians usually give?', ['1', '2', '3', '4'], 1, 'Two in Paris, but it can be 1, 3 or even 4 depending on the region!', 'French life'],
+  ['At a French dinner table, where should your hands be?', ['In your lap', 'Resting on the table (wrists showing)', 'Behind your back', 'Holding your phone'], 1, 'Unlike in the US, hands stay visible on the table, but not elbows.', 'Americans in France'],
+  ['How do the French write March 22, 2027?', ['03/22/2027', '22/03/2027', '2027-22-03', 'III.22.27'], 1, 'Day first: 22/03/2027. And they use the 24-hour clock: 8 pm is 20h00.', 'Americans in France'],
+  ['Which American founding father was a celebrity in Paris?', ['George Washington', 'Benjamin Franklin', 'John Adams', 'Alexander Hamilton'], 1, 'Franklin lived in Paris 1776–1785 as ambassador; his face was on rings, snuffboxes and plates.', 'Americans in France'],
+  ['“Lafayette, we are here!” was said in 1917 by…', ['American soldiers arriving in France', 'Napoleon', 'Marie Antoinette', 'Thomas Jefferson'], 0, 'American officers said it at Lafayette’s tomb, honoring the French hero of the American Revolution.', 'Americans in France'],
+  ['Which famous American rock star is buried in Paris?', ['Elvis Presley', 'Jim Morrison', 'Kurt Cobain', 'Janis Joplin'], 1, 'Jim Morrison of The Doors, in Père-Lachaise cemetery.', 'Americans in France'],
+  ['Shakespeare and Company, the famous Paris bookshop, was founded by…', ['A French poet', 'Americans', 'The British queen', 'Victor Hugo'], 1, 'American Sylvia Beach opened the first in 1919; American George Whitman opened today’s shop in 1951.', 'Americans in France'],
+  ['How many time zones does France have (counting overseas territories)?', ['1', '3', '7', '12'], 3, '12: more than any other country, thanks to territories from the Caribbean to the Pacific.', 'France'],
+  ['Was Napoleon really very short?', ['Yes, about 5 feet', 'No, about average for his time', 'He was 6’5”', 'Nobody knows'], 1, 'About 5’7” (1.69 m), average for his era. The myth partly comes from mixing up French and English inches.', 'France'],
+  ['In southwest France, many people call a pain au chocolat a…', ['Croissant noir', 'Chocolatine', 'Petit pain', 'Choco-roll'], 1, '“Chocolatine”: a never-ending, friendly French debate!', 'French life'],
+  ['What does “Bon appétit!” mean?', ['Good luck', 'Enjoy your meal', 'Hurry up', 'Cheers'], 1, 'Literally “good appetite”: what everyone says before eating.', 'French life'],
+  ['How do you say “cheers” when clinking glasses?', ['Santé !', 'Merci !', 'Salut les copains !', 'Allez !'], 0, '“Santé!” means “health”. Look people in the eye when you clink!', 'French life'],
+];
+function ftRec(p) { return T.ftq[`ft_${pkey(p)}`] || { answers: {} }; }
+function ftScore(p) { const a = ftRec(p).answers || {}; let r = 0, n = 0; for (const k in a) { const q = FT[+k.slice(1)]; if (!q) continue; n++; if (q[2] === a[k]) r++; } return [r, n]; }
+let ftShow = null;   // index of question being shown (after answering, stays until “Next”)
+function ftCardHTML() {
+  const me = who();
+  if (!me) return `<section class="feature ftq"><div class="kicker">${icon('star')} French trivia</div><p>Who’s playing?</p>${switcherHTML('I am')}</section>`;
+  const a = ftRec(me).answers || {};
+  if (ftShow == null || !FT[ftShow]) { const left = FT.map((_, i) => i).filter(i => a['q' + i] == null); ftShow = left.length ? left[hashStr(me + left.length) % left.length] : -1; }
+  const [r, n] = ftScore(me);
+  if (ftShow < 0) return `<section class="feature ftq"><div class="kicker">${icon('star')} French trivia</div><h3>${esc(me)} answered them all: ${r} / ${n}!</h3>${ftBoard()}<div class="acts"><button class="btn sm" data-ft-reset>Play again</button></div></section>`;
+  const [q, opts, ok, fact, tag] = FT[ftShow], ans = a['q' + ftShow];
+  return `<section class="feature ftq"><div class="fhead"><div><div class="kicker">${icon('star')} French trivia · <span class="tag">${esc(tag)}</span></div></div><span class="muted ftsc">${esc(me)}: ${r}/${n}</span></div>
+    <h3>${esc(q)}</h3><div class="opts">${opts.map((o, j) => `<button class="opt${ans == null ? '' : j === ok ? ' right' : j === ans ? ' wrong' : ''}" data-ft="${ftShow}" data-a="${j}" ${ans != null ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+    ${ans != null ? `<p class="fact">${ans === ok ? '✓ Correct! ' : '✗ '}${esc(fact)}</p><div class="acts"><button class="btn sm primary" data-ft-next>Next question ›</button></div>` : ''}
+    ${ftBoard()}${switcherHTML('Answering as')}</section>`;
+}
+function ftBoard() { return `<div class="score" style="margin-top:8px">${T.meta.people.map(p => { const [r, n] = ftScore(p); return n ? `<span class="sc"><b>${esc(p)}</b> ${r}/${n}</span>` : ''; }).join('')}</div>`; }
+document.addEventListener('click', e => {
+  let b;
+  if ((b = e.target.closest('[data-ft]'))) { const me = who(), id = `ft_${pkey(me)}`, rec = T.ftq[id] || { id, player: me, answers: {} }; if ((rec.answers || {})['q' + b.dataset.ft] != null) return; ftShow = +b.dataset.ft; put('ftq', { ...rec, answers: { ...(rec.answers || {}), ['q' + b.dataset.ft]: +b.dataset.a } }, null, { undo: false, toast: false }); return; }
+  if (e.target.closest('[data-ft-next]')) { ftShow = null; return renderHome(); }
+  if (e.target.closest('[data-ft-reset]')) { const me = who(); if (confirm('Start the trivia over for ' + me + '?')) { ftShow = null; del('ftq', `ft_${pkey(me)}`); } return; }
+  if (e.target.closest('#v-home [data-iam]')) { ftShow = null; }
+}, true);
+
+/* ================================================================
    Dialogs, forms, events, sharing, start-up
    ================================================================ */
 const dlg = $('#dlg');
@@ -1582,7 +1755,7 @@ document.addEventListener('click', async e => {
   if ((b = q('[data-buyby]'))) { LS.set('buyBy', b.dataset.buyby); return renderBuy(); }
   if (q('[data-near]')) { try { await getPos(true); renderBuy(); } catch (err) { toast(err.message); } return; }
   if ((b = q('[data-playtab]'))) { playTab = b.dataset.playtab; LS.set('playTab', playTab); return renderPlay(); }
-  if ((b = q('[data-iam]'))) { LS.set('who', b.dataset.iam); if (b.closest('.switcher')) toast(`Now playing as ${b.dataset.iam}`); return renderPlay(); }
+  if ((b = q('[data-iam]'))) { LS.set('who', b.dataset.iam); if (state.view === 'home') { renderHome(); return; } if (b.closest('.switcher')) toast(`Now playing as ${b.dataset.iam}`); return renderPlay(); }
   if (q('[data-new-round]')) { if (!curRound() || confirm('Start a new round? Everyone gets a new card.')) newRound(); return; }
   if ((b = q('[data-cell]'))) return tapCell(+b.dataset.cell);
   if (q('[data-cache-new]')) return editCache({});
@@ -1630,9 +1803,9 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 setInterval(checkUpdate, 30 * 60000);
 
 /* ---------- view switching ---------- */
-const VIEWS = ['plan', 'map', 'log', 'buy', 'play', 'more'];
+const VIEWS = ['home', 'plan', 'map', 'log', 'buy', 'play', 'more'];
 function show(v) {
-  if (!VIEWS.includes(v)) v = 'plan';
+  if (!VIEWS.includes(v)) v = 'home';
   state.view = v; LS.set('view', v);
   $$('main > section').forEach(s => s.hidden = s.id !== 'v-' + v);
   $$('nav.bottom [data-view]').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
@@ -1642,7 +1815,7 @@ function show(v) {
 function render() {
   if (!T) return;
   const v = state.view;
-  if (v === 'plan') renderPlan(); else if (v === 'map') renderMap(); else if (v === 'log') renderLog(); else if (v === 'buy') renderBuy(); else if (v === 'play') renderPlay(); else if (v === 'more') renderMore();
+  if (v === 'home') renderHome(); else if (v === 'plan') renderPlan(); else if (v === 'map') renderMap(); else if (v === 'log') renderLog(); else if (v === 'buy') renderBuy(); else if (v === 'play') renderPlay(); else if (v === 'more') renderMore();
 }
 function refresh(remote) {
   if (!T) return;
@@ -1662,7 +1835,7 @@ function welcome(msg) {
   else { const cached = await IDB.get('trip.local'); if (cached) T = norm(cached); else if (window.TRIP_SEED) { T = norm(clone(window.TRIP_SEED)); saveCache(); } }
   setStatus(conn ? 'busy' : 'local');
   if (T && !conn) applyFoodV1();
-  if (T) { for (const b of list('bingo')) if (b.bingoAt) seenBingos.add(b.id); show(state.view); } else welcome();
+  if (T) { for (const b of list('bingo')) if (b.bingoAt) seenBingos.add(b.id); show('home'); } else welcome();
   if (conn) { keepJoinHash(); connect(conn, true); }
   loadWeather();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
