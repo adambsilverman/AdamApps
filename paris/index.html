@@ -253,6 +253,9 @@ details summary{cursor:pointer}
 .bigsay div{font-family:var(--hand);font-size:clamp(2.4rem,10vw,4.5rem);line-height:1.05;font-weight:700;margin-bottom:18px}
 .bigsay .ic{fill:currentColor;stroke:none}
 .bigsay p{color:var(--muted);font-size:.85rem}
+.chip.must{--tape:#f2d98a;font-weight:bold}
+.musttry{margin-top:4px;padding:4px 8px;background:rgba(242,217,138,.35);border-left:3px solid var(--gold);font-size:.95rem}
+.musttry .ic{width:15px;height:15px;color:var(--gold);fill:var(--gold)}
 </style>
 <script src="qrcode.js"></script>
 <script src="../private/paris-trip.js" onerror="void 0"></script>
@@ -411,7 +414,7 @@ async function connect(c, quiet) {
     const data = await r.json();
     if (data) { T = norm(data); for (const p of pending) setAt(p.path.split('/'), p.v); saveCache(); }
     else if (T) await fetch(url(''), { method: 'PUT', body: JSON.stringify(T) });
-    refresh(); openStream(); flush();
+    applyFoodV1(); refresh(); openStream(); flush();
     if (!quiet) toast('Connected: everyone sees changes live');
   } catch (e) { setStatus('off'); if (!T) welcome('Couldn’t reach the trip. Check the internet connection.'); setTimeout(() => connect(c, true), 10000); }
 }
@@ -480,6 +483,48 @@ function wxLine(date) {
 }
 
 /* ================================================================
+   MUST-TRY FOOD: one-time addition to the trip (safe to run twice:
+   fixed ids, and it never overwrites a stop you've edited)
+   ================================================================ */
+const FOOD_V1 = {
+  add: [
+    { id: 'f01', day: 'd1', time: '14:15', cat: 'snack', title: 'Macarons at Ladurée', place: 'Ladurée Champs-Élysées', address: '75 Av. des Champs-Élysées, 75008 Paris', lat: 48.87128, lng: 2.30296,
+      must: 'A box of 6 macarons to share: pistachio, salted caramel, raspberry, chocolate, vanilla, rose',
+      notes: 'The famous green-and-gold tea room, on your Champs-Élysées walk (Métro George V). Open daily, early till late. Takeaway counter is quick; the salon is lovely if there’s no line.', link: 'https://laduree.com/en/pages/store/laduree-paris-champs-elysees', linkLabel: 'Ladurée' },
+    { id: 'f02', day: 'd2', time: '13:05', cat: 'snack', title: 'Pierre Hermé: Ispahan croissant', place: 'Pierre Hermé Bonaparte', address: '72 Rue Bonaparte, 75006 Paris', lat: 48.85117, lng: 2.33268,
+      must: 'Croissant Ispahan (rose, raspberry & lychee) + a couple of macarons for the walk',
+      notes: 'His original shop, 2 min from Café de Flore on the way to the Luxembourg Gardens. Opens 10:00; check the case for the Ispahan.', link: 'https://www.pierreherme.com', linkLabel: 'Pierre Hermé' },
+    { id: 'f03', day: 'd4', time: '11:35', cat: 'snack', title: 'Berthillon ice cream', place: 'Berthillon', address: '29-31 Rue Saint-Louis en l’Île, 75004 Paris', lat: 48.85165, lng: 2.35690,
+      must: 'Two scoops: caramel au beurre salé + chocolat extra-noir (or fraise des bois sorbet)',
+      notes: 'Paris’s legendary glacier, since 1954. Open Wed–Sun 10:00–20:00 (closed Mon & Tue), so Thursday is perfect. Dessert before lunch: it’s Paris.' },
+    { id: 'f04', day: 'd4', time: '15:15', cat: 'snack', title: 'Du Pain et des Idées: escargot & pain au chocolat', place: 'Du Pain et des Idées', address: '34 Rue Yves Toudic, 75010 Paris', lat: 48.87068, lng: 2.36303,
+      must: 'Escargot chocolat-pistache + a pain au chocolat each (and a “pain des amis” loaf for the hotel)',
+      notes: 'A listed 1875 bakery near Canal Saint-Martin. Open Mon–Fri only (closed weekends). From Place des Vosges: Line 5 Bréguet-Sabin → Jacques Bonsergent (3 stops), or a 20-min walk. Then Line 5 → Line 2 or a taxi back to the hotel.', link: 'https://dupainetdesidees.com/en/boulangerie', linkLabel: 'Bakery' },
+  ],
+  // [stop id, title it must still have, new values]
+  change: [
+    ['s17', 'Lunch near Palais-Royal', { title: 'Lunch & chocolat chaud: Angelina', place: 'Angelina Rivoli', address: '226 Rue de Rivoli, 75001 Paris', lat: 48.86494, lng: 2.32843, search: '',
+      must: 'Chocolat chaud “L’Africain” (so thick it’s eaten with a spoon) + one Mont-Blanc to share',
+      notes: 'Belle Époque tea room since 1903, 8 min walk from the Louvre along Rue de Rivoli (Métro Tuileries). There’s often a line: go straight after the Louvre, or use the takeaway counter and sit in the Tuileries.', link: 'https://www.angelina-paris.fr', linkLabel: 'Angelina' }],
+    ['s27', 'Crêpe break in the Marais', null],
+  ],
+  places: [
+    { id: 'pf1', name: 'Fournil Didot: best baguette in Paris 2026', kind: 'Bakery', address: '103 Rue Didot, 75014 Paris', lat: 48.8295, lng: 2.3155, notes: 'Won the 2026 Grand Prix de la baguette (it now supplies the Élysée Palace for a year). South end of Paris, off your route: only for a true baguette pilgrimage.' },
+    { id: 'pf2', name: 'Le Grenier à Pain Abbesses', kind: 'Bakery', address: '38 Rue des Abbesses, 75018 Paris', lat: 48.88446, lng: 2.33789, hours: 'Thu–Mon 7:00–20:00 · closed Tue & Wed', notes: 'Twice best baguette of Paris (2010, 2015). Closed on your Montmartre Wednesday, sadly.' },
+  ],
+};
+function applyFoodV1() {
+  if (!T || T.meta.food1 || !T.days.d1) return;
+  const ch = [];
+  for (const f of FOOD_V1.add) if (!T.stops[f.id] && T.days[f.day]) ch.push({ c: 'stops', id: f.id, v: { ...f, status: '', done: false } });
+  for (const [id, title, v] of FOOD_V1.change) { const s = T.stops[id]; if (!s || s.title !== title) continue; ch.push({ c: 'stops', id, v: v ? { ...s, ...v } : null }); }
+  for (const p of FOOD_V1.places) if (!T.places[p.id]) ch.push({ c: 'places', id: p.id, v: { ...p, order: 90 } });
+  T.meta.food1 = true;
+  if (conn) { pending.push({ path: 'meta/food1', v: true }); savePending(); }
+  if (ch.length) commit(ch, `Added ${FOOD_V1.add.length} must-try food stops`, { undo: false }); else saveCache();
+}
+
+/* ================================================================
    Doodles (original, hand-drawn style line art)
    ================================================================ */
 const D = {
@@ -536,8 +581,8 @@ function renderPlan() {
     const where = s.place || s.address || (s.search ? 'Find nearby: ' + s.search : '');
     h += `<div class="stop${s.done ? ' done' : ''}${s.id === nextId ? ' next' : ''}" style="--c:${col}" data-stop="${s.id}">
       <div class="time">${esc(t12(s.time))}<div class="cat">${icon(ic)}</div></div>
-      <div class="sbody"><div class="st" data-toggle="${s.id}">${esc(s.title)}${st ? `<span class="chip ${st[1]}">${esc(s.status === 'booked' ? 'Booked' : st[0])}</span>` : ''}</div>
-      ${where ? `<div class="sp">${esc(where)}</div>` : ''}${s.conf ? `<div class="conf">Confirmation: ${esc(s.conf)}</div>` : ''}
+      <div class="sbody"><div class="st" data-toggle="${s.id}">${esc(s.title)}${st ? `<span class="chip ${st[1]}">${esc(s.status === 'booked' ? 'Booked' : st[0])}</span>` : ''}${s.must ? '<span class="chip must">Must-try</span>' : ''}</div>
+      ${where ? `<div class="sp">${esc(where)}</div>` : ''}${s.must ? `<div class="musttry">${icon('star')} <b>Order:</b> ${esc(s.must)}</div>` : ''}${s.conf ? `<div class="conf">Confirmation: ${esc(s.conf)}</div>` : ''}
       ${open ? `${s.notes ? `<div class="more">${esc(s.notes)}</div>` : ''}
       <div class="acts">${s.address || hasLoc(s) ? `<a class="btn sm primary" href="${esc(dirUrl(destOf(s)))}" target="_blank" rel="noopener">Directions</a>${origin ? `<a class="btn sm" href="${esc(dirUrl(destOf(s), origin))}" target="_blank" rel="noopener">From previous stop</a>` : ''}<a class="btn sm" href="${esc(placeUrl(s))}" target="_blank" rel="noopener">Map</a>`
         : s.search ? `<a class="btn sm primary" href="${esc(searchUrl(s.search))}" target="_blank" rel="noopener">Find nearby</a>` : ''}
@@ -1047,7 +1092,7 @@ function editStop(s) {
     { k: 'place', label: 'Place name', ph: 'e.g. Musée d’Orsay' }, { k: 'address', label: 'Address', ph: 'street, Paris' },
     { k: 'loc', label: 'Location (for the map)', type: 'loc' },
     { k: 'search', label: 'Or: “find nearby” search', full: true, ph: 'e.g. crêperie near Odéon Paris', hint: 'Used when there’s no specific place yet' },
-    { k: 'conf', label: 'Confirmation #' }, { k: 'link', label: 'Link or phone', ph: 'https://… or tel:+33…' },
+    { k: 'must', label: 'Must-try (what to order)', full: true, ph: 'e.g. Chocolat chaud L’Africain' }, { k: 'conf', label: 'Confirmation #' }, { k: 'link', label: 'Link or phone', ph: 'https://… or tel:+33…' },
     { k: 'linkLabel', label: 'Link label', ph: 'Tickets' }, { k: 'notes', label: 'Notes', type: 'textarea', full: true },
   ], { cat: 'sight', status: '', day: state.day, ...s }, {
     onSave: o => { if (!o.title) return toast('Give it a name'), false; o.id = o.id || rid('s'); o.done = !!o.done; put('stops', o, isNew ? `Added ${o.title}` : `Saved ${o.title}`); if (o.day !== state.day) { state.day = o.day; renderPlan(); } },
@@ -1247,6 +1292,7 @@ function welcome(msg) {
   if (conn) { const cached = await IDB.get(cacheKey()); if (cached) T = norm(cached); pending = (await IDB.get('pending.' + conn.key)) || []; }
   else { const cached = await IDB.get('trip.local'); if (cached) T = norm(cached); else if (window.TRIP_SEED) { T = norm(clone(window.TRIP_SEED)); saveCache(); } }
   setStatus(conn ? 'busy' : 'local');
+  if (T && !conn) applyFoodV1();
   if (T) { for (const b of list('bingo')) if (b.bingoAt) seenBingos.add(b.id); show(state.view); } else welcome();
   if (conn) { keepJoinHash(); connect(conn, true); }
   loadWeather();
@@ -1359,6 +1405,11 @@ const PH = {
 };
 // extra phrases for particular places
 const PH_SPECIAL = [
+  [/angelina/i, [['Deux chocolats chauds L’Africain et un Mont-Blanc, s’il vous plaît.', 'Two L’Africain hot chocolates and a Mont-Blanc, please.', 'duh shoh-koh-LAH SHOH lah-free-KAN ay uhn mohn-BLAHN'], ['C’est pour emporter.', 'It’s to take away.', 'say poor ahn-por-TAY']]],
+  [/ladur[ée]e/i, [['Une boîte de six macarons, s’il vous plaît.', 'A box of six macarons, please.', 'ewn BWAHT duh see mah-kah-ROHN'], ['Pistache, caramel, framboise, chocolat, vanille et rose.', 'Pistachio, caramel, raspberry, chocolate, vanilla and rose.', 'pees-TASH, kah-rah-MEL, frahm-BWAHZ, shoh-koh-LAH, vah-NEE, ROHZ']]],
+  [/herm[ée]/i, [['Quatre croissants Ispahan, s’il vous plaît.', 'Four Ispahan croissants, please.', 'KAT-ruh krwah-SAHN ees-pah-AHN']]],
+  [/berthillon/i, [['Deux boules en cornet : caramel au beurre salé et chocolat, s’il vous plaît.', 'Two scoops in a cone: salted caramel and chocolate, please.', 'duh BOOL ahn kor-NAY: kah-rah-MEL oh bur sah-LAY ay shoh-koh-LAH'], ['En pot, s’il vous plaît.', 'In a cup, please.', 'ahn POH']]],
+  [/du pain et des id/i, [['Deux escargots chocolat-pistache et deux pains au chocolat, s’il vous plaît.', 'Two chocolate-pistachio escargots and two pains au chocolat, please.', 'dooz es-kar-GOH shoh-koh-LAH pees-TASH ay duh pan oh shoh-koh-LAH'], ['Et un pain des amis, s’il vous plaît.', 'And a “pain des amis” loaf, please.', 'ay uhn pan dayz ah-MEE']]],
   [/entrec[oô]te/i, [['Saignant, à point ou bien cuit ?', 'Rare, medium or well done? (they’ll ask you this)', 'sen-YAHN, ah PWAN, oo byan KWEE'], ['Encore des frites, s’il vous plaît !', 'More fries, please! (refills are free)', 'ahn-KOR day FREET']]],
   [/flore/i, [['Un croque-madame, s’il vous plaît.', 'A croque-madame, please.', 'uhn krok mah-DAHM']]],
   [/fallafel|falafel/i, [['Un falafel spécial, s’il vous plaît.', 'A falafel “special” (with eggplant), please.', 'uhn fah-lah-FEL spay-SYAL'], ['Sans piment, s’il vous plaît.', 'No hot sauce, please.', 'sahn pee-MAHN']]],
